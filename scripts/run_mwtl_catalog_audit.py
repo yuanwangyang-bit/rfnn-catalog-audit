@@ -123,21 +123,37 @@ def main() -> None:
         help="CSV directory. Default keeps the first catalog audit.",
     )
     parser.add_argument("--steps", type=int, default=60)
+    parser.add_argument(
+        "--cases",
+        default="C1,C2,Ku10,Ku14",
+        help="Comma-separated subset. C2 stays the templated 15 GHz check.",
+    )
+    parser.add_argument(
+        "--seeds",
+        default="42,43,44,45,46",
+        help="Comma-separated seeds for C1, Ku10, and Ku14.",
+    )
     args = parser.parse_args()
     OUT = Path(args.out)
     OUT.mkdir(parents=True, exist_ok=True)
+    cases = {c.strip() for c in args.cases.split(",") if c.strip()}
+    seeds = tuple(int(s) for s in args.seeds.split(",") if s.strip())
     rows = []
-    c1 = _spec(2.4e9, 200e-15)
-    for seed in (42, 43, 44, 45, 46):
+    if "C1" in cases:
+        c1 = _spec(2.4e9, 200e-15)
+        for seed in seeds:
+            rows.extend(_run(
+                "C1", "open_dag", c1, seed=seed, n_steps=args.steps, catalog_only=True,
+            ))
+    if "C2" in cases:
+        c2 = _spec(15.0e9, 500e-15)
         rows.extend(_run(
-            "C1", "open_dag", c1, seed=seed, n_steps=args.steps, catalog_only=True,
+            "C2", "templated", c2, seed=42, n_steps=1, catalog_only=False,
         ))
-    c2 = _spec(15.0e9, 500e-15)
-    rows.extend(_run(
-        "C2", "templated", c2, seed=42, n_steps=1, catalog_only=False,
-    ))
     for f_hz, name in ((10.0e9, "Ku10"), (14.0e9, "Ku14")):
-        for seed in (42, 43, 44, 45, 46):
+        if name not in cases:
+            continue
+        for seed in seeds:
             rows.extend(_run(
                 name, "open_dag", _spec(f_hz, 500e-15),
                 seed=seed, n_steps=args.steps, catalog_only=True,

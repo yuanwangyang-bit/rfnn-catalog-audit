@@ -33,7 +33,7 @@ catalogue):
     multiplier      -> RealMultiplierOp     (1-input,  carrier-changing -- output = N*f_in)
     phase_detector  -> RealPhaseDetectorOp (1-input, carrier-preserving @ PFD rate)
     divider         -> RealDividerOp        (1-input,  carrier-changing -- output = f_in/N)
-    (macro)         -> RealWidebandSynthOp  (2-input ddsdiv: HMC984+HMC983+HMC985)
+    (macro)         -> RealWidebandSynthOp is not added: HMC985 is an attenuator
 
 VCO parts deliberately stay *out* of the chain pool: a standalone VCO is a
 *source* (slot 0 alternative -- M14.5 territory).
@@ -702,6 +702,9 @@ def _spec_might_cover(
                 return True
         return False
     if isinstance(spec, PllChipSpec):
+        # One catalog node has no external VCO to close the loop.
+        if not spec.has_internal_vco:
+            return False
         for n in pll_n_divs:
             f_out = float(n) * pll_ref_hz
             if abs(f_out - t) / max(t, 1.0) > carrier_rel_tol:
@@ -726,36 +729,14 @@ def _append_wideband_synth_ops(
     pll_n_divs: tuple[int, ...],
     pll_ref_hz: float,
 ) -> None:
-    """Add HMC984+HMC983LP5E+HMC985 macro ops when the chain covers ``target_hz``."""
-    try:
-        pfd = library.get("phase_detector", "HMC984")
-        div = library.get("divider", "HMC983LP5E")
-        synth = library.get("pll_chip", "HMC985")
-    except Exception:
-        return
+    """Do not offer the HMC984+HMC983+HMC985 chain.
 
-    if not (synth.f_vco_min_hz <= target_hz <= synth.f_vco_max_hz):
-        return
-    if target_hz > div.f_in_max_hz:
-        return
-    if not (pfd.f_min_hz <= pll_ref_hz <= pfd.f_max_hz):
-        return
-    if pll_ref_hz > pfd.f_pfd_max_hz:
-        return
-
-    for n in pll_n_divs:
-        f_out = float(n) * pll_ref_hz
-        if abs(f_out - target_hz) / target_hz > 0.05:
-            continue
-        try:
-            pool.append(
-                RealWidebandSynthOp(
-                    target_hz=f_out, f_ref_hz=pll_ref_hz,
-                    library=library, batch=batch,
-                ),
-            )
-        except ComponentOutOfBandError:
-            continue
+    HMC984 is a PFD, HMC983LP5E is a divider, and HMC985 is a
+    10–40 GHz absorptive attenuator. The three parts contain no VCO,
+    so the chain cannot oscillate. HMC984 and HMC983LP5E stay in the
+    library under their own categories.
+    """
+    del pool, target_hz, library, batch, pll_n_divs, pll_ref_hz
 
 
 def pll_n_divs_for_target(f_target_hz: float, f_ref_hz: float) -> tuple[int, ...]:
@@ -813,6 +794,8 @@ def build_real_op_pool(
             elif isinstance(spec, DdsSpec):
                 pool.append(RealDDSOp(spec, target_hz=target_hz, batch=batch))
             elif isinstance(spec, PllChipSpec):
+                if not spec.has_internal_vco:
+                    continue
                 # Factory resolves VCO-core N plus on-chip ×M / ÷D so
                 # LMX2820 @ 15 GHz becomes N@7.5 GHz + doubler, not a
                 # fictional 15 GHz VCO.  Also try the explicit N ladder

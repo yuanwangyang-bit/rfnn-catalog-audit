@@ -8,22 +8,27 @@ Each YAML entry keeps the datasheet URL it was transcribed from.
 
 ## Library
 
-`rfnn/components/library/` contains **1087** YAML parts:
+`rfnn/components/library/` contains **1081** YAML parts:
 
 | category | parts |
 |---|---:|
 | amplifier | 519 |
 | mixer | 149 |
 | filter | 129 |
-| vco | 108 |
+| vco | 107 |
 | divider | 70 |
-| pll_chip | 50 |
+| pll_chip | 45 |
 | multiplier | 37 |
 | phase_detector | 15 |
 | dds | 6 |
 | reference | 4 |
 
-**741** of these entries have no numeric `price_usd`. That field is left
+Six entries were removed after the datasheets were checked. HMC985 is a
+10–40 GHz absorptive attenuator, HMC986 is a 0.1–50 GHz SPDT switch, and
+HMC987 is a DC–8 GHz fanout buffer. LMX1204, LMX1205, and LMX1214 are
+clock buffers, not reference PLLs. They are not in `pll_chip` or `vco`.
+
+**738** of these entries have no numeric `price_usd`. That field is left
 empty on purpose. Do not fill it with a guessed distributor price.
 
 `bom_price_incomplete` is true when a node carries `_part_number` but
@@ -40,7 +45,8 @@ From this directory:
 python scripts/run_mwtl_catalog_audit.py --out benchmark_mwcl/catalog_audit --steps 120
 ```
 
-The script searches a 2.4 GHz case (seeds 42–46), a templated 15 GHz
+`--cases C1,C2,Ku10,Ku14` and `--seeds 42,43,44,45,46` select a subset.
+The default searches a 2.4 GHz case (seeds 42–46), a templated 15 GHz
 ranking (seed 42, one step), and 10 GHz and 14 GHz cases (seeds 42–46).
 One hundred twenty steps takes on the order of an hour. The reference is
 the single 100 MHz source named in the spec.
