@@ -843,6 +843,14 @@ def build_real_op_pool(
                     pool.append(op)
             elif isinstance(spec, MultiplierSpec):
                 if str(spec.topology) == "harmonic_generator":
+                    # A one-slot comb cannot meet the spur ceiling.
+                    # GC100RC's adjacent lines are about 6 dB down, and
+                    # the spectrum model does not let a later filter
+                    # reject the stamped line. The datasheet requires
+                    # that filter, so the bare comb is not a candidate.
+                    sup = float(getattr(spec, "harmonic_suppression_db", 6.0) or 6.0)
+                    if -sup > -65.0:
+                        continue
                     # Pick the comb line closest to the target, capped at
                     # the single-filter selection limit (higher ratios
                     # need a cascade, which the injectors design).

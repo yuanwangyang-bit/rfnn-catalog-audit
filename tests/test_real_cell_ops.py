@@ -187,6 +187,7 @@ def test_real_pool_drops_mislabeled_non_oscillators(lib) -> None:
     assert "RealWidebandSynthOp" not in names
     for banned in (
         "HMC985", "HMC986", "HMC987", "LMX1204", "LMX1205", "LMX1214",
+        "GC100RC",
     ):
         assert banned not in parts
     plls = [op for op in pool if type(op).__name__ == "RealPllChipOp"]
