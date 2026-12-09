@@ -1,5 +1,7 @@
 # Datasheet-constrained RF frequency-synthesis search
 
+https://github.com/yuanwangyang-bit/rfnn-catalog-audit
+
 Public snapshot of the part library, the catalog-audit script, and the
 LMX2820 board measurements. Manufacturer PDF datasheets are not included.
 Each YAML entry keeps the datasheet URL it was transcribed from.
