@@ -27,9 +27,12 @@ provenance:
 arch: frac_n_delta_sigma
 f_pfd_max_hz: 200000000.0
 f_ref_max_hz: 1400000000.0
-f_vco_min_hz: 4900000000.0
-f_vco_max_hz: 9800000000.0
+f_vco_min_hz: 3550000000.0
+f_vco_max_hz: 7100000000.0
 has_internal_vco: true
+# Datasheet SNAS646G: VCO core is 3.55-7.1 GHz. 7.1-9.8 GHz is the
+# VCO doubler, not a 9.8 GHz core. RFout still ends at 9.8 GHz.
+output_mult_max: 2
 channel_div_max: 128
 n_div_min: 8
 n_div_max: 524287

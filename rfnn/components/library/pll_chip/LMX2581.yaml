@@ -3,10 +3,10 @@
 
 part_number: LMX2581
 manufacturer: Texas Instruments
-description: 20 MHz - 9.76 GHz wideband integer/fractional-N PLL with integrated VCO
+description: 50 MHz - 3.76 GHz wideband integer/fractional-N PLL with integrated VCO
 category: pll_chip
-f_min_hz: 20000000.0
-f_max_hz: 9760000000.0
+f_min_hz: 50000000.0
+f_max_hz: 3760000000.0
 package: VQFN-40 6x6 mm
 supplies:
 - rail: VCC
@@ -22,13 +22,15 @@ provenance:
   datasheet_rev: SNAS601G
   captured_by: scraper:m14.4-pull-0.1
   captured_at: '2026-06-07T00:00:00Z'
-  notes: ''
+  notes: 'SNAS601G output is 50 MHz-3.76 GHz, VCO 1.88-3.76 GHz. The 9.76 GHz envelope was a scraper error. PN rows are still the scraper 6 GHz template.'
   datasheet_file: datasheets/pll_chip/LMX2581.pdf
 arch: frac_n_delta_sigma
 f_pfd_max_hz: 200000000.0
-f_ref_max_hz: 1400000000.0
-f_vco_min_hz: 4880000000.0
-f_vco_max_hz: 9760000000.0
+f_ref_max_hz: 900000000.0
+# SNAS601G: VCO core is 1.88-3.76 GHz and that is also the RFout ceiling.
+# The previous 9.76 GHz envelope was a scraper error.
+f_vco_min_hz: 1880000000.0
+f_vco_max_hz: 3760000000.0
 has_internal_vco: true
 channel_div_max: 128
 n_div_min: 8

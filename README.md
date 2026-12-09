@@ -28,6 +28,17 @@ Six entries were removed after the datasheets were checked. HMC985 is a
 HMC987 is a DC–8 GHz fanout buffer. LMX1204, LMX1205, and LMX1214 are
 clock buffers, not reference PLLs. They are not in `pll_chip` or `vco`.
 
+A one-node PLL is offered only when `has_internal_vco` is true.
+External-VCO chips stay in the library and are not candidates: ADF4106,
+ADF41513, and the SIPL219 and SIPL365 families. LMX8410L is a mixer with
+an integrated LO, so it is not offered as a synthesizer output.
+
+Two VCO envelopes were corrected against the datasheets. LMX2592's core
+is 3.55–7.1 GHz; 7.1–9.8 GHz is the output doubler (SNAS646G). LMX2581's
+output and VCO both stop at 3.76 GHz (SNAS601G). An earlier scrape had
+listed both cores near 9.8 GHz. LMX2581's phase-noise rows are still that
+scrape's 6 GHz template.
+
 **738** of these entries have no numeric `price_usd`. That field is left
 empty on purpose. Do not fill it with a guessed distributor price.
 

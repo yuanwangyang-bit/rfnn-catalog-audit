@@ -635,6 +635,8 @@ class RealMixerOp(CellOp):
 
 # Parts used exclusively inside multi-chip macros -- skip as standalone ops.
 _MACRO_DIVIDER_PARTS = frozenset({"HMC983LP5E"})
+# A mixer with an integrated LO is not a one-node synthesizer output.
+_NOT_A_SYNTH_SOURCE = frozenset({"LMX8410L"})
 _MAX_STANDALONE_DIVIDE_RATIOS = 16
 
 # Highest comb line a single selection BPF can realistically isolate
@@ -704,6 +706,8 @@ def _spec_might_cover(
     if isinstance(spec, PllChipSpec):
         # One catalog node has no external VCO to close the loop.
         if not spec.has_internal_vco:
+            return False
+        if spec.part_number in _NOT_A_SYNTH_SOURCE:
             return False
         for n in pll_n_divs:
             f_out = float(n) * pll_ref_hz
@@ -795,6 +799,8 @@ def build_real_op_pool(
                 pool.append(RealDDSOp(spec, target_hz=target_hz, batch=batch))
             elif isinstance(spec, PllChipSpec):
                 if not spec.has_internal_vco:
+                    continue
+                if spec.part_number in _NOT_A_SYNTH_SOURCE:
                     continue
                 # Factory resolves VCO-core N plus on-chip ×M / ÷D so
                 # LMX2820 @ 15 GHz becomes N@7.5 GHz + doubler, not a
