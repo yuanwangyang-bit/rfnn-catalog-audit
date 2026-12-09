@@ -272,14 +272,16 @@ def resolve_pll_rf_path(
     vco_mid = 0.5 * (spec.f_vco_min_hz + spec.f_vco_max_hz)
     d_lo = max(1, int(math.ceil(spec.f_vco_min_hz / max(target, 1.0))))
     d_hi = min(d_max, int(math.floor(spec.f_vco_max_hz / max(target, 1.0))))
-    # Prefer power-of-two dividers (typical on-chip chain) but accept any
-    # integer D that lands in-band.
-    candidates = set(range(d_lo, d_hi + 1))
+    # Only 1, 2, 4, 8, ... ADF4382's output divider is exactly that
+    # set, and LMX2594's channel divider has no /5. An integer such
+    # as /6 can be legal on LMX2594 and is not offered here.
+    candidates = []
     d_pow = 1
     while d_pow <= d_max:
-        candidates.add(d_pow)
+        if d_lo <= d_pow <= d_hi:
+            candidates.append(d_pow)
         d_pow *= 2
-    for d in sorted(candidates):
+    for d in candidates:
         if d < 1 or d > d_max:
             continue
         f_vco = target * float(d)
