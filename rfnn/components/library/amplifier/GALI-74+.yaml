@@ -1,0 +1,51 @@
+# Mini-Circuits GALI-74+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/pdfs/GALI-74+.pdf
+
+part_number: GALI-74+
+manufacturer: Mini-Circuits
+description: 0.05 - 4 GHz MMIC amplifier
+category: amplifier
+f_min_hz: 50000000.0
+f_max_hz: 4000000000.0
+package: SOT-89
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 65.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 2.5
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/pdfs/GALI-74+.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/GALI-74+.pdf
+role: general
+gain:
+- f_hz: 100000000.0
+  gain_db: 14.0
+  nf_db: 3.5
+  iip3_dbm: 28.0
+  p1db_dbm: 14.0
+- f_hz: 900000000.0
+  gain_db: 13.5
+  nf_db: 3.8
+  iip3_dbm: 27.0
+  p1db_dbm: 13.5
+- f_hz: 2400000000.0
+  gain_db: 12.5
+  nf_db: 4.2
+  iip3_dbm: 26.0
+  p1db_dbm: 13.0
+- f_hz: 4000000000.0
+  gain_db: 11.0
+  nf_db: 4.8
+  iip3_dbm: 24.0
+  p1db_dbm: 12.0
+output_p1db_dbm_typ: 14.0
+output_psat_dbm_typ: 16.0
+stable: true

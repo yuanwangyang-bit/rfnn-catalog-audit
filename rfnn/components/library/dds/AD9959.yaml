@@ -1,0 +1,68 @@
+# Analog Devices AD9959 -- 500 MSPS, 4-channel 10-bit DDS. Numbers
+# transcribed from the datasheet rev. F.
+#
+# Why pick this part for the coverage pack:
+#   * gives the search a *low-cost* DDS option to put against the
+#     premium AD9914 (3.5 GS/s, $165) -- this is the cost/PN trade
+#     the BOM-Pareto needs to render properly;
+#   * 500 MSPS clock × 0.40 Nyquist = 200 MHz practical max output, so
+#     it's the natural fit for sub-200 MHz reference-path roles
+#     (10 MHz OCXO clean-up, 100 MHz IF reference);
+#   * 4 independent output channels = the only multichannel DDS in the
+#     library; useful when search wants to drive multiple PLLs from a
+#     single coherent DDS clock domain.
+
+part_number: AD9959
+manufacturer: Analog Devices
+description: 500 MSPS 4-channel 10-bit DDS with independent frequency / phase / amplitude per channel
+category: dds
+f_min_hz: 1.0e3
+f_max_hz: 200.0e6
+f_clk_max_hz: 500.0e6
+accumulator_bits: 32
+dac_bits: 10
+output_power_dbm_typ: -10.0
+nyquist_safety_factor: 0.4
+sfdr:
+- f_out_hz: 1.0e6
+  sfdr_dbc: -72.0
+  f_clk_hz: 500.0e6
+- f_out_hz: 10.0e6
+  sfdr_dbc: -68.0
+  f_clk_hz: 500.0e6
+- f_out_hz: 50.0e6
+  sfdr_dbc: -60.0
+  f_clk_hz: 500.0e6
+- f_out_hz: 100.0e6
+  sfdr_dbc: -55.0
+  f_clk_hz: 500.0e6
+- f_out_hz: 200.0e6
+  sfdr_dbc: -48.0
+  f_clk_hz: 500.0e6
+output_jitter_fs_rms: 250.0
+package: LFCSP-56 8x8 mm
+supplies:
+- rail: AVDD
+  voltage_v: 1.8
+  current_typ_ma: 240.0
+- rail: DVDD
+  voltage_v: 1.8
+  current_typ_ma: 95.0
+- rail: IOVDD
+  voltage_v: 3.3
+  current_typ_ma: 8.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 32.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/AD9959.pdf
+  datasheet_rev: Rev. F
+  captured_by: manual:m14-coverage-pack
+  captured_at: '2026-04-28T00:00:00Z'
+  notes: 'SFDR points are the worst-case across the four channels at 500 MSPS clock (Figure 28). 4-channel
+    coherence (relative phase noise between channels) is significantly better than the absolute jitter
+    figure -- use this part for split-LO or I/Q-LO topologies where the noise correlations actually help.
+
+    '
+  datasheet_file: datasheets/dds/AD9959.pdf

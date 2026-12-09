@@ -1,0 +1,62 @@
+# Texas Instruments LMX2594 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.ti.com/lit/ds/symlink/lmx2594.pdf
+
+part_number: LMX2594
+manufacturer: Texas Instruments
+description: 10 MHz - 15 GHz wideband integer/fractional-N PLL with integrated VCO
+category: pll_chip
+f_min_hz: 10000000.0
+f_max_hz: 15000000000.0
+package: QFN-40 6x6 mm
+size:
+  length_mm: 6.0
+  width_mm: 6.0
+  height_mm: 0.9
+  source: datasheet
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 300.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 105.0
+price_usd: 24.0
+rohs: true
+provenance:
+  datasheet_url: https://www.ti.com/lit/ds/symlink/lmx2594.pdf
+  datasheet_rev: SNAS656C
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: Integrated-VCO PN approximated from 14 GHz typical curve.
+  datasheet_file: datasheets/pll_chip/LMX2594.pdf
+arch: frac_n_delta_sigma
+f_pfd_max_hz: 200000000.0
+f_ref_max_hz: 1400000000.0
+f_vco_min_hz: 7500000000.0
+f_vco_max_hz: 15000000000.0
+has_internal_vco: true
+channel_div_max: 128
+n_div_min: 8
+n_div_max: 524287
+cp_current_min_ua: 225.0
+cp_current_max_ua: 3600.0
+cp_current_step_ua: 225.0
+fom_dbc_hz: -236.0
+flicker_dbc_hz: -129.0
+integrated_vco_pn:
+- offset_hz: 1000.0
+  pn_dbc_hz: -78.0
+  f_carrier_hz: 14000000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 14000000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 14000000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 14000000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 14000000000.0
+spur_floor_dbc: -65.0

@@ -1,0 +1,48 @@
+# Sicore Semiconductor SIV021SP4 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=138
+
+part_number: SIV021SP4
+manufacturer: Sicore Semiconductor
+description: Sicore VCO 8-16 GHz, PN -92.0 dBc/Hz @100 kHz
+category: vco
+f_min_hz: 8000000000.0
+f_max_hz: 16000000000.0
+package: 4*4 QFN-24L
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20250731/1753957691123690.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Full PN curve extrapolated from single @100 kHz point (20 dB/decade Leeson
+    template) — replace with datasheet digitisation when available.
+  datasheet_file: datasheets/vco/SIV021SP4.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 40.0
+f_tune_min_hz: 8000000000.0
+f_tune_max_hz: 16000000000.0
+k_vco_hz_per_v_typ: 347826086.95652175
+output_power_dbm_typ: 12.0
+harmonic_2f_dbc: -15.0
+phase_noise:
+- offset_hz: 1000.0
+  pn_dbc_hz: -52.0
+  f_carrier_hz: 12000000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -72.0
+  f_carrier_hz: 12000000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -92.0
+  f_carrier_hz: 12000000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -112.0
+  f_carrier_hz: 12000000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -122.0
+  f_carrier_hz: 12000000000.0

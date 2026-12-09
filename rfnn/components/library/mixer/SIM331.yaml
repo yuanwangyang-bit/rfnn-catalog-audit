@@ -1,0 +1,38 @@
+# Sicore Semiconductor SIM331 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=21
+
+part_number: SIM331
+manufacturer: Sicore Semiconductor
+description: Sicore passive mixer 1.5-4.5 GHz
+category: mixer
+f_min_hz: 1500000000.0
+f_max_hz: 4500000000.0
+package: 1.596mm*1.4mm*0.1mm
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20251121/1763706495278673.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table (无源混频器).
+  datasheet_file: datasheets/mixer/SIM331.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+rf_min_hz: 1500000000.0
+rf_max_hz: 4500000000.0
+lo_min_hz: 1500000000.0
+lo_max_hz: 4500000000.0
+if_min_hz: 1.0
+if_max_hz: 1500000000.0
+conversion_loss_db_typ: 7.0
+iip3_dbm_typ: 16.0
+p1db_input_dbm_typ: 11.0
+lo_drive_dbm_typ: 13.0
+isolation:
+- f_hz: 3000000000.0
+  lo_to_rf_db: 52.0
+  lo_to_if_db: 37.0
+  rf_to_if_db: 20.0

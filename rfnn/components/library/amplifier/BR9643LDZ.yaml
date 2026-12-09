@@ -1,0 +1,35 @@
+# Bonray BR9643LDZ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/br9643ldz
+
+part_number: BR9643LDZ
+manufacturer: Bonray
+description: Bonray general 2-20 GHz
+category: amplifier
+f_min_hz: 2000000000.0
+f_max_hz: 20000000000.0
+package: Die
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2025/12/BR9643LDZ-GainBlock_V2.0.0.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/gain-block-amplifiers. 低功耗，高增益平坦度; PDF archived
+    from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR9643LDZ.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 48.0
+role: general
+gain:
+- f_hz: 11000000000.0
+  gain_db: 14.41
+  nf_db: 2.1
+  iip3_dbm: 10.989999999999998
+  p1db_dbm: 2.1900000000000013
+output_p1db_dbm_typ: 16.6

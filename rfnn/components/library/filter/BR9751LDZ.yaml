@@ -1,0 +1,28 @@
+# Bonray BR9751LDZ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9751LDZ
+
+part_number: BR9751LDZ
+manufacturer: Bonray
+description: Bonray LPF 1e-09-1.5 GHz
+category: filter
+f_min_hz: 1.0
+f_max_hz: 1500000000.0
+package: Die
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9751LDZ
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/filters. 低通滤波
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+filter_kind: lpf
+technology: microstrip
+f_passband_low_hz: 1.0
+f_passband_high_hz: 1500000000.0
+insertion_loss_db_typ: 0.7
+ripple_db_typ: 0.5

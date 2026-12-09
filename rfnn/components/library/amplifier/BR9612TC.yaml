@@ -1,0 +1,33 @@
+# Bonray BR9612TC -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9612TC
+
+part_number: BR9612TC
+manufacturer: Bonray
+description: Bonray general 0.03-5 GHz
+category: amplifier
+f_min_hz: 30000000.0
+f_max_hz: 5000000000.0
+package: SOT343
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9612TC
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/gain-block-amplifiers. 宽频带，超低功耗
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 24.0
+role: general
+gain:
+- f_hz: 2515000000.0
+  gain_db: 12.1
+  nf_db: 2.8
+  iip3_dbm: 9.1
+  p1db_dbm: -5.6
+output_p1db_dbm_typ: 6.5

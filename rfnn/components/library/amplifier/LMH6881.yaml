@@ -1,0 +1,40 @@
+# Texas Instruments LMH6881 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.ti.com/lit/ds/symlink/lmh6881.pdf
+
+part_number: LMH6881
+manufacturer: Texas Instruments
+description: 0.1-6 GHz digitally controlled variable-gain amplifier
+category: amplifier
+f_min_hz: 100000000.0
+f_max_hz: 6000000000.0
+package: VQFN-24 4x4 mm
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 130.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 14.0
+rohs: true
+provenance:
+  datasheet_url: https://www.ti.com/lit/ds/symlink/lmh6881.pdf
+  datasheet_rev: SNAS545D
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: Max gain point; VGA attenuation range 31.5 dB.
+  datasheet_file: datasheets/amplifier/LMH6881.pdf
+role: general
+gain:
+- f_hz: 900000000.0
+  gain_db: 26.0
+  nf_db: 8.0
+  iip3_dbm: 38.0
+  p1db_dbm: 18.0
+- f_hz: 2400000000.0
+  gain_db: 25.0
+  nf_db: 8.5
+  iip3_dbm: 36.0
+  p1db_dbm: 17.0
+output_p1db_dbm_typ: 17.0
+stable: true

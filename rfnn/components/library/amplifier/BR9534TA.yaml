@@ -1,0 +1,35 @@
+# Bonray BR9534TA -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9534TA
+
+part_number: BR9534TA
+manufacturer: Bonray
+description: Bonray lna 0.001-4 GHz
+category: amplifier
+f_min_hz: 1000000.0
+f_max_hz: 4000000000.0
+package: SOT89
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2023/09/BR9534TA-%E4%BD%8E%E5%99%AA%E5%A3%B0%E6%94%BE%E5%A4%A7%E5%99%A8_V2.0.2.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 宽频带，低功耗; PDF archived
+    from bonray.net WP media
+  datasheet_file: datasheets/amplifier/BR9534TA.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 37.0
+role: lna
+gain:
+- f_hz: 2000500000.0
+  gain_db: 22.5
+  nf_db: 2.0
+  iip3_dbm: -0.6000000000000014
+  p1db_dbm: -7.6
+output_p1db_dbm_typ: 14.9

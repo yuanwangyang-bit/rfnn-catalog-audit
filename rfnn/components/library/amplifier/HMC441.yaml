@@ -1,0 +1,45 @@
+# Analog Devices HMC441 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc441.pdf
+
+part_number: HMC441
+manufacturer: Analog Devices
+description: 0.01-6 GHz GaAs pHEMT MMIC amplifier
+category: amplifier
+f_min_hz: 10000000.0
+f_max_hz: 6000000000.0
+package: SOT-89
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 95.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 18.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc441.pdf
+  datasheet_rev: Rev. B
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/HMC441.pdf
+role: driver
+gain:
+- f_hz: 1000000000.0
+  gain_db: 18.0
+  nf_db: 4.0
+  iip3_dbm: 32.0
+  p1db_dbm: 16.0
+- f_hz: 4000000000.0
+  gain_db: 16.5
+  nf_db: 4.5
+  iip3_dbm: 30.0
+  p1db_dbm: 15.5
+- f_hz: 6000000000.0
+  gain_db: 15.0
+  nf_db: 5.0
+  iip3_dbm: 28.0
+  p1db_dbm: 15.0
+output_p1db_dbm_typ: 16.0
+stable: true

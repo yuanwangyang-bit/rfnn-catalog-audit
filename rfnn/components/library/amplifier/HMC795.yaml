@@ -1,0 +1,40 @@
+# Analog Devices HMC795 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc795.pdf
+
+part_number: HMC795
+manufacturer: Analog Devices
+description: 2-20 GHz GaAs pHEMT amplifier
+category: amplifier
+f_min_hz: 2000000000.0
+f_max_hz: 20000000000.0
+package: Die
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 80.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 20.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc795.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/HMC795.pdf
+role: driver
+gain:
+- f_hz: 6000000000.0
+  gain_db: 13.0
+  nf_db: 5.5
+  iip3_dbm: 26.0
+  p1db_dbm: 12.0
+- f_hz: 12000000000.0
+  gain_db: 12.0
+  nf_db: 6.0
+  iip3_dbm: 24.0
+  p1db_dbm: 11.0
+output_p1db_dbm_typ: 11.0
+stable: true

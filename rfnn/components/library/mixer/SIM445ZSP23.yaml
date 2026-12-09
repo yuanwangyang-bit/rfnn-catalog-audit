@@ -1,0 +1,38 @@
+# Sicore Semiconductor SIM445ZSP23 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=143
+
+part_number: SIM445ZSP23
+manufacturer: Sicore Semiconductor
+description: Sicore LO-driven mixer 2-20 GHz
+category: mixer
+f_min_hz: 2000000000.0
+f_max_hz: 20000000000.0
+package: see catalog
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20260709/1783577453983448.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table.
+  datasheet_file: datasheets/mixer/SIM445ZSP23.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+rf_min_hz: 2000000000.0
+rf_max_hz: 20000000000.0
+lo_min_hz: 1000000000.0
+lo_max_hz: 20000000000.0
+if_min_hz: 500000000.0
+if_max_hz: 9000000000.0
+conversion_loss_db_typ: 9.7
+iip3_dbm_typ: 24.7
+p1db_input_dbm_typ: 14.7
+lo_drive_dbm_typ: 10.0
+isolation:
+- f_hz: 11000000000.0
+  lo_to_rf_db: 40.0
+  lo_to_if_db: 30.0
+  rf_to_if_db: 20.0

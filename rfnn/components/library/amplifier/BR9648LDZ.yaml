@@ -1,0 +1,33 @@
+# Bonray BR9648LDZ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9648LDZ
+
+part_number: BR9648LDZ
+manufacturer: Bonray
+description: Bonray general 12-40 GHz
+category: amplifier
+f_min_hz: 12000000000.0
+f_max_hz: 40000000000.0
+package: 1.25*1.70
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9648LDZ
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/bare-die-products/gain-block-amplifiers. 高增益平坦度，低功耗
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 40.0
+role: general
+gain:
+- f_hz: 26000000000.0
+  gain_db: 11.01
+  nf_db: 3.0
+  iip3_dbm: 11.99
+  p1db_dbm: -0.009999999999999787
+output_p1db_dbm_typ: 11.0

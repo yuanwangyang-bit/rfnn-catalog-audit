@@ -1,0 +1,35 @@
+# Mini-Circuits MAR-8SM+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/pdfs/MAR-8SM+.pdf
+# Local PDF: datasheets/amplifier/MAR-8SM+.pdf
+
+part_number: MAR-8SM+
+manufacturer: Mini-Circuits
+description: Mini-Circuits amplifier MAR-8SM+
+category: amplifier
+f_min_hz: 1000000.0
+f_max_hz: 1000000000.0
+package: SOT-89
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 60.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 3.0
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/pdfs/MAR-8SM+.pdf
+  datasheet_rev: auto
+  datasheet_file: datasheets/amplifier/MAR-8SM+.pdf
+  captured_by: scraper:m14.4-pdf-0.2
+  captured_at: '2026-06-11T10:13:24Z'
+  notes: ''
+role: general
+gain:
+- f_hz: 500500000.0
+  gain_db: 15.0
+  nf_db: 3.0
+  iip3_dbm: 25.0
+  p1db_dbm: 12.0
+stable: true

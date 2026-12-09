@@ -1,0 +1,38 @@
+# Analog Devices HMC7586 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc7586.pdf
+
+part_number: HMC7586
+manufacturer: Analog Devices
+description: 71-76 GHz E-band GaAs I/Q downconverter with integrated LNA
+category: mixer
+f_min_hz: 71000000000.0
+f_max_hz: 76000000000.0
+package: Die 40-pad
+supplies:
+- rail: VDD
+  voltage_v: 3.3
+  current_typ_ma: 180.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 95.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc7586.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: Integrated x6 LO multiplier chain; negative CL = conversion gain.
+  datasheet_file: datasheets/mixer/HMC7586.pdf
+rf_min_hz: 71000000000.0
+rf_max_hz: 76000000000.0
+lo_min_hz: 11800000000.0
+lo_max_hz: 12700000000.0
+if_min_hz: 10000000.0
+if_max_hz: 5000000000.0
+conversion_loss_db_typ: -10.0
+iip3_dbm_typ: -5.0
+p1db_input_dbm_typ: -15.0
+nf_ssb_db_typ: 6.0
+lo_drive_dbm_typ: 0.0
+isolation: []

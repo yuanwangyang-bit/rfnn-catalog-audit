@@ -1,0 +1,46 @@
+# MACOM MAAM-011101 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://cdn.macom.com/datasheets/MAAM-011101.pdf
+
+part_number: MAAM-011101
+manufacturer: MACOM
+description: 4 - 20 GHz GaAs MMIC general-purpose amplifier
+category: amplifier
+f_min_hz: 4000000000.0
+f_max_hz: 20000000000.0
+package: QFN-16 4x4 mm
+supplies:
+- rail: VDD
+  voltage_v: 5.0
+  current_typ_ma: 350.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 45.0
+rohs: true
+provenance:
+  datasheet_url: https://cdn.macom.com/datasheets/MAAM-011101.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/MAAM-011101.pdf
+role: pa
+gain:
+- f_hz: 8000000000.0
+  gain_db: 22.0
+  nf_db: 6.0
+  iip3_dbm: 32.0
+  p1db_dbm: 18.0
+- f_hz: 12000000000.0
+  gain_db: 21.0
+  nf_db: 6.5
+  iip3_dbm: 30.0
+  p1db_dbm: 17.5
+- f_hz: 18000000000.0
+  gain_db: 19.0
+  nf_db: 7.0
+  iip3_dbm: 28.0
+  p1db_dbm: 17.0
+output_p1db_dbm_typ: 18.0
+output_psat_dbm_typ: 22.0
+stable: true

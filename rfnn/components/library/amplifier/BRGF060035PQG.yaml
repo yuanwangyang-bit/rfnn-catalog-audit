@@ -1,0 +1,33 @@
+# Bonray BRGF060035PQG -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BRGF060035PQG
+
+part_number: BRGF060035PQG
+manufacturer: Bonray
+description: Bonray pa 0.6-6 GHz
+category: amplifier
+f_min_hz: 600000000.0
+f_max_hz: 6000000000.0
+package: PQ
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BRGF060035PQG
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/internal-matched-power-amplifier. 超宽带
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 28.0
+  current_typ_ma: 100.0
+role: pa
+gain:
+- f_hz: 3300000000.0
+  gain_db: 9.0
+  nf_db: 5.0
+  iip3_dbm: 46.44068044350276
+  p1db_dbm: 36.44068044350276
+output_p1db_dbm_typ: 45.44068044350276

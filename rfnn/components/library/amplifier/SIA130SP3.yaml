@@ -1,0 +1,35 @@
+# Sicore Semiconductor SIA130SP3 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=107
+
+part_number: SIA130SP3
+manufacturer: Sicore Semiconductor
+description: Sicore driver amp 5-18 GHz
+category: amplifier
+f_min_hz: 5000000000.0
+f_max_hz: 18000000000.0
+package: 3*3 QFN 16L
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20240627/1719471822138416.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Single mid-band gain point from catalog.
+  datasheet_file: datasheets/amplifier/SIA130SP3.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 110.0
+role: driver
+gain:
+- f_hz: 11500000000.0
+  gain_db: 16.5
+  nf_db: 6.5
+  iip3_dbm: 14.5
+  p1db_dbm: 3.5
+output_p1db_dbm_typ: 20.0
+output_psat_dbm_typ: 21.0

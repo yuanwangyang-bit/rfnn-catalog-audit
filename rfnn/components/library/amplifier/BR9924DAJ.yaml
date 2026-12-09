@@ -1,0 +1,33 @@
+# Bonray BR9924DAJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9924DAJ
+
+part_number: BR9924DAJ
+manufacturer: Bonray
+description: Bonray lna 0.03-2 GHz
+category: amplifier
+f_min_hz: 30000000.0
+f_max_hz: 2000000000.0
+package: DFN8
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9924DAJ
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. Bypass，低功耗
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 21.0
+role: lna
+gain:
+- f_hz: 1015000000.0
+  gain_db: 16.6
+  nf_db: 1.4
+  iip3_dbm: 9.899999999999999
+  p1db_dbm: 2.799999999999997
+output_p1db_dbm_typ: 19.4

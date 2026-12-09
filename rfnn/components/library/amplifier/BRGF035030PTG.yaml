@@ -1,0 +1,33 @@
+# Bonray BRGF035030PTG -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BRGF035030PTG
+
+part_number: BRGF035030PTG
+manufacturer: Bonray
+description: Bonray pa 2.7-3.5 GHz
+category: amplifier
+f_min_hz: 2700000000.0
+f_max_hz: 3500000000.0
+package: PT
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BRGF035030PTG
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/internal-matched-power-amplifier. 高增益，高效率
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 28.0
+  current_typ_ma: 100.0
+role: pa
+gain:
+- f_hz: 3100000000.0
+  gain_db: 25.0
+  nf_db: 5.0
+  iip3_dbm: 29.771212547196626
+  p1db_dbm: 19.771212547196626
+output_p1db_dbm_typ: 44.771212547196626

@@ -1,0 +1,33 @@
+# Mini-Circuits LFCN-1000+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-1000%2B
+# Local PDF: datasheets/filter/LFCN-1000+.pdf
+
+part_number: LFCN-1000+
+manufacturer: Mini-Circuits
+description: Mini-Circuits LPF LFCN-1000+
+category: filter
+f_min_hz: 10000000.0
+f_max_hz: 1200000000.0
+package: 0805 SMD
+supplies: []
+temperature:
+  t_min_c: -55.0
+  t_max_c: 100.0
+price_usd: 1.8
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-1000%2B
+  datasheet_rev: auto
+  datasheet_file: datasheets/filter/LFCN-1000+.pdf
+  captured_by: scraper:m14.4-pdf-0.2
+  captured_at: '2026-06-11T10:14:20Z'
+  notes: ''
+filter_kind: lpf
+technology: lc
+f_passband_low_hz: 10000000.0
+f_passband_high_hz: 1000000000.0
+insertion_loss_db_typ: 1.5
+ripple_db_typ: 1.0
+order_implied: 5
+stopband_attenuation_db: 30.0
+stopband_offset_hz: 1500000000.0

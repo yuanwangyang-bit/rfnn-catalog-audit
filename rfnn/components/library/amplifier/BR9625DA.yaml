@@ -1,0 +1,35 @@
+# Bonray BR9625DA -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9625DA
+
+part_number: BR9625DA
+manufacturer: Bonray
+description: Bonray lna 0.7-6 GHz
+category: amplifier
+f_min_hz: 700000000.0
+f_max_hz: 6000000000.0
+package: DFN8
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2025/12/BR9625DA-Low-Noise-Amplifier_V2.0.1.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 关断功能，超低噪声; PDF archived
+    from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR9625DA.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 69.0
+role: lna
+gain:
+- f_hz: 3350000000.0
+  gain_db: 17.9
+  nf_db: 0.6
+  iip3_dbm: 18.9
+  p1db_dbm: 2.200000000000003
+output_p1db_dbm_typ: 20.1

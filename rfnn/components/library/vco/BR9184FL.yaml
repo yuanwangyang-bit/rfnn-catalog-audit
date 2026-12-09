@@ -1,0 +1,45 @@
+# Bonray BR9184FL -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9184FL
+
+part_number: BR9184FL
+manufacturer: Bonray
+description: Bonray VCO 13-14.9 GHz
+category: vco
+f_min_hz: 13000000000.0
+f_max_hz: 14900000000.0
+package: QFN32
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9184FL
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/vco. PN curve extrapolated from listing (≤-103).
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 300.0
+f_tune_min_hz: 13000000000.0
+f_tune_max_hz: 14900000000.0
+k_vco_hz_per_v_typ: 380000000.0
+output_power_dbm_typ: 4.0
+phase_noise:
+- offset_hz: 1000.0
+  pn_dbc_hz: -63.0
+  f_carrier_hz: 13950000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -83.0
+  f_carrier_hz: 13950000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -103.0
+  f_carrier_hz: 13950000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -123.0
+  f_carrier_hz: 13950000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -133.0
+  f_carrier_hz: 13950000000.0

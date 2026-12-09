@@ -1,0 +1,40 @@
+# Qorvo CMD264P3 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.qorvo.com/products/d/da007580
+
+part_number: CMD264P3
+manufacturer: Qorvo
+description: 6-18 GHz low-noise amplifier
+category: amplifier
+f_min_hz: 6000000000.0
+f_max_hz: 18000000000.0
+package: QFN-12 3x3 mm
+supplies:
+- rail: VDD
+  voltage_v: 3.0
+  current_typ_ma: 63.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 7.0
+rohs: true
+provenance:
+  datasheet_url: https://www.qorvo.com/products/d/da007580
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/CMD264P3.pdf
+role: lna
+gain:
+- f_hz: 8000000000.0
+  gain_db: 25.0
+  nf_db: 1.7
+  iip3_dbm: 24.0
+  p1db_dbm: 11.0
+- f_hz: 12000000000.0
+  gain_db: 24.0
+  nf_db: 1.9
+  iip3_dbm: 23.0
+  p1db_dbm: 10.5
+output_p1db_dbm_typ: 11.0
+stable: true

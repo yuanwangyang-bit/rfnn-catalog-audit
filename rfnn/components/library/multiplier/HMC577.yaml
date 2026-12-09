@@ -1,0 +1,31 @@
+# Analog Devices HMC577 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc577.pdf
+
+part_number: HMC577
+manufacturer: Analog Devices
+description: 12-25 GHz GaAs passive x2 harmonic frequency multiplier
+category: multiplier
+f_min_hz: 12000000000.0
+f_max_hz: 25000000000.0
+package: Die
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 20.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc577.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/multiplier/HMC577.pdf
+multiplication_factor: 2
+topology: harmonic_generator
+additive_pn_floor_dbc_hz: -158.0
+harmonic_suppression_db: 18.0
+conversion_gain_db_typ: -8.0
+input_power_dbm_min: 5.0
+input_power_dbm_max: 15.0
+output_power_dbm_typ: 5.0

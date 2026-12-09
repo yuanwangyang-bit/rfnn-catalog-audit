@@ -1,0 +1,38 @@
+# Analog Devices AD8342 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/ad8342.pdf
+
+part_number: AD8342
+manufacturer: Analog Devices
+description: 0.8-2.5 GHz RF vector multiplier / active mixer
+category: mixer
+f_min_hz: 800000000.0
+f_max_hz: 2500000000.0
+package: LFCSP-24 4x4 mm
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 85.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 14.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/ad8342.pdf
+  datasheet_rev: Rev. C
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/mixer/AD8342.pdf
+rf_min_hz: 800000000.0
+rf_max_hz: 2500000000.0
+lo_min_hz: 800000000.0
+lo_max_hz: 2500000000.0
+if_min_hz: 1000000.0
+if_max_hz: 500000000.0
+conversion_loss_db_typ: -2.0
+iip3_dbm_typ: 24.0
+p1db_input_dbm_typ: 4.0
+nf_ssb_db_typ: 12.0
+lo_drive_dbm_typ: 0.0
+isolation: []

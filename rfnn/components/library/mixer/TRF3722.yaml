@@ -1,0 +1,38 @@
+# Texas Instruments TRF3722 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.ti.com/lit/ds/symlink/trf3722.pdf
+
+part_number: TRF3722
+manufacturer: Texas Instruments
+description: 0.4-4.2 GHz high-linearity IQ modulator with integrated PLL/VCO
+category: mixer
+f_min_hz: 400000000.0
+f_max_hz: 4200000000.0
+package: VQFN-48 7x7 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 200.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 22.0
+rohs: true
+provenance:
+  datasheet_url: https://www.ti.com/lit/ds/symlink/trf3722.pdf
+  datasheet_rev: SLOS719E
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/mixer/TRF3722.pdf
+rf_min_hz: 400000000.0
+rf_max_hz: 4200000000.0
+lo_min_hz: 280000000.0
+lo_max_hz: 4100000000.0
+if_min_hz: 1000000.0
+if_max_hz: 500000000.0
+conversion_loss_db_typ: -3.5
+iip3_dbm_typ: 31.0
+p1db_input_dbm_typ: 6.0
+nf_ssb_db_typ: 11.0
+lo_drive_dbm_typ: 0.0
+isolation: []

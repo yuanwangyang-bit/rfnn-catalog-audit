@@ -1,0 +1,43 @@
+# Analog Devices HMC1126LP3E -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc1126lp3e.pdf
+
+part_number: HMC1126LP3E
+manufacturer: Analog Devices
+description: 24-44 GHz GaAs distributed amplifier (QFN)
+category: amplifier
+f_min_hz: 24000000000.0
+f_max_hz: 44000000000.0
+package: QFN-16 3x3 mm
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 200.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 48.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc1126lp3e.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: Packaged variant of HMC1126.
+  datasheet_file: datasheets/amplifier/HMC1126LP3E.pdf
+role: driver
+gain:
+- f_hz: 28000000000.0
+  gain_db: 12.0
+  nf_db: 6.0
+  iip3_dbm: 24.0
+  p1db_dbm: 14.0
+- f_hz: 36000000000.0
+  gain_db: 11.0
+  nf_db: 6.5
+  iip3_dbm: 22.0
+  p1db_dbm: 13.5
+output_p1db_dbm_typ: 14.0
+output_psat_dbm_typ: 16.0
+s11_db_typ: -8.0
+s22_db_typ: -7.0
+stable: true

@@ -1,0 +1,33 @@
+# Bonray BR9712LDZ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9712LDZ
+
+part_number: BR9712LDZ
+manufacturer: Bonray
+description: Bonray pa 15-17.5 GHz
+category: amplifier
+f_min_hz: 15000000000.0
+f_max_hz: 17500000000.0
+package: 2.10*1.30
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9712LDZ
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/bare-die-products/mmic-power-amplifiers. 高效率，高增益
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 28.0
+  current_typ_ma: 100.0
+role: pa
+gain:
+- f_hz: 16250000000.0
+  gain_db: 26.0
+  nf_db: 5.0
+  iip3_dbm: 18.771212547196626
+  p1db_dbm: 8.771212547196626
+output_p1db_dbm_typ: 34.771212547196626

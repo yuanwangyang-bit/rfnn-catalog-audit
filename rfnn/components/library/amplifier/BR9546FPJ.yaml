@@ -1,0 +1,35 @@
+# Bonray BR9546FPJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9546FPJ
+
+part_number: BR9546FPJ
+manufacturer: Bonray
+description: Bonray driver 1.5-2.4 GHz
+category: amplifier
+f_min_hz: 1500000000.0
+f_max_hz: 2400000000.0
+package: QFN24
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2025/03/BR9546FPJ-4W-Driver-Amplifier_V2.0.1.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/driver-amplifiers. 高功率，高增益，+5V供电; PDF archived
+    from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR9546FPJ.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 99.0
+role: driver
+gain:
+- f_hz: 1950000000.0
+  gain_db: 35.7
+  nf_db: 3.0
+  iip3_dbm: 9.299999999999997
+  p1db_dbm: 0.5
+output_p1db_dbm_typ: 36.2

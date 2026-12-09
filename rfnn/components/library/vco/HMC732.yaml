@@ -1,0 +1,57 @@
+# Analog Devices HMC732LC4B -- 6-12 GHz companion to HMC733.
+
+part_number: HMC732
+manufacturer: Analog Devices
+description: 6-12 GHz wideband MMIC VCO with buffer amplifier
+category: vco
+f_min_hz: 6.0e9
+f_max_hz: 12.0e9
+f_tune_min_hz: 6.0e9
+f_tune_max_hz: 12.0e9
+k_vco_hz_per_v_typ: 260.0e6
+output_power_dbm_typ: 1.0
+pushing_hz_per_v: 85.0e6
+pulling_hz_pp: 7.0e6
+harmonic_2f_dbc: -12.0
+phase_noise:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -45.0
+  f_carrier_hz: 9.0e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -65.0
+  f_carrier_hz: 9.0e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -95.0
+  f_carrier_hz: 9.0e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -115.0
+  f_carrier_hz: 9.0e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -135.0
+  f_carrier_hz: 9.0e9
+package: LC4B 4x4 mm SMT
+size:
+  length_mm: 4.0
+  width_mm: 4.0
+  height_mm: 1.2
+  source: datasheet
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 57.0
+- rail: VTUNE
+  voltage_v: 23.0
+  current_typ_ma: 0.01
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 61.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc732.pdf
+  datasheet_rev: v04.0514
+  captured_by: manual:high-q-offset-pack
+  captured_at: '2026-09-03T03:40:00Z'
+  notes: >-
+    6-12 GHz, Pout +1 dBm, -65 / -95 dBc/Hz at 10 / 100 kHz, +5 V / 57 mA,
+    Vtune 0-23 V. 1 kHz / 1 MHz / 10 MHz extrapolated 20 dB/dec.
+    Kv about 6 GHz / 23 V. Package 4x4 mm LC4B.

@@ -1,0 +1,38 @@
+# Texas Instruments TRF3765 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.ti.com/lit/ds/symlink/trf3765.pdf
+
+part_number: TRF3765
+manufacturer: Texas Instruments
+description: 0.7-2.7 GHz direct-conversion IQ receiver (integrated downconverter)
+category: mixer
+f_min_hz: 700000000.0
+f_max_hz: 2700000000.0
+package: VQFN-32 5x5 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 180.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 18.0
+rohs: true
+provenance:
+  datasheet_url: https://www.ti.com/lit/ds/symlink/trf3765.pdf
+  datasheet_rev: SLOS721D
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: Integrated IQ receiver; CL negative = conversion gain.
+  datasheet_file: datasheets/mixer/TRF3765.pdf
+rf_min_hz: 700000000.0
+rf_max_hz: 2700000000.0
+lo_min_hz: 700000000.0
+lo_max_hz: 2700000000.0
+if_min_hz: 1000000.0
+if_max_hz: 300000000.0
+conversion_loss_db_typ: -2.0
+iip3_dbm_typ: 25.0
+p1db_input_dbm_typ: 4.0
+nf_ssb_db_typ: 13.0
+lo_drive_dbm_typ: 0.0
+isolation: []

@@ -1,0 +1,48 @@
+# Qorvo CMD283C3 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.qorvo.com/products/d/da007363
+
+part_number: CMD283C3
+manufacturer: Qorvo
+description: 2-6 GHz C-band ultra-low-noise amplifier MMIC
+category: amplifier
+f_min_hz: 2000000000.0
+f_max_hz: 6000000000.0
+package: QFN-12 3x3 mm
+supplies:
+- rail: VDD
+  voltage_v: 5.0
+  current_typ_ma: 42.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 18.0
+rohs: true
+provenance:
+  datasheet_url: https://www.qorvo.com/products/d/da007363
+  datasheet_rev: Rev. B
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/CMD283C3.pdf
+role: lna
+gain:
+- f_hz: 2500000000.0
+  gain_db: 26.0
+  nf_db: 0.8
+  iip3_dbm: 24.0
+  p1db_dbm: 15.0
+- f_hz: 4000000000.0
+  gain_db: 27.0
+  nf_db: 0.6
+  iip3_dbm: 26.0
+  p1db_dbm: 16.0
+- f_hz: 5500000000.0
+  gain_db: 25.5
+  nf_db: 0.9
+  iip3_dbm: 23.0
+  p1db_dbm: 15.5
+output_p1db_dbm_typ: 16.0
+output_psat_dbm_typ: 18.0
+s11_db_typ: -12.0
+s22_db_typ: -10.0
+stable: true

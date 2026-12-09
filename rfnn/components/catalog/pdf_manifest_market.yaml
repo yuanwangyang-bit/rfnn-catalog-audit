@@ -1,0 +1,634 @@
+# M14.4 market manifest — real catalogue SKUs
+# Regenerate: python scripts/generate_market_manifest.py
+
+parts:
+- part_number: GALI-1+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-1+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-1%2B
+  price_usd: 3.0
+- part_number: GALI-2+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-2+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-2%2B
+  price_usd: 3.0
+- part_number: GALI-3+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-3+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-3%2B
+  price_usd: 3.0
+- part_number: GALI-4+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-4+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-4%2B
+  price_usd: 3.0
+- part_number: GALI-5+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-5+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-5%2B
+  price_usd: 3.0
+- part_number: GALI-6+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-6+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-6%2B
+  price_usd: 3.0
+- part_number: GALI-21+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-21+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-21%2B
+  price_usd: 3.0
+- part_number: GALI-24+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-24+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-24%2B
+  price_usd: 3.0
+- part_number: GALI-29+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-29+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-29%2B
+  price_usd: 3.0
+- part_number: GALI-33+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-33+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-33%2B
+  price_usd: 3.0
+- part_number: GALI-39+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-39+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-39%2B
+  price_usd: 3.0
+- part_number: GALI-51+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-51+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-51%2B
+  price_usd: 3.0
+- part_number: GALI-52+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-52+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-52%2B
+  price_usd: 3.0
+- part_number: GALI-55+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-55+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-55%2B
+  price_usd: 3.0
+- part_number: GALI-59+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-59+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-59%2B
+  price_usd: 3.0
+- part_number: GALI-74+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-74+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-74%2B
+  price_usd: 3.0
+- part_number: GALI-84+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier GALI-84+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-84%2B
+  price_usd: 3.0
+- part_number: ERA-3+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier ERA-3+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=ERA-3%2B
+  price_usd: 3.0
+- part_number: PGA-103+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier PGA-103+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=PGA-103%2B
+  price_usd: 3.0
+- part_number: PHA-1+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier PHA-1+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=PHA-1%2B
+  price_usd: 3.0
+- part_number: AVA-2183+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier AVA-2183+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=AVA-2183%2B
+  price_usd: 3.0
+- part_number: TSS-53LNB+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier TSS-53LNB+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=TSS-53LNB%2B
+  price_usd: 3.0
+- part_number: MAR-8SM+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier MAR-8SM+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=MAR-8SM%2B
+  price_usd: 3.0
+- part_number: MNA-6A+
+  category: amplifier
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits amplifier MNA-6A+
+  role: general
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=MNA-6A%2B
+  price_usd: 3.0
+- part_number: LFCN-500+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-500+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-500%2B
+  price_usd: 1.8
+- part_number: LFCN-800+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-800+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-800%2B
+  price_usd: 1.8
+- part_number: LFCN-1000+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-1000+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-1000%2B
+  price_usd: 1.8
+- part_number: LFCN-1200+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-1200+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-1200%2B
+  price_usd: 1.8
+- part_number: LFCN-1400+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-1400+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-1400%2B
+  price_usd: 1.8
+- part_number: LFCN-1600+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-1600+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-1600%2B
+  price_usd: 1.8
+- part_number: LFCN-1800+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-1800+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-1800%2B
+  price_usd: 1.8
+- part_number: LFCN-1900+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-1900+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-1900%2B
+  price_usd: 1.8
+- part_number: LFCN-2000+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-2000+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-2000%2B
+  price_usd: 1.8
+- part_number: LFCN-2200+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-2200+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-2200%2B
+  price_usd: 1.8
+- part_number: LFCN-2400+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-2400+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-2400%2B
+  price_usd: 1.8
+- part_number: LFCN-2800+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-2800+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-2800%2B
+  price_usd: 1.8
+- part_number: LFCN-3000+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-3000+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-3000%2B
+  price_usd: 1.8
+- part_number: LFCN-3500+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-3500+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-3500%2B
+  price_usd: 1.8
+- part_number: LFCN-3800+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-3800+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-3800%2B
+  price_usd: 1.8
+- part_number: LFCN-4000+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-4000+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-4000%2B
+  price_usd: 1.8
+- part_number: LFCN-4500+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-4500+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-4500%2B
+  price_usd: 1.8
+- part_number: LFCN-5000+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-5000+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-5000%2B
+  price_usd: 1.8
+- part_number: LFCN-5250+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-5250+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-5250%2B
+  price_usd: 1.8
+- part_number: LFCN-6000+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-6000+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-6000%2B
+  price_usd: 1.8
+- part_number: LFCN-7200+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits LPF LFCN-7200+
+  filter_kind: lpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=LFCN-7200%2B
+  price_usd: 1.8
+- part_number: BFCN-1520+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits BPF BFCN-1520+
+  filter_kind: bpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-1520%2B
+  price_usd: 1.8
+- part_number: BFCN-1575+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits BPF BFCN-1575+
+  filter_kind: bpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-1575%2B
+  price_usd: 1.8
+- part_number: BFCN-1850+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits BPF BFCN-1850+
+  filter_kind: bpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-1850%2B
+  price_usd: 1.8
+- part_number: BFCN-1900+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits BPF BFCN-1900+
+  filter_kind: bpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-1900%2B
+  price_usd: 1.8
+- part_number: BFCN-2435+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits BPF BFCN-2435+
+  filter_kind: bpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-2435%2B
+  price_usd: 1.8
+- part_number: BFCN-2500+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits BPF BFCN-2500+
+  filter_kind: bpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-2500%2B
+  price_usd: 1.8
+- part_number: BFCN-2700+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits BPF BFCN-2700+
+  filter_kind: bpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-2700%2B
+  price_usd: 1.8
+- part_number: BFCN-5750+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits BPF BFCN-5750+
+  filter_kind: bpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-5750%2B
+  price_usd: 1.8
+- part_number: BFCN-8400+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits BPF BFCN-8400+
+  filter_kind: bpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-8400%2B
+  price_usd: 1.8
+- part_number: BFCN-8000+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits BPF BFCN-8000+
+  filter_kind: bpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-8000%2B
+  price_usd: 1.8
+- part_number: ZBP-915+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits BPF ZBP-915+
+  filter_kind: bpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=ZBP-915%2B
+  price_usd: 1.8
+- part_number: VLF-5000+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits HPF VLF-5000+
+  filter_kind: hpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=VLF-5000%2B
+  price_usd: 1.8
+- part_number: VLF-6400+
+  category: filter
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits HPF VLF-6400+
+  filter_kind: hpf
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=VLF-6400%2B
+  price_usd: 1.8
+- part_number: ZX05-1-S+
+  category: mixer
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits mixer ZX05-1-S+
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=ZX05-1-S%2B
+  price_usd: 40.0
+- part_number: ZX05-83-S+
+  category: mixer
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits mixer ZX05-83-S+
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=ZX05-83-S%2B
+  price_usd: 40.0
+- part_number: ZX05-153-S+
+  category: mixer
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits mixer ZX05-153-S+
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=ZX05-153-S%2B
+  price_usd: 40.0
+- part_number: ZEM-4300+
+  category: mixer
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits mixer ZEM-4300+
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=ZEM-4300%2B
+  price_usd: 40.0
+- part_number: ROS-2180+
+  category: vco
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits VCO ROS-2180+
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=ROS-2180%2B
+  price_usd: 70.0
+- part_number: ROS-2500+
+  category: vco
+  manufacturer: Mini-Circuits
+  description: Mini-Circuits VCO ROS-2500+
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=ROS-2500%2B
+  price_usd: 70.0
+- part_number: LMX1204
+  category: pll_chip
+  manufacturer: Texas Instruments
+  description: 200 MHz - 12.8 GHz PLL
+  datasheet_url: https://www.ti.com/lit/ds/symlink/lmx1204.pdf
+  price_usd: 22.0
+  overrides:
+    f_min_hz: 200000000.0
+    f_max_hz: 12800000000.0
+    arch: frac_n_delta_sigma
+    f_pfd_max_hz: 200000000.0
+    f_ref_max_hz: 1400000000.0
+    f_vco_min_hz: 6400000000.0
+    f_vco_max_hz: 12800000000.0
+    has_internal_vco: true
+    n_div_min: 8
+    n_div_max: 524287
+    cp_current_min_ua: 225.0
+    cp_current_max_ua: 3600.0
+    cp_current_step_ua: 225.0
+    fom_dbc_hz: -231.0
+    flicker_dbc_hz: -125.0
+    integrated_vco_pn:
+    - offset_hz: 1000.0
+      pn_dbc_hz: -80.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 10000.0
+      pn_dbc_hz: -102.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 100000.0
+      pn_dbc_hz: -112.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 1000000.0
+      pn_dbc_hz: -132.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 10000000.0
+      pn_dbc_hz: -152.0
+      f_carrier_hz: 9600000000.0
+    spur_floor_dbc: -60.0
+    package: VQFN-40 6x6 mm
+    supplies:
+    - rail: VCC
+      voltage_v: 3.3
+      current_typ_ma: 250.0
+    temperature:
+      t_min_c: -40.0
+      t_max_c: 105.0
+- part_number: LMX1205
+  category: pll_chip
+  manufacturer: Texas Instruments
+  description: 200 MHz - 12.8 GHz PLL (dual)
+  datasheet_url: https://www.ti.com/lit/ds/symlink/lmx1205.pdf
+  price_usd: 22.0
+  overrides:
+    f_min_hz: 200000000.0
+    f_max_hz: 12800000000.0
+    arch: frac_n_delta_sigma
+    f_pfd_max_hz: 200000000.0
+    f_ref_max_hz: 1400000000.0
+    f_vco_min_hz: 6400000000.0
+    f_vco_max_hz: 12800000000.0
+    has_internal_vco: true
+    n_div_min: 8
+    n_div_max: 524287
+    cp_current_min_ua: 225.0
+    cp_current_max_ua: 3600.0
+    cp_current_step_ua: 225.0
+    fom_dbc_hz: -231.0
+    flicker_dbc_hz: -125.0
+    integrated_vco_pn:
+    - offset_hz: 1000.0
+      pn_dbc_hz: -80.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 10000.0
+      pn_dbc_hz: -102.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 100000.0
+      pn_dbc_hz: -112.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 1000000.0
+      pn_dbc_hz: -132.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 10000000.0
+      pn_dbc_hz: -152.0
+      f_carrier_hz: 9600000000.0
+    spur_floor_dbc: -60.0
+    package: VQFN-40 6x6 mm
+    supplies:
+    - rail: VCC
+      voltage_v: 3.3
+      current_typ_ma: 250.0
+    temperature:
+      t_min_c: -40.0
+      t_max_c: 105.0
+- part_number: LMX1214
+  category: pll_chip
+  manufacturer: Texas Instruments
+  description: 200 MHz - 12.8 GHz PLL (dual)
+  datasheet_url: https://www.ti.com/lit/ds/symlink/lmx1214.pdf
+  price_usd: 22.0
+  overrides:
+    f_min_hz: 200000000.0
+    f_max_hz: 12800000000.0
+    arch: frac_n_delta_sigma
+    f_pfd_max_hz: 200000000.0
+    f_ref_max_hz: 1400000000.0
+    f_vco_min_hz: 6400000000.0
+    f_vco_max_hz: 12800000000.0
+    has_internal_vco: true
+    n_div_min: 8
+    n_div_max: 524287
+    cp_current_min_ua: 225.0
+    cp_current_max_ua: 3600.0
+    cp_current_step_ua: 225.0
+    fom_dbc_hz: -231.0
+    flicker_dbc_hz: -125.0
+    integrated_vco_pn:
+    - offset_hz: 1000.0
+      pn_dbc_hz: -80.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 10000.0
+      pn_dbc_hz: -102.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 100000.0
+      pn_dbc_hz: -112.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 1000000.0
+      pn_dbc_hz: -132.0
+      f_carrier_hz: 9600000000.0
+    - offset_hz: 10000000.0
+      pn_dbc_hz: -152.0
+      f_carrier_hz: 9600000000.0
+    spur_floor_dbc: -60.0
+    package: VQFN-40 6x6 mm
+    supplies:
+    - rail: VCC
+      voltage_v: 3.3
+      current_typ_ma: 250.0
+    temperature:
+      t_min_c: -40.0
+      t_max_c: 105.0
+- part_number: LMX2571
+  category: pll_chip
+  manufacturer: Texas Instruments
+  description: 12.5 MHz - 6.4 GHz PLL
+  datasheet_url: https://www.ti.com/lit/ds/symlink/lmx2571.pdf
+  price_usd: 22.0
+  overrides:
+    f_min_hz: 12500000.0
+    f_max_hz: 6400000000.0
+    arch: frac_n_delta_sigma
+    f_pfd_max_hz: 200000000.0
+    f_ref_max_hz: 1400000000.0
+    f_vco_min_hz: 3200000000.0
+    f_vco_max_hz: 6400000000.0
+    has_internal_vco: true
+    n_div_min: 8
+    n_div_max: 524287
+    cp_current_min_ua: 225.0
+    cp_current_max_ua: 3600.0
+    cp_current_step_ua: 225.0
+    fom_dbc_hz: -231.0
+    flicker_dbc_hz: -125.0
+    integrated_vco_pn:
+    - offset_hz: 1000.0
+      pn_dbc_hz: -80.0
+      f_carrier_hz: 4800000000.0
+    - offset_hz: 10000.0
+      pn_dbc_hz: -102.0
+      f_carrier_hz: 4800000000.0
+    - offset_hz: 100000.0
+      pn_dbc_hz: -112.0
+      f_carrier_hz: 4800000000.0
+    - offset_hz: 1000000.0
+      pn_dbc_hz: -132.0
+      f_carrier_hz: 4800000000.0
+    - offset_hz: 10000000.0
+      pn_dbc_hz: -152.0
+      f_carrier_hz: 4800000000.0
+    spur_floor_dbc: -60.0
+    package: VQFN-40 6x6 mm
+    supplies:
+    - rail: VCC
+      voltage_v: 3.3
+      current_typ_ma: 250.0
+    temperature:
+      t_min_c: -40.0
+      t_max_c: 105.0

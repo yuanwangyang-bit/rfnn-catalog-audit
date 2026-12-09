@@ -1,0 +1,46 @@
+# Analog Devices ADL5725 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/adl5725.pdf
+
+part_number: ADL5725
+manufacturer: Analog Devices
+description: 17.7 - 19.7 GHz SiGe low-noise amplifier
+category: amplifier
+f_min_hz: 17700000000.0
+f_max_hz: 19700000000.0
+package: LFCSP-8 2x2 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 85.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 32.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/adl5725.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/ADL5725.pdf
+role: lna
+gain:
+- f_hz: 17700000000.0
+  gain_db: 20.0
+  nf_db: 2.0
+  iip3_dbm: 5.0
+  p1db_dbm: 0.0
+- f_hz: 18700000000.0
+  gain_db: 20.5
+  nf_db: 1.9
+  iip3_dbm: 5.5
+  p1db_dbm: 0.5
+- f_hz: 19700000000.0
+  gain_db: 19.5
+  nf_db: 2.1
+  iip3_dbm: 4.5
+  p1db_dbm: -0.5
+output_p1db_dbm_typ: 0.0
+output_psat_dbm_typ: 2.0
+stable: true

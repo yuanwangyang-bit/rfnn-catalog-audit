@@ -1,0 +1,35 @@
+# Bonray BR9115TA -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9115TA
+
+part_number: BR9115TA
+manufacturer: Bonray
+description: Bonray lna 0.001-4 GHz
+category: amplifier
+f_min_hz: 1000000.0
+f_max_hz: 4000000000.0
+package: SOT89
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2025/12/BR9115TA-LNA_V2.0.0.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 高增益，低噪声; PDF archived
+    from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR9115TA.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 67.0
+role: lna
+gain:
+- f_hz: 2000500000.0
+  gain_db: 31.7
+  nf_db: 1.2
+  iip3_dbm: -6.399999999999999
+  p1db_dbm: -16.6
+output_p1db_dbm_typ: 15.1

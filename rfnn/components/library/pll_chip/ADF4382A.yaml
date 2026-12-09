@@ -1,0 +1,65 @@
+# Analog Devices ADF4382A -- same PLL as ADF4382, narrower RF range
+# (÷1 / ÷2 / ÷4 only; no ÷8/÷16).
+
+part_number: ADF4382A
+manufacturer: Analog Devices
+description: 2.875 GHz - 21 GHz ultra-low-jitter synthesizer (ADF4382 PLL, ÷1/2/4 only)
+category: pll_chip
+f_min_hz: 2.875e9
+f_max_hz: 21.0e9
+package: LGA-48 7x7 mm
+size:
+  length_mm: 7.0
+  width_mm: 7.0
+  height_mm: 0.9
+  source: datasheet
+supplies:
+- rail: V3.3V
+  voltage_v: 3.3
+  current_typ_ma: 510.0
+- rail: V5_VCO
+  voltage_v: 5.0
+  current_typ_ma: 195.0
+- rail: V5_CP
+  voltage_v: 5.0
+  current_typ_ma: 70.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 105.0
+rohs: true
+arch: frac_n_delta_sigma
+mash_order: 3
+f_pfd_max_hz: 625.0e6
+f_ref_max_hz: 4.5e9
+f_vco_min_hz: 11.5e9
+f_vco_max_hz: 21.0e9
+has_internal_vco: true
+output_mult_max: 1
+channel_div_max: 4
+n_div_min: 10
+n_div_max: 4095
+cp_current_min_ua: 790.0
+cp_current_max_ua: 11100.0
+cp_current_step_ua: 687.0
+fom_dbc_hz: -239.0
+flicker_dbc_hz: -147.0
+integrated_vco_pn:
+- offset_hz: 100.0e3
+  pn_dbc_hz: -103.0
+  f_carrier_hz: 20.0e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -125.0
+  f_carrier_hz: 20.0e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -144.0
+  f_carrier_hz: 20.0e9
+spur_floor_dbc: -90.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/adf4382a.pdf
+  datasheet_rev: Rev. A
+  captured_by: manual:adf43xx-2026-09
+  captured_at: '2026-09-21T00:00:00Z'
+  notes: >-
+    Same -239 / -147 PLL as ADF4382. VCO 11.5-21 GHz fundamental.
+    Outputs: fundamental, ÷2 (5.75-10.5 GHz), ÷4 (2.875-5.25 GHz).
+    Typical 20 fs at 20 GHz.

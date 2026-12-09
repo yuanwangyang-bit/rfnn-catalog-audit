@@ -1,0 +1,33 @@
+# Bonray BR9383LDL -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9383LDL
+
+part_number: BR9383LDL
+manufacturer: Bonray
+description: Bonray lna 18-32 GHz
+category: amplifier
+f_min_hz: 18000000000.0
+f_max_hz: 32000000000.0
+package: 1.80*1.00
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9383LDL
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/bare-die-products/low-noise-amplifiers. 高增益，正增益斜率
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 67.0
+role: lna
+gain:
+- f_hz: 25000000000.0
+  gain_db: 25.51
+  nf_db: 1.7
+  iip3_dbm: -0.5100000000000016
+  p1db_dbm: -12.510000000000002
+output_p1db_dbm_typ: 13.0

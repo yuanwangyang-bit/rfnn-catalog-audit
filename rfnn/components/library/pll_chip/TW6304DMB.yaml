@@ -1,0 +1,70 @@
+# Tuowei TW6304DMB -- 31.25 MHz to 4 GHz integer/frac-N with 2-4 GHz VCO.
+# Transcribed from TW6304DMB 详细手册 REV 1.0 (2025.08).
+
+part_number: TW6304DMB
+manufacturer: Tuowei Electronics
+description: 31.25 MHz - 4 GHz integer/fractional-N synthesizer with 2-4 GHz integrated VCO
+category: pll_chip
+f_min_hz: 31.25e6
+f_max_hz: 4.0e9
+package: die 2.3x2.0 mm
+size:
+  length_mm: 2.3
+  width_mm: 2.0
+  height_mm: 0.15
+  source: datasheet
+supplies:
+- rail: VDD33
+  voltage_v: 3.3
+  current_typ_ma: 175.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+rohs: true
+arch: frac_n_delta_sigma
+mash_order: 3
+f_pfd_max_hz: 200.0e6
+f_ref_max_hz: 800.0e6
+f_vco_min_hz: 2.0e9
+f_vco_max_hz: 4.0e9
+has_internal_vco: true
+output_mult_max: 1
+channel_div_max: 64
+n_div_min: 16
+n_div_max: 262143
+cp_current_min_ua: 120.0
+cp_current_max_ua: 3720.0
+cp_current_step_ua: 120.0
+# Integer-mode normalised floor and 1/f (1 GHz / 10 kHz convention).
+fom_dbc_hz: -233.0
+flicker_dbc_hz: -126.0
+# Free-running VCO at 3 GHz (mid-band table in §4.1).
+integrated_vco_pn:
+- offset_hz: 10.0e3
+  pn_dbc_hz: -77.0
+  f_carrier_hz: 3.0e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -105.0
+  f_carrier_hz: 3.0e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 3.0e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 3.0e9
+spur_floor_dbc: -70.0
+provenance:
+  datasheet_url: https://www.tuowei-elec.com/
+  datasheet_rev: REV 1.0 2025.08
+  datasheet_file: datasheets/pll_chip/TW6304DMB.pdf
+  captured_by: manual:tw6304-2026-09
+  captured_at: '2026-09-21T00:00:00Z'
+  notes: >-
+    VCO 2-4 GHz, channel div 1..64 down to 31.25 MHz. Integer PFD max
+    200 MHz, fractional 150 MHz. LNORM -233 integer / -227 fractional.
+    PNPLL_1/f = -126 dBc/Hz using
+    L = -126 + 20·log(f_vco/1 GHz) - 10·log(offset/10 kHz).
+    Closed-loop typical (f_pfd=100 MHz, BW~300 kHz):
+    2 GHz -113/-119/-122/-126; 3 GHz -110/-116/-119/-123;
+    4 GHz -108/-114/-117/-118 dBc/Hz at 1k/10k/100k/1M.
+    Die 2300×2000×150 µm. Typical 175 mA at 3 GHz.

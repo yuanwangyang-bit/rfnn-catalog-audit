@@ -1,0 +1,38 @@
+# Analog Devices HMC1132 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc1132.pdf
+
+part_number: HMC1132
+manufacturer: Analog Devices
+description: 40-45 GHz GaAs pHEMT amplifier
+category: amplifier
+f_min_hz: 40000000000.0
+f_max_hz: 45000000000.0
+package: Die
+supplies:
+- rail: VCC
+  voltage_v: 4.0
+  current_typ_ma: 180.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 48.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc1132.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/HMC1132.pdf
+role: driver
+gain:
+- f_hz: 42000000000.0
+  gain_db: 11.0
+  nf_db: 6.5
+  iip3_dbm: 22.0
+  p1db_dbm: 13.0
+output_p1db_dbm_typ: 13.0
+output_psat_dbm_typ: 15.0
+s11_db_typ: -8.0
+s22_db_typ: -7.0
+stable: true

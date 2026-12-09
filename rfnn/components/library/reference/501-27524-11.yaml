@@ -1,0 +1,51 @@
+part_number: 501-27524-11
+manufacturer: Wenzel Associates
+description: 100 MHz VHF ULN OCXO, -180 dBc/Hz far-out floor, +13 dBm sine output
+category: reference
+
+f_min_hz: 99.99e6
+f_max_hz: 100.01e6
+
+package: "1.75 x 2.94 x 1 in module, SMA(f) + pins"
+size:
+  length_mm: 44.45
+  width_mm: 74.676
+  height_mm: 25.4
+  source: datasheet
+supplies:
+  - rail: VCC
+    voltage_v: 15.0
+    current_typ_ma: 140.0
+    current_max_ma: 400.0
+temperature:
+  t_min_c: 0.0
+  t_max_c: 50.0
+price_usd: 2200.0
+
+f_out_hz: 100.0e6
+output_power_dbm_typ: 13.0
+osc_type: ocxo
+allan_dev_1s: 2.0e-13
+phase_noise:
+  - offset_hz: 10.0
+    pn_dbc_hz: -105.0
+  - offset_hz: 100.0
+    pn_dbc_hz: -135.0
+  - offset_hz: 1.0e3
+    pn_dbc_hz: -160.0
+  - offset_hz: 1.0e4
+    pn_dbc_hz: -178.0
+  - offset_hz: 1.0e5
+    pn_dbc_hz: -180.0
+
+provenance:
+  datasheet_url: https://wenzel.com/wp-content/uploads/VHF-ULN_DRAFT.pdf
+  datasheet_rev: "VHF-ULN catalog draft"
+  datasheet_file: datasheets/reference/501-27524-11.pdf
+  captured_by: "manual:cursor-agent"
+  captured_at: "2026-07-06T03:20:00Z"
+  notes: >
+    Typical static PN row for 501-27524-11 (100 MHz): -105/-135/-160/
+    -178/-180 dBc/Hz at 10/100/1k/10k/100k Hz. +13 dBm +/-2 into 50 ohm,
+    +15 V supply; steady-state current estimated 140 mA (oven warm).
+    Price indicative for ULN-class Wenzel OCXO.

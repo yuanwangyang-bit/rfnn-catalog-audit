@@ -1,0 +1,57 @@
+# Texas Instruments LMX2572 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.ti.com/lit/ds/symlink/lmx2572.pdf
+
+part_number: LMX2572
+manufacturer: Texas Instruments
+description: 12.5 MHz - 6.4 GHz low-power wideband PLL with integrated VCO
+category: pll_chip
+f_min_hz: 12500000.0
+f_max_hz: 6400000000.0
+package: VQFN-40 6x6 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 180.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 105.0
+price_usd: 16.0
+rohs: true
+provenance:
+  datasheet_url: https://www.ti.com/lit/ds/symlink/lmx2572.pdf
+  datasheet_rev: SNAS722A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/pll_chip/LMX2572.pdf
+arch: frac_n_delta_sigma
+f_pfd_max_hz: 125000000.0
+f_ref_max_hz: 600000000.0
+f_vco_min_hz: 3200000000.0
+f_vco_max_hz: 6400000000.0
+has_internal_vco: true
+channel_div_max: 128
+n_div_min: 8
+n_div_max: 524287
+cp_current_min_ua: 225.0
+cp_current_max_ua: 3600.0
+cp_current_step_ua: 225.0
+fom_dbc_hz: -231.0
+flicker_dbc_hz: -125.0
+integrated_vco_pn:
+- offset_hz: 1000.0
+  pn_dbc_hz: -78.0
+  f_carrier_hz: 5000000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 5000000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 5000000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 5000000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 5000000000.0
+spur_floor_dbc: -60.0

@@ -1,0 +1,56 @@
+# Analog Devices LTC6947 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/6947f.pdf
+
+part_number: LTC6947
+manufacturer: Analog Devices
+description: 0.373-6.39 GHz ultralow-noise integer-N PLL with integrated VCO
+category: pll_chip
+f_min_hz: 373000000.0
+f_max_hz: 6390000000.0
+package: LFCSP-32 5x5 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 175.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 36.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/6947f.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/pll_chip/LTC6947.pdf
+arch: integer_n
+f_pfd_max_hz: 104000000.0
+f_ref_max_hz: 250000000.0
+f_vco_min_hz: 373000000.0
+f_vco_max_hz: 6390000000.0
+has_internal_vco: true
+n_div_min: 1
+n_div_max: 65535
+cp_current_min_ua: 500.0
+cp_current_max_ua: 5000.0
+cp_current_step_ua: 500.0
+fom_dbc_hz: -226.0
+flicker_dbc_hz: -120.0
+integrated_vco_pn:
+- offset_hz: 1000.0
+  pn_dbc_hz: -78.0
+  f_carrier_hz: 4000000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 4000000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 4000000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 4000000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 4000000000.0
+spur_floor_dbc: -55.0

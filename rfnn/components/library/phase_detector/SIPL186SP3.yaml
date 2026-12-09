@@ -1,0 +1,33 @@
+# Sicore Semiconductor SIPL186SP3 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=120
+
+part_number: SIPL186SP3
+manufacturer: Sicore Semiconductor
+description: Sicore phase-frequency detector, up to 2000.0 MHz
+category: phase_detector
+f_min_hz: 10000000.0
+f_max_hz: 2000000000.0
+package: 3*3QFN-16L
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20250912/1757641110254016.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table (鉴相器). Listed PN cell='-151'. CP current range not published -> 100-5000 uA
+    default.
+  datasheet_file: datasheets/phase_detector/SIPL186SP3.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 124.0
+f_pfd_max_hz: 2000000000.0
+cp_current_min_ua: 100.0
+cp_current_max_ua: 5000.0
+cp_current_step_ua: 100.0
+fom_dbc_hz: -220.0
+flicker_dbc_hz: -113.0

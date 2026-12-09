@@ -1,0 +1,33 @@
+# Mini-Circuits BFCN-2435+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-2435%2B
+# Local PDF: datasheets/filter/BFCN-2435+.pdf
+
+part_number: BFCN-2435+
+manufacturer: Mini-Circuits
+description: Mini-Circuits BPF BFCN-2435+
+category: filter
+f_min_hz: 1704500000.0
+f_max_hz: 3165500000.0
+package: 0805 SMD
+supplies: []
+temperature:
+  t_min_c: -55.0
+  t_max_c: 100.0
+price_usd: 1.8
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-2435%2B
+  datasheet_rev: auto
+  datasheet_file: datasheets/filter/BFCN-2435+.pdf
+  captured_by: scraper:m14.4-pdf-0.2
+  captured_at: '2026-06-11T10:23:55Z'
+  notes: ''
+filter_kind: bpf
+technology: lc
+f_passband_low_hz: 2191500000.0
+f_passband_high_hz: 2678500000.0
+insertion_loss_db_typ: 1.5
+ripple_db_typ: 1.0
+order_implied: 5
+stopband_attenuation_db: 30.0
+stopband_offset_hz: 4017750000.0

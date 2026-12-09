@@ -1,0 +1,48 @@
+# Sicore Semiconductor SIV448Z -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=138
+
+part_number: SIV448Z
+manufacturer: Sicore Semiconductor
+description: Sicore VCO 10-20 GHz, PN -90.0 dBc/Hz @100 kHz
+category: vco
+f_min_hz: 10000000000.0
+f_max_hz: 20000000000.0
+package: DIE 1.890*1.730
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20250826/1756199056137942.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Full PN curve extrapolated from single @100 kHz point (20 dB/decade Leeson
+    template) — replace with datasheet digitisation when available.
+  datasheet_file: datasheets/vco/SIV448Z.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 75.0
+f_tune_min_hz: 10000000000.0
+f_tune_max_hz: 20000000000.0
+k_vco_hz_per_v_typ: 625000000.0
+output_power_dbm_typ: 6.0
+harmonic_2f_dbc: -20.0
+phase_noise:
+- offset_hz: 1000.0
+  pn_dbc_hz: -50.0
+  f_carrier_hz: 15000000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -70.0
+  f_carrier_hz: 15000000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -90.0
+  f_carrier_hz: 15000000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 15000000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -120.0
+  f_carrier_hz: 15000000000.0

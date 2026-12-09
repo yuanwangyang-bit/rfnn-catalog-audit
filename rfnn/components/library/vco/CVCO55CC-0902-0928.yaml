@@ -1,0 +1,66 @@
+# Crystek CVCO55CC-0902-0928 -- 902 to 928 MHz UHF ISM-band coaxial-
+# resonator VCO. Numbers transcribed from the Crystek CVCO55CC family
+# datasheet (typical-of-class for the 915 MHz tuning point).
+#
+# Why pick this part for the coverage pack:
+#   * fills the *sub-1-GHz* hole the seed library had -- the user's
+#     250 MHz / 915 MHz / LoRa-class targets had nothing to bind to;
+#   * narrow ISM band (26 MHz wide) exercises the band-clipping logic
+#     in `library.covering_band` from the opposite extreme to LMX2820;
+#   * very low cost, low power -- gives the BOM-cost-aware Pareto a
+#     "cheap clean LO" candidate to compete with the wideband premium
+#     parts.
+
+part_number: CVCO55CC-0902-0928
+manufacturer: Crystek
+description: 902-928 MHz UHF ISM coaxial-resonator VCO
+category: vco
+f_min_hz: 902.0e6
+f_max_hz: 928.0e6
+f_tune_min_hz: 902.0e6
+f_tune_max_hz: 928.0e6
+k_vco_hz_per_v_typ: 5.0e6
+output_power_dbm_typ: 2.0
+pushing_hz_per_v: 0.2e6
+pulling_hz_pp: 0.5e6
+harmonic_2f_dbc: -25.0
+harmonic_3f_dbc: -30.0
+phase_noise:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -98.0
+  f_carrier_hz: 915.0e6
+- offset_hz: 10.0e3
+  pn_dbc_hz: -125.0
+  f_carrier_hz: 915.0e6
+- offset_hz: 100.0e3
+  pn_dbc_hz: -145.0
+  f_carrier_hz: 915.0e6
+- offset_hz: 1.0e6
+  pn_dbc_hz: -160.0
+  f_carrier_hz: 915.0e6
+- offset_hz: 10.0e6
+  pn_dbc_hz: -163.0
+  f_carrier_hz: 915.0e6
+package: SMD 0.5"x0.5"
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 22.0
+- rail: VTUNE
+  voltage_v: 10.0
+  current_typ_ma: 0.05
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 38.0
+provenance:
+  datasheet_url: https://www.crystek.com/Specification/CVCO55CC-0902-0928
+  datasheet_rev: Rev. typical-of-class
+  captured_by: manual:m14-coverage-pack
+  captured_at: '2026-04-28T00:00:00Z'
+  notes: 'Values are typical-of-class for the Crystek CVCO55CC coaxial-resonator UHF family at the 915
+    MHz tuning point. ISM band has tight K_VCO (~5 MHz/V) which is intentional -- gives the loop a low
+    PN-multiplication noise gain. Verify against the printed PDF before production.
+
+    '
+  datasheet_file: datasheets/vco/CVCO55CC-0902-0928.pdf

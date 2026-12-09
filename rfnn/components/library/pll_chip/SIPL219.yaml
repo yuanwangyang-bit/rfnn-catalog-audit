@@ -1,0 +1,45 @@
+# Sicore Semiconductor SIPL219 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=133
+
+part_number: SIPL219
+manufacturer: Sicore Semiconductor
+description: Sicore fractional-N PLL (external VCO), RF 0.1-26 GHz
+category: pll_chip
+f_min_hz: 100000000.0
+f_max_hz: 26000000000.0
+package: see catalog (SP* = QFN package)
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20250909/1757413258595904.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: 'Sicore web table: fractional-N PLL. External VCO required. CP / N limits not published -> conservative
+    defaults. Normalized PN frac=-227.0 int=-235.0.'
+  datasheet_file: datasheets/pll_chip/SIPL219.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 150.0
+arch: frac_n_delta_sigma
+mash_order: 3
+f_pfd_max_hz: 300000000.0
+f_ref_max_hz: 500000000.0
+f_vco_min_hz: 100000000.0
+f_vco_max_hz: 26000000000.0
+has_internal_vco: false
+n_div_min: 16
+n_div_max: 524287
+cp_current_min_ua: 100.0
+cp_current_max_ua: 5000.0
+cp_current_step_ua: 100.0
+fom_dbc_hz: -227.0
+flicker_dbc_hz: -120.0
+integrated_vco_pn: []
+spur_floor_dbc: -55.0
+output_mult_max: 1
+channel_div_max: 1

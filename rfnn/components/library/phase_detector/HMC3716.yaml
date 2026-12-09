@@ -1,0 +1,32 @@
+# Analog Devices HMC3716 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc3716.pdf
+
+part_number: HMC3716
+manufacturer: Analog Devices
+description: 10 MHz-1.3 GHz digital phase-frequency detector with lock detect
+category: phase_detector
+f_min_hz: 10000000.0
+f_max_hz: 1300000000.0
+package: QFN-24 4x4 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 25.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 14.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc3716.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: Digital PFD outputs; requires external loop amplifier.
+  datasheet_file: datasheets/phase_detector/HMC3716.pdf
+f_pfd_max_hz: 1300000000.0
+cp_current_min_ua: 0.0
+cp_current_max_ua: 0.0
+cp_current_step_ua: 0.0
+fom_dbc_hz: -222.0
+flicker_dbc_hz: -153.0

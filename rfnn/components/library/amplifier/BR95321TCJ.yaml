@@ -1,0 +1,35 @@
+# Bonray BR95321TCJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR95321TCJ
+
+part_number: BR95321TCJ
+manufacturer: Bonray
+description: Bonray lna 0.03-4 GHz
+category: amplifier
+f_min_hz: 30000000.0
+f_max_hz: 4000000000.0
+package: SOT343
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2026/07/BR95321TCJ-Low-Noise-Amplifier_V2.0.1.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 超低噪声，高线性; PDF archived
+    from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR95321TCJ.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 54.0
+role: lna
+gain:
+- f_hz: 2015000000.0
+  gain_db: 18.0
+  nf_db: 0.64
+  iip3_dbm: 15.299999999999997
+  p1db_dbm: 2.5
+output_p1db_dbm_typ: 20.5

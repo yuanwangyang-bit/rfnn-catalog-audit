@@ -1,0 +1,62 @@
+# Micro Lambda MLPW-1418 -- 14-18 GHz permanent-magnet YIG (4 GHz band).
+# Numbers from the MLPW-series public datasheet.
+
+part_number: MLPW-1418
+manufacturer: Micro Lambda Wireless
+description: 14-18 GHz permanent-magnet YIG oscillator (FM lock port)
+category: vco
+f_min_hz: 14.0e9
+f_max_hz: 18.0e9
+f_tune_min_hz: 14.0e9
+f_tune_max_hz: 18.0e9
+k_vco_hz_per_v_typ: 3.1e6
+output_power_dbm_typ: 13.0
+pushing_hz_per_v: 0.1e6
+pulling_hz_pp: 1.0e6
+harmonic_2f_dbc: -12.0
+harmonic_3f_dbc: -20.0
+phase_noise:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -80.0
+  f_carrier_hz: 16.0e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 16.0e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -125.0
+  f_carrier_hz: 16.0e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -145.0
+  f_carrier_hz: 16.0e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -155.0
+  f_carrier_hz: 16.0e9
+package: 1.25 x 1.25 x 0.75 in PM-YIG (case 61-052-4)
+size:
+  length_mm: 31.75
+  width_mm: 31.75
+  height_mm: 19.05
+  source: datasheet
+supplies:
+- rail: VPOS
+  voltage_v: 12.0
+  current_typ_ma: 100.0
+- rail: VNEG
+  voltage_v: 5.0
+  current_typ_ma: 20.0
+- rail: HEATER
+  voltage_v: 15.0
+  current_typ_ma: 50.0
+temperature:
+  t_min_c: -20.0
+  t_max_c: 70.0
+price_usd: 2800.0
+provenance:
+  datasheet_url: https://www.microlambdawireless.com/uploads/pdfs/MLPW%20Data%20Sheet2.pdf
+  datasheet_rev: MLPW-series public datasheet
+  captured_by: manual:high-q-offset-pack
+  captured_at: '2026-09-03T02:30:00Z'
+  notes: >-
+    Guaranteed -100 dBc/Hz @ 10 kHz and -125 dBc/Hz @ 100 kHz.
+    1 kHz / 1 MHz / 10 MHz rows extrapolated 20 dB/dec. Kv is FM-coil
+    310 kHz/mA with a 10 mA/V driver. Free-run (no main coil) 16 GHz.

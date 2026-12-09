@@ -1,0 +1,35 @@
+# Bonray BR9192TA -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9192TA
+
+part_number: BR9192TA
+manufacturer: Bonray
+description: Bonray buffer 0.03-1 GHz
+category: amplifier
+f_min_hz: 30000000.0
+f_max_hz: 1000000000.0
+package: SOT89
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2021/01/BR9192-30MHz-1GHz-%E5%8D%95%E7%89%87%E6%94%BE%E5%A4%A7%E5%99%A8_V1.1.0.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-phase-noise-amplifier. 高线性，低相噪，高平坦度;
+    PDF archived from bonray.net WP media
+  datasheet_file: datasheets/amplifier/BR9192TA.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 89.0
+role: buffer
+gain:
+- f_hz: 515000000.0
+  gain_db: 20.1
+  nf_db: 3.4
+  iip3_dbm: 19.699999999999996
+  p1db_dbm: 1.0
+output_p1db_dbm_typ: 21.1

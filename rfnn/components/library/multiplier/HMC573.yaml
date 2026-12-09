@@ -1,0 +1,34 @@
+# Analog Devices HMC573 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc573.pdf
+
+part_number: HMC573
+manufacturer: Analog Devices
+description: 4-11 GHz input active x2 mmWave frequency multiplier (8-22 GHz out)
+category: multiplier
+f_min_hz: 4000000000.0
+f_max_hz: 11000000000.0
+package: QFN-12 3x3 mm
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 92.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 30.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc573.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/multiplier/HMC573.pdf
+multiplication_factor: 2
+topology: active
+additive_pn_floor_dbc_hz: -134.0
+harmonic_suppression_db: 20.0
+conversion_gain_db_typ: 7.0
+input_power_dbm_min: 0.0
+input_power_dbm_max: 6.0
+output_power_dbm_typ: 12.0

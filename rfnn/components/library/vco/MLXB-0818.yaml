@@ -1,0 +1,72 @@
+# Micro Lambda MLXB-0818 -- 8-18 GHz Extreme-series YIG-tuned oscillator.
+# Numbers from the MLXB-Extreme 1.25" cube datasheet (public PDF).
+#
+# Why this part:
+#   * first high-Q YIG in the library; Leeson Q from the 100 kHz row is
+#     ~2000, an order of magnitude above MMIC VCOs (HMC1144 ~Q=200);
+#   * covers the 13-16 GHz offset-loop / Chenakin-class LO band that
+#     previously had only GaAs HBT MMICs;
+#   * FM coil is the PLL tune port (410 kHz/mA). Kv below assumes a
+#     10 mA/V current driver on that coil.
+
+part_number: MLXB-0818
+manufacturer: Micro Lambda Wireless
+description: 8-18 GHz Extreme-series YIG-tuned oscillator (FM lock port)
+category: vco
+f_min_hz: 8.0e9
+f_max_hz: 18.0e9
+f_tune_min_hz: 8.0e9
+f_tune_max_hz: 18.0e9
+k_vco_hz_per_v_typ: 4.1e6
+output_power_dbm_typ: 15.0
+pushing_hz_per_v: 0.1e6
+pulling_hz_pp: 1.0e6
+harmonic_2f_dbc: -12.0
+phase_noise:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -80.0
+  f_carrier_hz: 13.0e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 13.0e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -128.0
+  f_carrier_hz: 13.0e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -148.0
+  f_carrier_hz: 13.0e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -155.0
+  f_carrier_hz: 13.0e9
+package: 1.25 in cube YIG (case 11-023-1)
+size:
+  length_mm: 31.75
+  width_mm: 31.75
+  height_mm: 31.75
+  source: datasheet
+supplies:
+- rail: VPOS
+  voltage_v: 8.0
+  current_typ_ma: 225.0
+- rail: VNEG
+  voltage_v: 5.0
+  current_typ_ma: 20.0
+- rail: HEATER
+  voltage_v: 15.0
+  current_typ_ma: 60.0
+temperature:
+  t_min_c: 0.0
+  t_max_c: 65.0
+price_usd: 3200.0
+provenance:
+  datasheet_url: https://www.microlambdawireless.com/uploads/pdfs/MLXB-Extreme%201.25%20inch%20Series%20Data%20Sheet.pdf
+  datasheet_rev: MLXB-Extreme public datasheet
+  captured_by: manual:high-q-offset-pack
+  captured_at: '2026-09-03T02:30:00Z'
+  notes: >-
+    Guaranteed -100 dBc/Hz @ 10 kHz and -125 dBc/Hz @ 100 kHz; typical
+    -128 to -130 dBc/Hz @ 100 kHz. 1 kHz / 1 MHz / 10 MHz rows are
+    20 dB/dec Leeson extrapolations from the published 10 kHz and
+    100 kHz specs (datasheet does not print those offsets). Kv is
+    FM-coil 410 kHz/mA with a 10 mA/V driver, not the main-coil
+    18 MHz/mA coarse tune. Indicative module price.

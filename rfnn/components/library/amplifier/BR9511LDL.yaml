@@ -1,0 +1,35 @@
+# Bonray BR9511LDL -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9511LDL
+
+part_number: BR9511LDL
+manufacturer: Bonray
+description: Bonray lna 0.6-4.2 GHz
+category: amplifier
+f_min_hz: 600000000.0
+f_max_hz: 4200000000.0
+package: 0.85*0.95
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2025/12/BR9511DA-LNA_V2.1.2.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. Shutdown，超低噪声; PDF
+    archived from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR9511LDL.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 67.0
+role: lna
+gain:
+- f_hz: 2400000000.0
+  gain_db: 20.8
+  nf_db: 0.6
+  iip3_dbm: 14.7
+  p1db_dbm: -1.6999999999999993
+output_p1db_dbm_typ: 19.1

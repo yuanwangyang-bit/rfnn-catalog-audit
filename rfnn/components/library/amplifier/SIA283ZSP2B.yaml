@@ -1,0 +1,35 @@
+# Sicore Semiconductor SIA283ZSP2B -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=34
+
+part_number: SIA283ZSP2B
+manufacturer: Sicore Semiconductor
+description: Sicore lna amp 0.6-6 GHz
+category: amplifier
+f_min_hz: 600000000.0
+f_max_hz: 6000000000.0
+package: 2*2 QFN-8L
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20260206/1770371337702321.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Single mid-band gain point from catalog.
+  datasheet_file: datasheets/amplifier/SIA283ZSP2B.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 50.0
+role: lna
+gain:
+- f_hz: 3300000000.0
+  gain_db: 22.0
+  nf_db: 0.8
+  iip3_dbm: 14.5
+  p1db_dbm: -2.0
+output_p1db_dbm_typ: 20.0
+output_psat_dbm_typ: 21.0

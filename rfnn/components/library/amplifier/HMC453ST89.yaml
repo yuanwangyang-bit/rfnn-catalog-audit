@@ -1,0 +1,40 @@
+# Analog Devices HMC453ST89 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc453st89.pdf
+
+part_number: HMC453ST89
+manufacturer: Analog Devices
+description: 0.4-2.2 GHz 1.6 W power amplifier (SOT89)
+category: amplifier
+f_min_hz: 400000000.0
+f_max_hz: 2200000000.0
+package: SOT-89
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 400.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 24.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc453st89.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/HMC453ST89.pdf
+role: pa
+gain:
+- f_hz: 400000000.0
+  gain_db: 21.5
+  nf_db: 5.0
+  iip3_dbm: 51.0
+  p1db_dbm: 32.0
+- f_hz: 2100000000.0
+  gain_db: 8.0
+  nf_db: 6.0
+  iip3_dbm: 47.0
+  p1db_dbm: 29.0
+output_p1db_dbm_typ: 32.0
+stable: true

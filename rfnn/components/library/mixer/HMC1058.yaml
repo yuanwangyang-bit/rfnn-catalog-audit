@@ -1,0 +1,39 @@
+# Analog Devices HMC1058 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc1058.pdf
+
+part_number: HMC1058
+manufacturer: Analog Devices
+description: 71-86 GHz GaAs passive sub-harmonic W-band mixer
+category: mixer
+f_min_hz: 71000000000.0
+f_max_hz: 86000000000.0
+package: Die
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 62.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc1058.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: Sub-harmonically pumped (x2 LO).
+  datasheet_file: datasheets/mixer/HMC1058.pdf
+rf_min_hz: 71000000000.0
+rf_max_hz: 86000000000.0
+lo_min_hz: 29000000000.0
+lo_max_hz: 43000000000.0
+if_min_hz: 10000000.0
+if_max_hz: 12000000000.0
+conversion_loss_db_typ: 11.0
+iip3_dbm_typ: 14.0
+p1db_input_dbm_typ: 4.0
+nf_ssb_db_typ: 11.0
+lo_drive_dbm_typ: 9.0
+isolation:
+- f_hz: 78000000000.0
+  lo_to_rf_db: 43.0
+  lo_to_if_db: 20.0
+  rf_to_if_db: 18.0

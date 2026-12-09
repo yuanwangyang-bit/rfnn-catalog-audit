@@ -1,0 +1,35 @@
+# HiGaAs HGC410 -- imported by scripts/import_higaas_library.py
+# Source list: http://www.higaas.com/product.aspx?t=60
+
+part_number: HGC410
+manufacturer: HiGaAs
+description: HiGaAs driver amplifier 10-40 GHz (10-40)
+category: amplifier
+f_min_hz: 10000000000.0
+f_max_hz: 40000000000.0
+package: unspecified
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: http://www.higaas.com/Uploadfiles/Files/2025-1-3/202513103698608.pdf
+  datasheet_rev: web-product-list
+  captured_by: scraper:higaas-web-list-0.1
+  captured_at: '2026-08-15T09:59:01Z'
+  notes: HiGaAs web product list. Single catalog gain/NF/P1dB row.
+  datasheet_file: datasheets/amplifier/HGC410.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 106.0
+role: driver
+gain:
+- f_hz: 25000000000.0
+  gain_db: 8.5
+  nf_db: 21.0
+  iip3_dbm: 21.0
+  p1db_dbm: 11.0
+output_p1db_dbm_typ: 19.5
+output_psat_dbm_typ: null

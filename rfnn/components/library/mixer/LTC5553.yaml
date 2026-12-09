@@ -1,0 +1,38 @@
+# Analog Devices LTC5553 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/5553f.pdf
+
+part_number: LTC5553
+manufacturer: Analog Devices
+description: 0.5-6 GHz active downconverting mixer with LO buffer
+category: mixer
+f_min_hz: 500000000.0
+f_max_hz: 6000000000.0
+package: DFN-16 3x3 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 65.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 11.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/5553f.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/mixer/LTC5553.pdf
+rf_min_hz: 500000000.0
+rf_max_hz: 6000000000.0
+lo_min_hz: 500000000.0
+lo_max_hz: 6000000000.0
+if_min_hz: 1000000.0
+if_max_hz: 500000000.0
+conversion_loss_db_typ: -1.0
+iip3_dbm_typ: 27.0
+p1db_input_dbm_typ: 5.0
+nf_ssb_db_typ: 10.5
+lo_drive_dbm_typ: 0.0
+isolation: []

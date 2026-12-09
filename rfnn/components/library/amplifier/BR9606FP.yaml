@@ -1,0 +1,35 @@
+# Bonray BR9606FP -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9606FP
+
+part_number: BR9606FP
+manufacturer: Bonray
+description: Bonray driver 0.5-4.2 GHz
+category: amplifier
+f_min_hz: 500000000.0
+f_max_hz: 4200000000.0
+package: QFN24
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2023/10/BR9606FP-6-bit-%E5%B9%B6%E8%A1%8C%E6%95%B0%E6%8E%A7VGA_V2.0.3.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/variable-gain-amplifiers. 6bit并行可变增益放大器;
+    PDF archived from bonray.net WP media
+  datasheet_file: datasheets/amplifier/BR9606FP.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 144.0
+role: driver
+gain:
+- f_hz: 2350000000.0
+  gain_db: -11.5
+  nf_db: 1.9
+  iip3_dbm: 47.6
+  p1db_dbm: 26.5
+output_p1db_dbm_typ: 15.0

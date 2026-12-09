@@ -1,0 +1,33 @@
+# Mini-Circuits CBP-915C+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/WebStore/dashboardPdf?model=CBP-915C%2B
+
+part_number: CBP-915C+
+manufacturer: Mini-Circuits
+description: 902 - 928 MHz ceramic band-pass filter (ISM)
+category: filter
+f_min_hz: 850000000.0
+f_max_hz: 980000000.0
+package: 0805 SMD
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 1.2
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=CBP-915C%2B
+  datasheet_rev: Rev. OR
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/filter/CBP-915C+.pdf
+filter_kind: bpf
+technology: ceramic
+f_passband_low_hz: 902500000.0
+f_passband_high_hz: 927500000.0
+insertion_loss_db_typ: 1.2
+ripple_db_typ: 0.8
+order_implied: 4
+stopband_attenuation_db: 35.0
+stopband_offset_hz: 1200000000.0
+group_delay_ns_typ: 4.0

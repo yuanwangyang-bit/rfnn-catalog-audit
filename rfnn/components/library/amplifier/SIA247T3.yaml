@@ -1,0 +1,35 @@
+# Sicore Semiconductor SIA247T3 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=114
+
+part_number: SIA247T3
+manufacturer: Sicore Semiconductor
+description: Sicore buffer amp 0.01-3 GHz
+category: amplifier
+f_min_hz: 10000000.0
+f_max_hz: 3000000000.0
+package: SOT-89
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20240627/1719471501551667.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Single mid-band gain point from catalog.
+  datasheet_file: datasheets/amplifier/SIA247T3.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 80.0
+role: buffer
+gain:
+- f_hz: 1505000000.0
+  gain_db: 18.0
+  nf_db: 4.0
+  iip3_dbm: 17.5
+  p1db_dbm: 2.0
+output_p1db_dbm_typ: 20.0
+output_psat_dbm_typ: 20.0

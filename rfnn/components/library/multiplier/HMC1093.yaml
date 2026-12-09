@@ -1,0 +1,31 @@
+# Analog Devices HMC1093 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc1093.pdf
+
+part_number: HMC1093
+manufacturer: Analog Devices
+description: 13-20 GHz GaAs passive x2 frequency doubler
+category: multiplier
+f_min_hz: 13000000000.0
+f_max_hz: 20000000000.0
+package: Die
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 24.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc1093.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: Bridges Ku-band VCOs toward Ka-band targets.
+  datasheet_file: datasheets/multiplier/HMC1093.pdf
+multiplication_factor: 2
+topology: passive
+additive_pn_floor_dbc_hz: -157.0
+harmonic_suppression_db: 20.0
+conversion_gain_db_typ: -9.0
+input_power_dbm_min: 0.0
+input_power_dbm_max: 10.0
+output_power_dbm_typ: 1.0

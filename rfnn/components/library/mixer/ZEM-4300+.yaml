@@ -1,0 +1,40 @@
+# Mini-Circuits ZEM-4300+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/WebStore/dashboardPdf?model=ZEM-4300%2B
+# Local PDF: datasheets/mixer/ZEM-4300+.pdf
+
+part_number: ZEM-4300+
+manufacturer: Mini-Circuits
+description: Mini-Circuits mixer ZEM-4300+
+category: mixer
+f_min_hz: 3000000000.0
+f_max_hz: 15000000000.0
+package: coaxial module
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 40.0
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=ZEM-4300%2B
+  datasheet_rev: auto
+  datasheet_file: datasheets/mixer/ZEM-4300+.pdf
+  captured_by: scraper:m14.4-pdf-0.2
+  captured_at: '2026-06-11T10:25:27Z'
+  notes: ''
+rf_min_hz: 3000000000.0
+rf_max_hz: 15000000000.0
+lo_min_hz: 3000000000.0
+lo_max_hz: 15000000000.0
+if_min_hz: 10000000.0
+if_max_hz: 4000000000.0
+conversion_loss_db_typ: 5.0
+iip3_dbm_typ: 30.0
+p1db_input_dbm_typ: 20.0
+nf_ssb_db_typ: 5.0
+lo_drive_dbm_typ: 7.0
+isolation:
+- f_hz: 9000000000.0
+  lo_to_rf_db: 30.0
+  lo_to_if_db: 25.0
+  rf_to_if_db: 22.0

@@ -1,0 +1,38 @@
+# HiGaAs HGC529A -- imported by scripts/import_higaas_library.py
+# Source list: http://www.higaas.com/product.aspx?t=56
+
+part_number: HGC529A
+manufacturer: HiGaAs
+description: HiGaAs mixer 2-7 GHz
+category: mixer
+f_min_hz: 2000000000.0
+f_max_hz: 7000000000.0
+package: unspecified
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: http://www.higaas.com/product.aspx?t=56
+  datasheet_rev: web-product-list
+  captured_by: scraper:higaas-web-list-0.1
+  captured_at: '2026-08-15T09:59:01Z'
+  notes: 'HiGaAs web list. Conversion column: negative loss -> positive conversion_loss_db_typ; positive
+    gain -> negative loss.'
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+rf_min_hz: 2000000000.0
+rf_max_hz: 7000000000.0
+lo_min_hz: 2000000000.0
+lo_max_hz: 7000000000.0
+if_min_hz: 1.0
+if_max_hz: 1000000000.0
+conversion_loss_db_typ: 9.0
+iip3_dbm_typ: 19.0
+p1db_input_dbm_typ: 14.0
+lo_drive_dbm_typ: 10.0
+isolation:
+- f_hz: 4500000000.0
+  lo_to_rf_db: 50.0
+  lo_to_if_db: 45.0
+  rf_to_if_db: 20.0

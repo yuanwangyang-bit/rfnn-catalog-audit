@@ -1,0 +1,89 @@
+# Texas Instruments LMX2820 -- 45 MHz to 22.6 GHz wideband
+# integer-/fractional-N PLL with integrated VCO. Numbers transcribed from
+# the November 2023 datasheet (SNAS787C).
+#
+# Why pick this part for the seed library:
+#   * single-chip from sub-GHz up to 22.6 GHz covers nearly every search
+#     target the orchestrator currently asks for (1 GHz - 24 GHz);
+#   * extremely good FOM (-236 dBc/Hz) so the search has at least one
+#     "almost free" PLL option to use as a clean-up loop;
+#   * documented integrated-VCO PN curve at 14 GHz makes it the natural
+#     baseline against which the M14 search prices any bespoke VCO+loop
+#     filter alternative the open-DAG search invents.
+
+part_number: LMX2820
+manufacturer: Texas Instruments
+description: 45 MHz - 22.6 GHz wideband Integer/Fractional-N PLL with integrated VCO
+category: pll_chip
+f_min_hz: 45.0e6
+f_max_hz: 22.6e9
+arch: frac_n_delta_sigma
+# MASH 1-1-1-1 is the default engine; order 3 is a conservative
+# in-band floor for search scoring when N is non-integer.
+mash_order: 3
+mash_impl_loss_db: 0.0
+f_pfd_max_hz: 400.0e6
+f_ref_max_hz: 1.4e9
+f_vco_min_hz: 5.65e9
+f_vco_max_hz: 11.3e9
+has_internal_vco: true
+# RFout above 11.3 GHz uses the on-chip ×2 output doubler (VCO core
+# stays ≤11.3 GHz).  Channel dividers extend the low end down to 45 MHz.
+output_mult_max: 2
+channel_div_max: 128
+output_mult_floor_dbc_hz: -160.0
+# Direct PFDIN pin for external-mixer offset PLLs that bypass N-divider
+# (TI SNAA361 / EVM "Offset Mixing With PFDIN Pin").
+has_pfdin_offset_mix: true
+n_div_min: 16
+n_div_max: 524287
+cp_current_min_ua: 225.0
+cp_current_max_ua: 3600.0
+cp_current_step_ua: 225.0
+fom_dbc_hz: -236.0
+flicker_dbc_hz: -129.0
+integrated_vco_pn:
+# Figure 7 is measured at RFout=14 GHz (doubler path).  Store the
+# equivalent VCO-core carrier (7 GHz) so Leeson fits at the core;
+# the factory then re-applies +20·log10(2) via output_mult.
+- offset_hz: 1.0e3
+  pn_dbc_hz: -88.0
+  f_carrier_hz: 7.0e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -112.0
+  f_carrier_hz: 7.0e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -117.0
+  f_carrier_hz: 7.0e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -138.0
+  f_carrier_hz: 7.0e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -158.0
+  f_carrier_hz: 7.0e9
+spur_floor_dbc: -65.0
+package: QFN-40 6x6 mm
+size:
+  length_mm: 6.0
+  width_mm: 6.0
+  height_mm: 0.9
+  source: datasheet
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 280.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 105.0
+price_usd: 22.0
+provenance:
+  datasheet_url: https://www.ti.com/lit/ds/symlink/lmx2820.pdf
+  datasheet_rev: SNAS787C - Nov 2023
+  captured_by: manual:m14-seed
+  captured_at: '2026-04-21T00:00:00Z'
+  notes: >-
+    VCO 5.65-11.3 GHz; RFout to 22.6 GHz via on-chip ×2.  Figure 7 PN
+    at 14 GHz de-embedded by -6 dB to VCO@7 GHz.  PFDIN supports
+    external-mixer offset loops (N bypass).  Integer-boundary spur
+    typically -65 dBc at PFD=200 MHz.
+  datasheet_file: datasheets/pll_chip/LMX2820.pdf

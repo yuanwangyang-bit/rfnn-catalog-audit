@@ -1,0 +1,40 @@
+# Qorvo QPA9122 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.qorvo.com/products/d/da008019
+
+part_number: QPA9122
+manufacturer: Qorvo
+description: 1.8-2.7 GHz driver amplifier
+category: amplifier
+f_min_hz: 1800000000.0
+f_max_hz: 2700000000.0
+package: DFN-8 2x2 mm
+supplies:
+- rail: VDD
+  voltage_v: 5.0
+  current_typ_ma: 95.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 3.0
+rohs: true
+provenance:
+  datasheet_url: https://www.qorvo.com/products/d/da008019
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/QPA9122.pdf
+role: driver
+gain:
+- f_hz: 1900000000.0
+  gain_db: 27.0
+  nf_db: 4.0
+  iip3_dbm: 35.0
+  p1db_dbm: 24.0
+- f_hz: 2400000000.0
+  gain_db: 26.5
+  nf_db: 4.2
+  iip3_dbm: 34.0
+  p1db_dbm: 23.5
+output_p1db_dbm_typ: 23.5
+stable: true

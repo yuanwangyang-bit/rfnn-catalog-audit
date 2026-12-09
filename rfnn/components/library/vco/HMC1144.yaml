@@ -1,0 +1,73 @@
+# Analog Devices HMC1144LP5E -- 12.6 to 15.0 GHz GaAs HBT MMIC VCO with
+# integrated /2 frequency divider buffer. Numbers transcribed from the
+# rev. C datasheet.
+#
+# Why pick this part for the coverage pack:
+#   * extends the Ku-band coverage above HMC1166's 13 GHz upper bound
+#     so search targets in 13-15 GHz finally have a real bespoke VCO
+#     candidate (was previously forced to use the integrated LMX2820 VCO);
+#   * the integrated /2 buffer (output at f/2 on a separate pin) lets the
+#     search use one part as both the high-side RF source and a clean
+#     low-side LO, exposing a topology trade the optimiser couldn't
+#     previously evaluate;
+#   * comparable PN/cost envelope to HMC1166 -- gives the open-DAG search
+#     a real "which Ku VCO?" decision to make instead of a forced choice.
+
+part_number: HMC1144
+manufacturer: Analog Devices
+description: 12.6-15 GHz GaAs HBT MMIC VCO with integrated /2 buffer
+category: vco
+f_min_hz: 12.6e9
+f_max_hz: 15.0e9
+f_tune_min_hz: 12.6e9
+f_tune_max_hz: 15.0e9
+k_vco_hz_per_v_typ: 250.0e6
+output_power_dbm_typ: 9.0
+pushing_hz_per_v: 2.5e6
+pulling_hz_pp: 6.0e6
+harmonic_2f_dbc: -22.0
+harmonic_3f_dbc: -32.0
+phase_noise:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -75.0
+  f_carrier_hz: 13.5e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -97.0
+  f_carrier_hz: 13.5e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -107.0
+  f_carrier_hz: 13.5e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -127.0
+  f_carrier_hz: 13.5e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -148.0
+  f_carrier_hz: 13.5e9
+package: QFN-32 5x5 mm
+size:
+  length_mm: 5.0
+  width_mm: 5.0
+  height_mm: 0.9
+  source: datasheet
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 160.0
+- rail: VTUNE
+  voltage_v: 13.0
+  current_typ_ma: 0.5
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 92.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/HMC1144.pdf
+  datasheet_rev: Rev. C
+  captured_by: manual:m14-coverage-pack
+  captured_at: '2026-04-28T00:00:00Z'
+  notes: 'PN points read off the typical 13.5 GHz curve. The on-chip /2 buffer output (at f_carrier/2,
+    ~6.3-7.5 GHz) is currently exposed as the primary RFOUT for noise-modelling purposes; consumers that
+    want the fundamental Ku output should attach a separate scaling node.
+
+    '
+  datasheet_file: datasheets/vco/HMC1144.pdf

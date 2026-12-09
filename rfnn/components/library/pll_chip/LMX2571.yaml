@@ -1,0 +1,57 @@
+# Texas Instruments LMX2571 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.ti.com/lit/ds/symlink/lmx2571.pdf
+# Local PDF: datasheets/pll_chip/LMX2571.pdf
+
+part_number: LMX2571
+manufacturer: Texas Instruments
+description: 10 MHz - 1344 MHz synthesizer-mode PLL with integrated VCO
+category: pll_chip
+f_min_hz: 10000000.0
+f_max_hz: 1344000000.0
+package: VQFN-40 6x6 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 250.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 105.0
+rohs: true
+provenance:
+  datasheet_url: https://www.ti.com/lit/ds/symlink/lmx2571.pdf
+  datasheet_rev: auto
+  datasheet_file: datasheets/pll_chip/LMX2571.pdf
+  captured_by: scraper:m14.4-pdf-0.2
+  captured_at: '2026-06-11T10:26:17Z'
+  notes: 'SNAS674 synthesizer mode 10-1344 MHz; VCO 4300-5376 MHz. Scraped 6.4 GHz bounds were LMX2572.'
+arch: frac_n_delta_sigma
+f_pfd_max_hz: 130000000.0
+f_ref_max_hz: 150000000.0
+f_vco_min_hz: 4300000000.0
+f_vco_max_hz: 5376000000.0
+has_internal_vco: true
+channel_div_max: 128
+n_div_min: 8
+n_div_max: 524287
+cp_current_min_ua: 225.0
+cp_current_max_ua: 3600.0
+cp_current_step_ua: 225.0
+fom_dbc_hz: -231.0
+flicker_dbc_hz: -125.0
+integrated_vco_pn:
+- offset_hz: 1000.0
+  pn_dbc_hz: -80.0
+  f_carrier_hz: 4800000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -102.0
+  f_carrier_hz: 4800000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -112.0
+  f_carrier_hz: 4800000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -132.0
+  f_carrier_hz: 4800000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -152.0
+  f_carrier_hz: 4800000000.0
+spur_floor_dbc: -60.0

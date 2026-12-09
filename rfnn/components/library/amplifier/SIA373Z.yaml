@@ -1,0 +1,35 @@
+# Sicore Semiconductor SIA373Z -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=34
+
+part_number: SIA373Z
+manufacturer: Sicore Semiconductor
+description: Sicore lna amp 0.05-4.5 GHz
+category: amplifier
+f_min_hz: 50000000.0
+f_max_hz: 4500000000.0
+package: 1.0*1.0*0.1
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20250922/1758533419127632.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Single mid-band gain point from catalog.
+  datasheet_file: datasheets/amplifier/SIA373Z.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 50.0
+role: lna
+gain:
+- f_hz: 2275000000.0
+  gain_db: 16.0
+  nf_db: 1.8
+  iip3_dbm: 24.5
+  p1db_dbm: 5.5
+output_p1db_dbm_typ: 21.5
+output_psat_dbm_typ: 21.5

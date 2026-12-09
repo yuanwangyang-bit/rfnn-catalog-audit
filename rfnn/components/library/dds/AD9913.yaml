@@ -1,0 +1,38 @@
+# Analog Devices AD9913 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/ad9913.pdf
+
+part_number: AD9913
+manufacturer: Analog Devices
+description: 250 MSPS 10-bit direct digital synthesizer
+category: dds
+f_min_hz: 1000.0
+f_max_hz: 100000000.0
+package: LFCSP-32 5x5 mm
+supplies:
+- rail: AVDD
+  voltage_v: 1.8
+  current_typ_ma: 120.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 22.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/ad9913.pdf
+  datasheet_rev: Rev. B
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/dds/AD9913.pdf
+f_clk_max_hz: 250000000.0
+accumulator_bits: 32
+dac_bits: 10
+output_power_dbm_typ: -4.0
+nyquist_safety_factor: 0.4
+sfdr:
+- f_out_hz: 50000000.0
+  sfdr_dbc: -55.0
+  f_clk_hz: 250000000.0
+- f_out_hz: 90000000.0
+  sfdr_dbc: -50.0
+  f_clk_hz: 250000000.0

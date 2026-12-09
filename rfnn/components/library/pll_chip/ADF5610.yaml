@@ -1,0 +1,80 @@
+# Analog Devices ADF5610 -- 57.5 MHz to 15300 MHz wideband fractional-N
+# PLL with integrated multi-band VCO and on-chip output divider chain.
+# Numbers transcribed from the datasheet (rev. B).
+#
+# Why pick this part for the coverage pack:
+#   * single chip from sub-100 MHz all the way up into Ku band, so the
+#     stage-hybrid search no longer has to *force* an external VCO + LO
+#     mixer for any target up to 15.3 GHz -- the optimiser can pick the
+#     "single chip, lower BOM" path on its own;
+#   * comparable-tier FOM to LMX2820 but covers 11.3-15.3 GHz natively
+#     (LMX2820's integrated VCO tops out at 11.3 GHz and the upper band
+#     is reached via on-chip /2 doubler);
+#   * different fractional engine (delta-sigma 4th-order vs. LMX2820's
+#     MASH 4) gives architectural diversity in the Ku-band PLL family.
+
+part_number: ADF5610
+manufacturer: Analog Devices
+description: 57.5 MHz - 15.3 GHz wideband Fractional-N PLL with integrated VCO
+category: pll_chip
+f_min_hz: 57.5e6
+f_max_hz: 15.3e9
+arch: frac_n_delta_sigma
+f_pfd_max_hz: 300.0e6
+f_ref_max_hz: 600.0e6
+f_vco_min_hz: 7.65e9
+f_vco_max_hz: 15.3e9
+has_internal_vco: true
+# On-chip /1…/256 output divider chain; VCO covers Ku band natively
+# (no output doubler — unlike LMX2820).
+output_mult_max: 1
+channel_div_max: 256
+n_div_min: 26
+n_div_max: 262143
+cp_current_min_ua: 158.0
+cp_current_max_ua: 2520.0
+cp_current_step_ua: 158.0
+fom_dbc_hz: -231.0
+flicker_dbc_hz: -126.0
+integrated_vco_pn:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -78.0
+  f_carrier_hz: 14.0e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 14.0e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -108.0
+  f_carrier_hz: 14.0e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -129.0
+  f_carrier_hz: 14.0e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 14.0e9
+spur_floor_dbc: -60.0
+package: LFCSP-48 7x7 mm
+supplies:
+- rail: VVCO
+  voltage_v: 5.0
+  current_typ_ma: 220.0
+- rail: VDD
+  voltage_v: 3.3
+  current_typ_ma: 90.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 105.0
+price_usd: 38.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/ADF5610.pdf
+  datasheet_rev: Rev. B
+  captured_by: manual:m14-coverage-pack
+  captured_at: '2026-04-28T00:00:00Z'
+  notes: 'Integrated-VCO PN read off the typical 14 GHz curve. The published output range (57.5 MHz -
+    15.3 GHz) is achieved via on-chip /1.../256 output divider chain on top of the 7.65-15.3 GHz fundamental
+    VCO; the divider chain''s additive PN is folded into the integrated_vco_pn table here as a single
+    equivalent figure (good for first-cut selection, refine with explicit `IntegerDivider` chaining if
+    the search picks an output below 7.6 GHz).
+
+    '
+  datasheet_file: datasheets/pll_chip/ADF5610.pdf

@@ -1,0 +1,60 @@
+# Analog Devices HMC733LC4B -- 10-20 GHz wideband MMIC VCO.
+# Fills the 15-20 GHz hole above HMC1144 (stops at 15 GHz). Wide tune,
+# MMIC-class PN (much worse than the YIG pack -- search should prefer
+# MLXB/MLPW when both cover the carrier).
+
+part_number: HMC733
+manufacturer: Analog Devices
+description: 10-20 GHz wideband MMIC VCO with buffer amplifier
+category: vco
+f_min_hz: 10.0e9
+f_max_hz: 20.0e9
+f_tune_min_hz: 10.0e9
+f_tune_max_hz: 20.0e9
+k_vco_hz_per_v_typ: 450.0e6
+output_power_dbm_typ: 3.0
+pushing_hz_per_v: 90.0e6
+pulling_hz_pp: 15.0e6
+harmonic_2f_dbc: -20.0
+phase_noise:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -40.0
+  f_carrier_hz: 15.0e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -60.0
+  f_carrier_hz: 15.0e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -90.0
+  f_carrier_hz: 15.0e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 15.0e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 15.0e9
+package: LC4B 4x4 mm SMT
+size:
+  length_mm: 4.0
+  width_mm: 4.0
+  height_mm: 1.2
+  source: datasheet
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 70.0
+- rail: VTUNE
+  voltage_v: 22.0
+  current_typ_ma: 0.025
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 95.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc733.pdf
+  datasheet_rev: v04.0514
+  captured_by: manual:high-q-offset-pack
+  captured_at: '2026-09-03T02:30:00Z'
+  notes: >-
+    Table specs: -60 dBc/Hz @ 10 kHz, -90 dBc/Hz @ 100 kHz, Pout +3 dBm,
+    10-20 GHz, +5 V / 70 mA, Vtune 0-22 V. 1 kHz / 1 MHz / 10 MHz rows
+    are 20 dB/dec extrapolations. Kv ~ 10 GHz / 22 V.

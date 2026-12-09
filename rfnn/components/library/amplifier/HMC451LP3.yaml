@@ -1,0 +1,77 @@
+# Analog Devices HMC451LP3 -- 5 to 20 GHz GaAs MMIC driver / medium-power
+# amplifier. Numbers transcribed from the rev. C datasheet.
+#
+# Why pick this part for the coverage pack:
+#   * gives the search a *driver / PA* role candidate -- HMC8410 is an
+#     LNA, so any topology that wants a dedicated output power stage
+#     was previously unrepresented in the BOM-aware search;
+#   * Ku-band envelope (5-20 GHz) lines up with the LTC5552 mixer and
+#     HMC1144 / HMC1166 VCOs, so the search can compose a
+#     "VCO -> mixer -> PA" output chain entirely from real parts;
+#   * +20 dBm output P1dB makes it actually usable as the final stage
+#     of a mid-power transmit synthesizer (vs. HMC8410's +18 dBm
+#     small-signal LNA role).
+
+part_number: HMC451LP3
+manufacturer: Analog Devices
+description: 5-20 GHz GaAs MMIC driver / medium-power amplifier (+20 dBm P1dB)
+category: amplifier
+role: pa
+f_min_hz: 5.0e9
+f_max_hz: 20.0e9
+gain:
+- f_hz: 5.0e9
+  gain_db: 16.5
+  nf_db: 5.0
+  iip3_dbm: 30.0
+  p1db_dbm: 20.5
+  output_power_dbm: 20.5
+- f_hz: 8.0e9
+  gain_db: 16.0
+  nf_db: 5.0
+  iip3_dbm: 30.0
+  p1db_dbm: 20.5
+  output_power_dbm: 20.5
+- f_hz: 12.0e9
+  gain_db: 15.0
+  nf_db: 5.5
+  iip3_dbm: 29.0
+  p1db_dbm: 20.0
+  output_power_dbm: 20.0
+- f_hz: 16.0e9
+  gain_db: 13.5
+  nf_db: 6.0
+  iip3_dbm: 28.0
+  p1db_dbm: 19.5
+  output_power_dbm: 19.5
+- f_hz: 20.0e9
+  gain_db: 12.0
+  nf_db: 6.5
+  iip3_dbm: 27.0
+  p1db_dbm: 18.5
+  output_power_dbm: 18.5
+output_p1db_dbm_typ: 20.0
+output_psat_dbm_typ: 23.0
+s11_db_typ: -10.0
+s22_db_typ: -8.0
+stable: true
+package: QFN-16 3x3 mm
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 220.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 22.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/HMC451LP3.pdf
+  datasheet_rev: Rev. C
+  captured_by: manual:m14-coverage-pack
+  captured_at: '2026-04-28T00:00:00Z'
+  notes: 'Gain / NF / P1dB read off the typical room-temperature curves at Vcc = 5 V. Driver-class part:
+    NF (~5 dB) is significantly worse than HMC8410 LNA (~1.5 dB) -- the search should prefer this part
+    *only* in output stages where signal level is already well above the noise floor.
+
+    '
+  datasheet_file: datasheets/amplifier/HMC451LP3.pdf

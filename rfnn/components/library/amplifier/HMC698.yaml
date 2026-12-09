@@ -1,0 +1,48 @@
+# Analog Devices HMC698 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc698.pdf
+
+part_number: HMC698
+manufacturer: Analog Devices
+description: 2-20 GHz GaAs MMIC low-noise amplifier
+category: amplifier
+f_min_hz: 2000000000.0
+f_max_hz: 20000000000.0
+package: Die
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 65.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 28.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc698.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/HMC698.pdf
+role: lna
+gain:
+- f_hz: 4000000000.0
+  gain_db: 15.0
+  nf_db: 2.5
+  iip3_dbm: 22.0
+  p1db_dbm: 12.0
+- f_hz: 10000000000.0
+  gain_db: 14.0
+  nf_db: 3.0
+  iip3_dbm: 20.0
+  p1db_dbm: 11.0
+- f_hz: 16000000000.0
+  gain_db: 12.5
+  nf_db: 3.5
+  iip3_dbm: 18.0
+  p1db_dbm: 10.0
+output_p1db_dbm_typ: 12.0
+output_psat_dbm_typ: 14.0
+s11_db_typ: -10.0
+s22_db_typ: -8.0
+stable: true

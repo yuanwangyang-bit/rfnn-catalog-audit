@@ -1,0 +1,61 @@
+# Analog Devices AD9914 -- 3.5 GSPS, 12-bit DDS. Numbers transcribed
+# from the datasheet rev. C.
+
+part_number: AD9914
+manufacturer: Analog Devices
+description: 3.5 GSPS 12-bit DDS with integrated 1500 MHz output filter
+category: dds
+f_min_hz: 1.0e3
+f_max_hz: 1.4e9
+f_clk_max_hz: 3.5e9
+accumulator_bits: 32
+dac_bits: 12
+output_power_dbm_typ: -7.0
+nyquist_safety_factor: 0.4
+sfdr:
+- f_out_hz: 10.0e6
+  sfdr_dbc: -75.0
+  f_clk_hz: 3.5e9
+- f_out_hz: 100.0e6
+  sfdr_dbc: -65.0
+  f_clk_hz: 3.5e9
+- f_out_hz: 500.0e6
+  sfdr_dbc: -55.0
+  f_clk_hz: 3.5e9
+- f_out_hz: 1.0e9
+  sfdr_dbc: -50.0
+  f_clk_hz: 3.5e9
+- f_out_hz: 1.4e9
+  sfdr_dbc: -45.0
+  f_clk_hz: 3.5e9
+output_jitter_fs_rms: 130.0
+package: CSPGA-88 9x9 mm
+size:
+  length_mm: 9.0
+  width_mm: 9.0
+  height_mm: 1.0
+  source: datasheet
+supplies:
+- rail: AVDD_1V8
+  voltage_v: 1.8
+  current_typ_ma: 380.0
+- rail: AVDD_3V3
+  voltage_v: 3.3
+  current_typ_ma: 90.0
+- rail: DVDD_1V8
+  voltage_v: 1.8
+  current_typ_ma: 230.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 165.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/AD9914.pdf
+  datasheet_rev: Rev. C
+  captured_by: manual:m14-seed
+  captured_at: '2026-04-21T00:00:00Z'
+  notes: 'SFDR points read off the "Wideband SFDR vs. f_OUT" plot at f_DAC = 3.5 GSPS. Output PSD is bandlimited
+    to 1.4 GHz by the on-chip reconstruction filter when the integrated path is used.
+
+    '
+  datasheet_file: datasheets/dds/AD9914.pdf

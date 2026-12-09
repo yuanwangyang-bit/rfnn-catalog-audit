@@ -1,0 +1,29 @@
+# Sicore Semiconductor SIF0004Z -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=147
+
+part_number: SIF0004Z
+manufacturer: Sicore Semiconductor
+description: Sicore LPF 1e-09-4 GHz
+category: filter
+f_min_hz: 1.0
+f_max_hz: 4000000000.0
+package: 1.60*0.80*0.10
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20260602/1780386173746601.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table (fixed filter).
+  datasheet_file: datasheets/filter/SIF0004Z.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+filter_kind: lpf
+technology: microstrip
+f_passband_low_hz: 1.0
+f_passband_high_hz: 4000000000.0
+insertion_loss_db_typ: 1.3
+ripple_db_typ: 0.5

@@ -1,0 +1,35 @@
+# Sicore Semiconductor SIA207Z -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=105
+
+part_number: SIA207Z
+manufacturer: Sicore Semiconductor
+description: Sicore general amp 1e-09-12 GHz
+category: amplifier
+f_min_hz: 1.0
+f_max_hz: 12000000000.0
+package: 0.5*0.66
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20250928/1759022525363102.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Single mid-band gain point from catalog.
+  datasheet_file: datasheets/amplifier/SIA207Z.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 65.0
+role: general
+gain:
+- f_hz: 6000000000.5
+  gain_db: 18.0
+  nf_db: 3.0
+  iip3_dbm: 9.0
+  p1db_dbm: -2.0
+output_p1db_dbm_typ: 16.0
+output_psat_dbm_typ: 17.0

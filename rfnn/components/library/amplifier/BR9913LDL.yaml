@@ -1,0 +1,33 @@
+# Bonray BR9913LDL -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9913LDL
+
+part_number: BR9913LDL
+manufacturer: Bonray
+description: Bonray lna 8-15 GHz
+category: amplifier
+f_min_hz: 8000000000.0
+f_max_hz: 15000000000.0
+package: Die
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9913LDL
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 高线性
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 68.0
+role: lna
+gain:
+- f_hz: 11500000000.0
+  gain_db: 20.4
+  nf_db: 1.1
+  iip3_dbm: 11.100000000000001
+  p1db_dbm: -2.3999999999999986
+output_p1db_dbm_typ: 18.0

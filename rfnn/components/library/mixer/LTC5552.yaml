@@ -1,0 +1,57 @@
+# Analog Devices (Linear Technology) LTC5552 -- 3 to 20 GHz double-balanced
+# active mixer. Numbers transcribed from the datasheet rev. A.
+
+part_number: LTC5552
+manufacturer: Analog Devices
+description: 3-20 GHz microwave double-balanced mixer with integrated LO buffer
+category: mixer
+f_min_hz: 3.0e9
+f_max_hz: 20.0e9
+rf_min_hz: 3.0e9
+rf_max_hz: 20.0e9
+lo_min_hz: 3.0e9
+lo_max_hz: 20.0e9
+if_min_hz: 0.01e9
+if_max_hz: 6.0e9
+conversion_loss_db_typ: 7.7
+iip3_dbm_typ: 24.5
+p1db_input_dbm_typ: 11.5
+nf_ssb_db_typ: 7.7
+lo_drive_dbm_typ: 0.0
+isolation:
+- f_hz: 6.0e9
+  lo_to_rf_db: 38.0
+  lo_to_if_db: 35.0
+  rf_to_if_db: 32.0
+- f_hz: 12.0e9
+  lo_to_rf_db: 32.0
+  lo_to_if_db: 30.0
+  rf_to_if_db: 28.0
+- f_hz: 18.0e9
+  lo_to_rf_db: 28.0
+  lo_to_if_db: 26.0
+  rf_to_if_db: 24.0
+package: QFN-12 3x2 mm
+size:
+  length_mm: 3.0
+  width_mm: 2.0
+  height_mm: 0.75
+  source: datasheet
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 145.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 105.0
+price_usd: 18.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/5552f.pdf
+  datasheet_rev: Rev. A
+  captured_by: manual:m14-seed
+  captured_at: '2026-04-21T00:00:00Z'
+  notes: 'Isolation points read off the typical-performance plots (Figures 13-15) at room temperature
+    with LO drive = 0 dBm.
+
+    '
+  datasheet_file: datasheets/mixer/LTC5552.pdf

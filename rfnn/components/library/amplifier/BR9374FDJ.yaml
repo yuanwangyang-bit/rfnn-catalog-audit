@@ -1,0 +1,33 @@
+# Bonray BR9374FDJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9374FDJ
+
+part_number: BR9374FDJ
+manufacturer: Bonray
+description: Bonray lna 4-8 GHz
+category: amplifier
+f_min_hz: 4000000000.0
+f_max_hz: 8000000000.0
+package: QFN16
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9374FDJ
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 高输入P1
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 23.0
+role: lna
+gain:
+- f_hz: 6000000000.0
+  gain_db: 11.5
+  nf_db: 2.0
+  iip3_dbm: 4.899999999999999
+  p1db_dbm: 4.0
+output_p1db_dbm_typ: 15.5

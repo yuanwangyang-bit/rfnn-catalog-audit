@@ -1,0 +1,50 @@
+# Analog Devices HMC553LC3B -- 7-14 GHz GaAs double-balanced mixer.
+# Complements HMC260A on the low-Ku / X side; IF DC-5 GHz for N=1 offset.
+
+part_number: HMC553
+manufacturer: Analog Devices
+description: 7-14 GHz GaAs MMIC double-balanced mixer, IF DC-5 GHz
+category: mixer
+f_min_hz: 7.0e9
+f_max_hz: 14.0e9
+package: LC3B 3x3 mm SMT
+size:
+  length_mm: 3.0
+  width_mm: 3.0
+  height_mm: 0.89
+  source: datasheet
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 32.0
+rohs: true
+rf_min_hz: 7.0e9
+rf_max_hz: 14.0e9
+lo_min_hz: 7.0e9
+lo_max_hz: 14.0e9
+if_min_hz: 1.0e5
+if_max_hz: 5.0e9
+conversion_loss_db_typ: 7.0
+iip3_dbm_typ: 18.0
+p1db_input_dbm_typ: 10.0
+nf_ssb_db_typ: 7.0
+lo_drive_dbm_typ: 13.0
+isolation:
+- f_hz: 9.0e9
+  lo_to_rf_db: 50.0
+  lo_to_if_db: 34.0
+  rf_to_if_db: 22.0
+- f_hz: 12.5e9
+  lo_to_rf_db: 45.0
+  lo_to_if_db: 36.0
+  rf_to_if_db: 30.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc553.pdf
+  datasheet_rev: v05.0514
+  captured_by: manual:high-q-offset-pack
+  captured_at: '2026-09-03T02:30:00Z'
+  notes: >-
+    7-11 GHz typical: CL 7 dB, IIP3 18 dBm, P1dB 10 dBm, LO-RF 50 dB.
+    11-14 GHz typical: CL 8 dB, IIP3 22 dBm. IF DC-5 GHz stored as
+    100 kHz-5 GHz. LO +13 dBm.

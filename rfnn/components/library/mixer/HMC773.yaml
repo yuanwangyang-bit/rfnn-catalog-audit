@@ -1,0 +1,47 @@
+# Analog Devices HMC773 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc773.pdf
+
+part_number: HMC773
+manufacturer: Analog Devices
+description: 2 - 18 GHz GaAs double-balanced mixer
+category: mixer
+f_min_hz: 2000000000.0
+f_max_hz: 18000000000.0
+package: Die
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 35.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc773.pdf
+  datasheet_rev: Rev. B
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/mixer/HMC773.pdf
+rf_min_hz: 2000000000.0
+rf_max_hz: 18000000000.0
+lo_min_hz: 2000000000.0
+lo_max_hz: 18000000000.0
+if_min_hz: 10000000.0
+if_max_hz: 4000000000.0
+conversion_loss_db_typ: 8.0
+iip3_dbm_typ: 22.0
+p1db_input_dbm_typ: 10.0
+nf_ssb_db_typ: 8.0
+lo_drive_dbm_typ: 13.0
+isolation:
+- f_hz: 6000000000.0
+  lo_to_rf_db: 35.0
+  lo_to_if_db: 30.0
+  rf_to_if_db: 28.0
+- f_hz: 12000000000.0
+  lo_to_rf_db: 32.0
+  lo_to_if_db: 28.0
+  rf_to_if_db: 26.0
+- f_hz: 18000000000.0
+  lo_to_rf_db: 28.0
+  lo_to_if_db: 25.0
+  rf_to_if_db: 24.0

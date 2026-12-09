@@ -1,0 +1,40 @@
+# Qorvo QPA2966 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.qorvo.com/products/d/da008179
+
+part_number: QPA2966
+manufacturer: Qorvo
+description: 2-6 GHz high-linearity driver amplifier
+category: amplifier
+f_min_hz: 2000000000.0
+f_max_hz: 6000000000.0
+package: DFN-8 2x2 mm
+supplies:
+- rail: VDD
+  voltage_v: 5.0
+  current_typ_ma: 110.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 4.0
+rohs: true
+provenance:
+  datasheet_url: https://www.qorvo.com/products/d/da008179
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/QPA2966.pdf
+role: driver
+gain:
+- f_hz: 2400000000.0
+  gain_db: 28.0
+  nf_db: 4.0
+  iip3_dbm: 36.0
+  p1db_dbm: 26.0
+- f_hz: 3500000000.0
+  gain_db: 27.0
+  nf_db: 4.5
+  iip3_dbm: 35.0
+  p1db_dbm: 25.0
+output_p1db_dbm_typ: 25.0
+stable: true

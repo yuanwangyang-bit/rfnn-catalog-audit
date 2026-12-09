@@ -1,0 +1,33 @@
+# Mini-Circuits BFCN-8450+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-8450%2B
+
+part_number: BFCN-8450+
+manufacturer: Mini-Circuits
+description: 8450 MHz centre LTCC band-pass filter (X-band)
+category: filter
+f_min_hz: 7500000000.0
+f_max_hz: 9000000000.0
+package: 0805 SMD
+supplies: []
+temperature:
+  t_min_c: -55.0
+  t_max_c: 100.0
+price_usd: 2.0
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=BFCN-8450%2B
+  datasheet_rev: Rev. OR
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/filter/BFCN-8450+.pdf
+filter_kind: bpf
+technology: lc
+f_passband_low_hz: 8350000000.0
+f_passband_high_hz: 8550000000.0
+insertion_loss_db_typ: 3.0
+ripple_db_typ: 1.5
+order_implied: 5
+stopband_attenuation_db: 28.0
+stopband_offset_hz: 11000000000.0
+group_delay_ns_typ: 2.0

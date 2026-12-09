@@ -1,0 +1,40 @@
+# Texas Instruments TRF1108 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.ti.com/lit/ds/symlink/trf1108.pdf
+
+part_number: TRF1108
+manufacturer: Texas Instruments
+description: 0.01-6 GHz RF amplifier
+category: amplifier
+f_min_hz: 10000000.0
+f_max_hz: 6000000000.0
+package: VQFN-16 3x3 mm
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 70.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 6.0
+rohs: true
+provenance:
+  datasheet_url: https://www.ti.com/lit/ds/symlink/trf1108.pdf
+  datasheet_rev: SLOS716A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/TRF1108.pdf
+role: general
+gain:
+- f_hz: 900000000.0
+  gain_db: 15.0
+  nf_db: 5.0
+  iip3_dbm: 26.0
+  p1db_dbm: 14.0
+- f_hz: 2400000000.0
+  gain_db: 14.5
+  nf_db: 5.5
+  iip3_dbm: 25.0
+  p1db_dbm: 13.5
+output_p1db_dbm_typ: 13.5
+stable: true

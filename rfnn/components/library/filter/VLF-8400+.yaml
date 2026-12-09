@@ -1,0 +1,33 @@
+# Mini-Circuits VLF-8400+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/WebStore/dashboardPdf?model=VLF-8400%2B
+
+part_number: VLF-8400+
+manufacturer: Mini-Circuits
+description: 8400 MHz high-pass filter
+category: filter
+f_min_hz: 6000000000.0
+f_max_hz: 20000000000.0
+package: 0805 SMT
+supplies: []
+temperature:
+  t_min_c: -55.0
+  t_max_c: 100.0
+price_usd: 2.5
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=VLF-8400%2B
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/filter/VLF-8400+.pdf
+filter_kind: hpf
+technology: lc
+f_passband_low_hz: 8400000000.0
+f_passband_high_hz: 20000000000.0
+insertion_loss_db_typ: 1.8
+ripple_db_typ: 0.5
+order_implied: 5
+stopband_attenuation_db: 30.0
+stopband_offset_hz: 5500000000.0
+group_delay_ns_typ: 1.0

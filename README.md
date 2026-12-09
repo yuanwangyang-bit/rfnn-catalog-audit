@@ -1,0 +1,58 @@
+# Datasheet-constrained RF frequency-synthesis search
+
+Public snapshot of the part library, the catalog-audit script, and the
+LMX2820 board measurements. Manufacturer PDF datasheets are not included.
+Each YAML entry keeps the datasheet URL it was transcribed from.
+
+## Library
+
+`rfnn/components/library/` contains **1087** YAML parts:
+
+| category | parts |
+|---|---:|
+| amplifier | 519 |
+| mixer | 149 |
+| filter | 129 |
+| vco | 108 |
+| divider | 70 |
+| pll_chip | 50 |
+| multiplier | 37 |
+| phase_detector | 15 |
+| dds | 6 |
+| reference | 4 |
+
+**741** of these entries have no numeric `price_usd`. That field is left
+empty on purpose. Do not fill it with a guessed distributor price.
+
+`bom_price_incomplete` is true when a node carries `_part_number` but
+`_price_usd` is not a number, or when it carries `_feedback_divider`
+without a numeric `_feedback_divider_price_usd`. The dollar column is
+still only the sum of the prices that exist. A row marked incomplete is
+not a complete bill of materials.
+
+## Audit
+
+From this directory:
+
+```powershell
+python scripts/run_mwtl_catalog_audit.py --out benchmark_mwcl/catalog_audit --steps 120
+```
+
+The script searches a 2.4 GHz case (seeds 42–46), a templated 15 GHz
+ranking (seed 42, one step), and 10 GHz and 14 GHz cases (seeds 42–46).
+One hundred twenty steps takes on the order of an hour. The reference is
+the single 100 MHz source named in the spec.
+
+## LMX2820 measurements
+
+Carrier phase noise of the custom LMX2820 board, 100 MHz reference.
+Columns are `offset_hz,pn_dbc_hz`.
+
+| file | carrier | grid |
+|---|---|---|
+| `data/lmx2820/lmx2820_evb_pn_14ghz_100mhz.csv` | 14 GHz | 1 kHz, 10 kHz, 100 kHz, 1 MHz, 10 MHz |
+| `data/lmx2820/lmx2820_evb_pn_10ghz_100mhz.csv` | 10 GHz | same five offsets |
+| `data/lmx2820/lmx2820_evb_pn_14ghz_100mhz_holdout.csv` | 14 GHz | 3 kHz, 30 kHz, 300 kHz |
+| `data/lmx2820/lmx2820_evb_pn_10ghz_100mhz_holdout.csv` | 10 GHz | 3 kHz, 30 kHz, 300 kHz |
+
+The 10 MHz points are −135.86 dBc/Hz at 14 GHz and −142.07 dBc/Hz at 10 GHz.

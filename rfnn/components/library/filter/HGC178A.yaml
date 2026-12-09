@@ -1,0 +1,29 @@
+# HiGaAs HGC178A -- imported by scripts/import_higaas_library.py
+# Source list: http://www.higaas.com/product.aspx?t=86
+
+part_number: HGC178A
+manufacturer: HiGaAs
+description: HiGaAs LPF 1e-09-18 GHz
+category: filter
+f_min_hz: 1.0
+f_max_hz: 18000000000.0
+package: die
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: http://www.higaas.com/Uploadfiles/Files/2025-1-3/2025131115535502.pdf
+  datasheet_rev: web-product-list
+  captured_by: scraper:higaas-web-list-0.1
+  captured_at: '2026-08-15T09:59:01Z'
+  notes: HiGaAs web list. Filter kind inferred from band span.
+  datasheet_file: datasheets/filter/HGC178A.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+filter_kind: lpf
+technology: microstrip
+f_passband_low_hz: 1.0
+f_passband_high_hz: 18000000000.0
+insertion_loss_db_typ: 30.0
+ripple_db_typ: 0.5

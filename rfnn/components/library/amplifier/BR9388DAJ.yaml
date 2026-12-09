@@ -1,0 +1,35 @@
+# Bonray BR9388DAJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9388DAJ
+
+part_number: BR9388DAJ
+manufacturer: Bonray
+description: Bonray lna 0.5-4 GHz
+category: amplifier
+f_min_hz: 500000000.0
+f_max_hz: 4000000000.0
+package: DFN8
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2025/12/BR9388DAJ-Low-Noise-Amplifier_V2.0.0.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. bypass，低功耗、高平坦度; PDF
+    archived from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR9388DAJ.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 70.0
+role: lna
+gain:
+- f_hz: 2250000000.0
+  gain_db: 22.1
+  nf_db: 0.7
+  iip3_dbm: 10.199999999999996
+  p1db_dbm: -3.5
+output_p1db_dbm_typ: 18.6

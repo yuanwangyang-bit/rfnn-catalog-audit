@@ -1,0 +1,33 @@
+# Bonray BR9381LDZ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/br9381ldz
+
+part_number: BR9381LDZ
+manufacturer: Bonray
+description: Bonray lna 6-20 GHz
+category: amplifier
+f_min_hz: 6000000000.0
+f_max_hz: 20000000000.0
+package: Die
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/br9381ldz
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 高增益，高增益平坦度，低噪声
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 53.0
+role: lna
+gain:
+- f_hz: 13000000000.0
+  gain_db: 28.8
+  nf_db: 1.12
+  iip3_dbm: -0.1999999999999993
+  p1db_dbm: -15.100000000000001
+output_p1db_dbm_typ: 13.7

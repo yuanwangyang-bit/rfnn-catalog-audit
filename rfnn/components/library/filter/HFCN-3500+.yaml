@@ -1,0 +1,32 @@
+# Mini-Circuits HFCN-3500+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/pdfs/HFCN-3500+.pdf
+
+part_number: HFCN-3500+
+manufacturer: Mini-Circuits
+description: 3500 MHz harmonic filter
+category: filter
+f_min_hz: 500000000.0
+f_max_hz: 6000000000.0
+package: 0805 SMT
+supplies: []
+temperature:
+  t_min_c: -55.0
+  t_max_c: 100.0
+price_usd: 6.0
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/pdfs/HFCN-3500+.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/filter/HFCN-3500+.pdf
+filter_kind: lpf
+technology: lc
+f_passband_low_hz: 500000000.0
+f_passband_high_hz: 2000000000.0
+insertion_loss_db_typ: 1.5
+ripple_db_typ: 0.5
+order_implied: 5
+stopband_attenuation_db: 45.0
+stopband_offset_hz: 1500000000.0

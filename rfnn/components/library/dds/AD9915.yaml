@@ -1,0 +1,38 @@
+# Analog Devices AD9915 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/ad9915.pdf
+
+part_number: AD9915
+manufacturer: Analog Devices
+description: 2.5 GSPS 14-bit direct digital synthesizer
+category: dds
+f_min_hz: 1000.0
+f_max_hz: 1000000000.0
+package: LFCSP-88 11x11 mm
+supplies:
+- rail: AVDD
+  voltage_v: 1.8
+  current_typ_ma: 350.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 85.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/ad9915.pdf
+  datasheet_rev: Rev. B
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/dds/AD9915.pdf
+f_clk_max_hz: 2500000000.0
+accumulator_bits: 32
+dac_bits: 14
+output_power_dbm_typ: -2.0
+nyquist_safety_factor: 0.4
+sfdr:
+- f_out_hz: 200000000.0
+  sfdr_dbc: -60.0
+  f_clk_hz: 2500000000.0
+- f_out_hz: 800000000.0
+  sfdr_dbc: -52.0
+  f_clk_hz: 2500000000.0

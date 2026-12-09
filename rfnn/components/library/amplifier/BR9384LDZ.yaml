@@ -1,0 +1,33 @@
+# Bonray BR9384LDZ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9384LDZ
+
+part_number: BR9384LDZ
+manufacturer: Bonray
+description: Bonray lna 0.05-20 GHz
+category: amplifier
+f_min_hz: 50000000.0
+f_max_hz: 20000000000.0
+package: Die
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9384LDZ
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 超宽带，高平坦度
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 60.0
+role: lna
+gain:
+- f_hz: 10025000000.0
+  gain_db: 231.0
+  nf_db: 1.7
+  iip3_dbm: -207.6
+  p1db_dbm: -219.5
+output_p1db_dbm_typ: 11.5

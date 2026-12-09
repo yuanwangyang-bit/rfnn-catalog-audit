@@ -1,0 +1,40 @@
+# Texas Instruments TRF37C73 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.ti.com/lit/ds/symlink/trf37c73.pdf
+
+part_number: TRF37C73
+manufacturer: Texas Instruments
+description: 0.6-6 GHz RF driver amplifier
+category: amplifier
+f_min_hz: 600000000.0
+f_max_hz: 6000000000.0
+package: VQFN-16 3x3 mm
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 85.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 7.0
+rohs: true
+provenance:
+  datasheet_url: https://www.ti.com/lit/ds/symlink/trf37c73.pdf
+  datasheet_rev: SLOS714C
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/TRF37C73.pdf
+role: driver
+gain:
+- f_hz: 900000000.0
+  gain_db: 18.0
+  nf_db: 4.0
+  iip3_dbm: 30.0
+  p1db_dbm: 17.0
+- f_hz: 2400000000.0
+  gain_db: 17.5
+  nf_db: 4.2
+  iip3_dbm: 29.0
+  p1db_dbm: 16.5
+output_p1db_dbm_typ: 16.5
+stable: true

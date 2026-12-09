@@ -1,0 +1,64 @@
+# Analog Devices ADF4371 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/ADF4371.pdf
+
+part_number: ADF4371
+manufacturer: Analog Devices
+description: 4 GHz - 32 GHz microwave wideband synthesizer with integrated VCO
+category: pll_chip
+f_min_hz: 4000000000.0
+f_max_hz: 32000000000.0
+package: LFCSP-32 5x5 mm
+supplies:
+- rail: AVDD
+  voltage_v: 3.3
+  current_typ_ma: 180.0
+- rail: DVDD
+  voltage_v: 1.8
+  current_typ_ma: 40.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 45.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/ADF4371.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/pll_chip/ADF4371.pdf
+arch: frac_n_delta_sigma
+f_pfd_max_hz: 250000000.0
+f_ref_max_hz: 1000000000.0
+f_vco_min_hz: 6800000000.0
+f_vco_max_hz: 13600000000.0
+has_internal_vco: true
+# RF32P/N path: VCO ×2 up to ~27 GHz (datasheet markets 32 GHz).
+# Below VCO min: on-chip RF8 / RF16 divider chain.
+output_mult_max: 2
+channel_div_max: 128
+output_mult_floor_dbc_hz: -160.0
+n_div_min: 16
+n_div_max: 524287
+cp_current_min_ua: 312.0
+cp_current_max_ua: 5000.0
+cp_current_step_ua: 312.0
+fom_dbc_hz: -234.0
+flicker_dbc_hz: -128.0
+integrated_vco_pn:
+- offset_hz: 1000.0
+  pn_dbc_hz: -78.0
+  f_carrier_hz: 12000000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 12000000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 12000000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 12000000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 12000000000.0
+spur_floor_dbc: -60.0

@@ -1,0 +1,33 @@
+# Bonray BR9913FDJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9913FDJ
+
+part_number: BR9913FDJ
+manufacturer: Bonray
+description: Bonray lna 8-15 GHz
+category: amplifier
+f_min_hz: 8000000000.0
+f_max_hz: 15000000000.0
+package: QFN16
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9913FDJ
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 高线性
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 69.0
+role: lna
+gain:
+- f_hz: 11500000000.0
+  gain_db: 19.6
+  nf_db: 1.2
+  iip3_dbm: 10.899999999999999
+  p1db_dbm: -2.400000000000002
+output_p1db_dbm_typ: 17.2

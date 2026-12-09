@@ -1,0 +1,31 @@
+# Analog Devices HMC369LP3E -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc369lp3e.pdf
+
+part_number: HMC369LP3E
+manufacturer: Analog Devices
+description: 5-12 GHz GaAs passive x3 frequency tripler (QFN)
+category: multiplier
+f_min_hz: 5000000000.0
+f_max_hz: 12000000000.0
+package: QFN-16 3x3 mm
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 20.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc369lp3e.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: Packaged variant of HMC369 for SMT chains.
+  datasheet_file: datasheets/multiplier/HMC369LP3E.pdf
+multiplication_factor: 3
+topology: passive
+additive_pn_floor_dbc_hz: -158.0
+harmonic_suppression_db: 20.0
+conversion_gain_db_typ: -11.0
+input_power_dbm_min: 0.0
+input_power_dbm_max: 10.0
+output_power_dbm_typ: -1.0

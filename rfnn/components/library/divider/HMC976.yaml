@@ -1,0 +1,33 @@
+# Analog Devices HMC976 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc976.pdf
+
+part_number: HMC976
+manufacturer: Analog Devices
+description: DC-18 GHz GaAs static /2 and /4 divider
+category: divider
+f_min_hz: 1000000000.0
+f_max_hz: 18000000000.0
+package: Die
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 80.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 20.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc976.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/divider/HMC976.pdf
+divide_ratios:
+- 2
+- 4
+f_in_max_hz: 18000000000.0
+additive_pn_floor_dbc_hz: -151.0
+input_power_dbm_min: -10.0
+input_power_dbm_max: 10.0

@@ -1,0 +1,33 @@
+# Mini-Circuits BFCN-5750+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/pdfs/BFCN-5750+.pdf
+# Local PDF: datasheets/filter/BFCN-5750+.pdf
+
+part_number: BFCN-5750+
+manufacturer: Mini-Circuits
+description: 5750 MHz centre band-pass filter
+category: filter
+f_min_hz: 4024999999.9999995
+f_max_hz: 7475000000.0
+package: 0805 SMD
+supplies: []
+temperature:
+  t_min_c: -55.0
+  t_max_c: 100.0
+price_usd: 1.8
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/pdfs/BFCN-5750+.pdf
+  datasheet_rev: auto
+  datasheet_file: datasheets/filter/BFCN-5750+.pdf
+  captured_by: scraper:m14.4-pdf-0.2
+  captured_at: '2026-06-11T10:13:05Z'
+  notes: ''
+filter_kind: bpf
+technology: lc
+f_passband_low_hz: 5175000000.0
+f_passband_high_hz: 6325000000.000001
+insertion_loss_db_typ: 1.5
+ripple_db_typ: 1.0
+order_implied: 5
+stopband_attenuation_db: 30.0
+stopband_offset_hz: 9487500000.000002

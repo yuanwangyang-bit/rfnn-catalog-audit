@@ -1,0 +1,40 @@
+# Qorvo QPA9126 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.qorvo.com/products/d/da008018
+
+part_number: QPA9126
+manufacturer: Qorvo
+description: 1-6 GHz high-linearity cascadable gain block
+category: amplifier
+f_min_hz: 1000000000.0
+f_max_hz: 6000000000.0
+package: DFN-8 2x2 mm
+supplies:
+- rail: VDD
+  voltage_v: 5.0
+  current_typ_ma: 68.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 3.5
+rohs: true
+provenance:
+  datasheet_url: https://www.qorvo.com/products/d/da008018
+  datasheet_rev: Rev. C
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/QPA9126.pdf
+role: driver
+gain:
+- f_hz: 2000000000.0
+  gain_db: 16.0
+  nf_db: 1.4
+  iip3_dbm: 35.5
+  p1db_dbm: 20.0
+- f_hz: 3500000000.0
+  gain_db: 16.0
+  nf_db: 1.4
+  iip3_dbm: 35.0
+  p1db_dbm: 20.0
+output_p1db_dbm_typ: 20.0
+stable: true

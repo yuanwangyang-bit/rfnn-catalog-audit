@@ -1,0 +1,33 @@
+# Bonray BR9607FM -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9607FM
+
+part_number: BR9607FM
+manufacturer: Bonray
+description: Bonray driver 0.175-1.15 GHz
+category: amplifier
+f_min_hz: 175000000.0
+f_max_hz: 1150000000.0
+package: QFN48
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9607FM
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/variable-gain-amplifiers. 6bit并行双通道可变增益放大器
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 75.0
+role: driver
+gain:
+- f_hz: 662500000.0
+  gain_db: -12.0
+  nf_db: 3.6
+  iip3_dbm: 45.1
+  p1db_dbm: 27.0
+output_p1db_dbm_typ: 15.0

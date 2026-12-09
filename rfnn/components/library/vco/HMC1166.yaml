@@ -1,0 +1,67 @@
+# Analog Devices HMC1166LP5E -- 11.5 to 13.0 GHz GaAs HBT MMIC VCO with
+# integrated power divider. Numbers transcribed from the rev. F datasheet.
+#
+# Why pick this part for the seed library:
+#   * canonical Ku-band frequency-synthesizer LO building block;
+#   * datasheet publishes a clean PN curve at 12.25 GHz that we can
+#     interpolate against any in-band carrier the search picks;
+#   * narrow tuning band (1.5 GHz wide) exercises the band-clipping
+#     filter in `library.covering_band`.
+
+part_number: HMC1166
+manufacturer: Analog Devices
+description: 11.5-13 GHz GaAs HBT MMIC VCO with integrated /2 buffer
+category: vco
+f_min_hz: 11.5e9
+f_max_hz: 13.0e9
+f_tune_min_hz: 11.5e9
+f_tune_max_hz: 13.0e9
+k_vco_hz_per_v_typ: 200.0e6
+output_power_dbm_typ: 8.0
+pushing_hz_per_v: 2.0e6
+pulling_hz_pp: 5.0e6
+harmonic_2f_dbc: -25.0
+harmonic_3f_dbc: -35.0
+phase_noise:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -78.0
+  f_carrier_hz: 12.25e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 12.25e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 12.25e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 12.25e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 12.25e9
+package: QFN-32 5x5 mm
+size:
+  length_mm: 5.0
+  width_mm: 5.0
+  height_mm: 0.9
+  source: datasheet
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 145.0
+- rail: VTUNE
+  voltage_v: 13.0
+  current_typ_ma: 0.5
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 85.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/HMC1166.pdf
+  datasheet_rev: Rev. F
+  captured_by: manual:m14-seed
+  captured_at: '2026-04-21T00:00:00Z'
+  notes: 'PN points read off the typical 12.25 GHz curve in the datasheet''s "Phase Noise vs. Offset Frequency"
+    plot (Figure 4).
+
+    '
+  datasheet_file: datasheets/vco/HMC1166.pdf

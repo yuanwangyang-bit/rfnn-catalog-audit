@@ -1,0 +1,34 @@
+# Analog Devices HMC444 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc444.pdf
+
+part_number: HMC444
+manufacturer: Analog Devices
+description: 1.2-1.4 GHz input active x8 frequency multiplier (9.9-11.2 GHz out)
+category: multiplier
+f_min_hz: 1100000000.0
+f_max_hz: 1500000000.0
+package: QFN-24 4x4 mm
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 85.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 32.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc444.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/multiplier/HMC444.pdf
+multiplication_factor: 8
+topology: active
+additive_pn_floor_dbc_hz: -136.0
+harmonic_suppression_db: 25.0
+conversion_gain_db_typ: 6.0
+input_power_dbm_min: -5.0
+input_power_dbm_max: 5.0
+output_power_dbm_typ: 6.0

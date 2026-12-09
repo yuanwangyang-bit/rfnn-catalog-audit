@@ -1,0 +1,46 @@
+# Analog Devices LT5560 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/5560f.pdf
+
+part_number: LT5560
+manufacturer: Analog Devices
+description: 10 MHz - 4 GHz active double-balanced mixer
+category: mixer
+f_min_hz: 10000000.0
+f_max_hz: 4000000000.0
+package: DFN-16 3x3 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 95.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 12.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/5560f.pdf
+  datasheet_rev: Rev. B
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/mixer/LT5560.pdf
+rf_min_hz: 10000000.0
+rf_max_hz: 4000000000.0
+lo_min_hz: 10000000.0
+lo_max_hz: 4000000000.0
+if_min_hz: 10000000.0
+if_max_hz: 1000000000.0
+conversion_loss_db_typ: -1.0
+iip3_dbm_typ: 26.0
+p1db_input_dbm_typ: 10.0
+nf_ssb_db_typ: 12.0
+lo_drive_dbm_typ: 0.0
+isolation:
+- f_hz: 900000000.0
+  lo_to_rf_db: 38.0
+  lo_to_if_db: 34.0
+  rf_to_if_db: 30.0
+- f_hz: 2400000000.0
+  lo_to_rf_db: 34.0
+  lo_to_if_db: 30.0
+  rf_to_if_db: 28.0

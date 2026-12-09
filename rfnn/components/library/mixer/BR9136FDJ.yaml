@@ -1,0 +1,35 @@
+# Bonray BR9136FDJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9136FDJ
+
+part_number: BR9136FDJ
+manufacturer: Bonray
+description: Bonray mixer 10-20 GHz
+category: mixer
+f_min_hz: 10000000000.0
+f_max_hz: 20000000000.0
+package: QFN16
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2025/03/BR9136FDJ-Double-Balanced-Mixer_V2.0.0.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/mixer. 双平衡无源混频器; PDF archived from bonray.net
+    public uploads
+  datasheet_file: datasheets/mixer/BR9136FDJ.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+rf_min_hz: 10000000000.0
+rf_max_hz: 20000000000.0
+lo_min_hz: 10000000000.0
+lo_max_hz: 20000000000.0
+if_min_hz: 1.0
+if_max_hz: 6000000000.0
+conversion_loss_db_typ: 8.0
+iip3_dbm_typ: 20.9
+p1db_input_dbm_typ: 13.8
+lo_drive_dbm_typ: 13.0
+isolation: []

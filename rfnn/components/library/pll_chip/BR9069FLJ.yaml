@@ -1,0 +1,44 @@
+# Bonray BR9069FLJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9069FLJ
+
+part_number: BR9069FLJ
+manufacturer: Bonray
+description: Bonray 整数小数PLL, RF 0.047-6 GHz
+category: pll_chip
+f_min_hz: 47000000.0
+f_max_hz: 6000000000.0
+package: QFN32
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9069FLJ
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray wpDataTable https://www.bonray.com.cn/product_list/integrated-vco-pll. Integrated-VCO
+    PLL listing. PN@10kHz=-101.0. CP/N defaults. Datasheets often behind login.
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 55.0
+arch: frac_n_delta_sigma
+mash_order: 3
+f_pfd_max_hz: 100000000.0
+f_ref_max_hz: 350000000.0
+f_vco_min_hz: 47000000.0
+f_vco_max_hz: 6000000000.0
+has_internal_vco: true
+n_div_min: 16
+n_div_max: 524287
+cp_current_min_ua: 100.0
+cp_current_max_ua: 5000.0
+cp_current_step_ua: 100.0
+fom_dbc_hz: -225.0
+flicker_dbc_hz: -118.0
+integrated_vco_pn: []
+spur_floor_dbc: -55.0
+output_mult_max: 1
+channel_div_max: 128

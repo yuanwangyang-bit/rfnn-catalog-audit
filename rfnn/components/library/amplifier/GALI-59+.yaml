@@ -1,0 +1,61 @@
+# Mini-Circuits GALI-59+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-59%2B
+# Local PDF: datasheets/amplifier/GALI-59+.pdf
+
+part_number: GALI-59+
+manufacturer: Mini-Circuits
+description: Mini-Circuits amplifier GALI-59+
+category: amplifier
+f_min_hz: 1000000.0
+f_max_hz: 5000000000.0
+package: SOT-89
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 60.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 3.0
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-59%2B
+  datasheet_rev: auto
+  datasheet_file: datasheets/amplifier/GALI-59+.pdf
+  captured_by: scraper:m14.4-pdf-0.2
+  captured_at: '2026-06-11T10:13:08Z'
+  notes: ''
+role: general
+gain:
+- f_hz: 100000000.0
+  gain_db: 20.6
+  nf_db: 4.3
+  iip3_dbm: 33.3
+  p1db_dbm: 17.6
+- f_hz: 1000000000.0
+  gain_db: 19.7
+  nf_db: 4.3
+  iip3_dbm: 33.3
+  p1db_dbm: 17.6
+- f_hz: 3000000000.0
+  gain_db: 16.7
+  nf_db: 4.3
+  iip3_dbm: 33.3
+  p1db_dbm: 17.6
+- f_hz: 4000000000.0
+  gain_db: 15.4
+  nf_db: 4.3
+  iip3_dbm: 33.3
+  p1db_dbm: 17.6
+- f_hz: 5000000000.0
+  gain_db: 14.0
+  nf_db: 4.3
+  iip3_dbm: 33.3
+  p1db_dbm: 17.6
+- f_hz: 7000000000.0
+  gain_db: 10.2
+  nf_db: 4.3
+  iip3_dbm: 33.3
+  p1db_dbm: 17.6
+output_p1db_dbm_typ: 17.6
+stable: true

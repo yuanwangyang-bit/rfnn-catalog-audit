@@ -1,0 +1,38 @@
+# HiGaAs HGC510A -- imported by scripts/import_higaas_library.py
+# Source list: http://www.higaas.com/product.aspx?t=56
+
+part_number: HGC510A
+manufacturer: HiGaAs
+description: HiGaAs mixer 0.01-13 GHz
+category: mixer
+f_min_hz: 10000000.0
+f_max_hz: 13000000000.0
+package: unspecified
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: http://www.higaas.com/Uploadfiles/Files/2025-1-22/20251221514397079.pdf
+  datasheet_rev: web-product-list
+  captured_by: scraper:higaas-web-list-0.1
+  captured_at: '2026-08-15T09:59:01Z'
+  notes: HiGaAs web list. PDF from packaged sibling HGC510LP3 (die listing has no public PDF).
+  datasheet_file: datasheets/mixer/HGC510A.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+rf_min_hz: 10000000.0
+rf_max_hz: 13000000000.0
+lo_min_hz: 10000000.0
+lo_max_hz: 13000000000.0
+if_min_hz: 10000000.0
+if_max_hz: 4000000000.0
+conversion_loss_db_typ: 3.0
+iip3_dbm_typ: 8.0
+p1db_input_dbm_typ: 3.0
+lo_drive_dbm_typ: 10.0
+isolation:
+- f_hz: 6505000000.0
+  lo_to_rf_db: 50.0
+  lo_to_if_db: 45.0
+  rf_to_if_db: 20.0

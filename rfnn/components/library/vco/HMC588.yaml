@@ -1,0 +1,50 @@
+# Analog Devices HMC588 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc588.pdf
+
+part_number: HMC588
+manufacturer: Analog Devices
+description: 7.6-8.5 GHz GaAs HBT MMIC VCO
+category: vco
+f_min_hz: 7600000000.0
+f_max_hz: 8500000000.0
+package: QFN-16 3x3 mm
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 100.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 52.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc588.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/vco/HMC588.pdf
+f_tune_min_hz: 7600000000.0
+f_tune_max_hz: 8500000000.0
+k_vco_hz_per_v_typ: 160000000.0
+output_power_dbm_typ: 6.0
+pushing_hz_per_v: 2000000.0
+pulling_hz_pp: 4500000.0
+harmonic_2f_dbc: -22.0
+harmonic_3f_dbc: -32.0
+phase_noise:
+- offset_hz: 1000.0
+  pn_dbc_hz: -78.0
+  f_carrier_hz: 8000000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 8000000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 8000000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 8000000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 8000000000.0

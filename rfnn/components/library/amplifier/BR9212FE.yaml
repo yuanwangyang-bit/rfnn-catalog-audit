@@ -1,0 +1,35 @@
+# Bonray BR9212FE -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9212FE
+
+part_number: BR9212FE
+manufacturer: Bonray
+description: Bonray driver 1.4-3.4 GHz
+category: amplifier
+f_min_hz: 1400000000.0
+f_max_hz: 3400000000.0
+package: QFN20
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2025/03/BR9212FE-1W-Driver-Amplifier_V2.0.2.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/driver-amplifiers. 宽带，高增益，5V低压供电; PDF archived
+    from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR9212FE.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 250.0
+role: driver
+gain:
+- f_hz: 2400000000.0
+  gain_db: 25.0
+  nf_db: 5.4
+  iip3_dbm: 13.600000000000001
+  p1db_dbm: 5.199999999999999
+output_p1db_dbm_typ: 30.2

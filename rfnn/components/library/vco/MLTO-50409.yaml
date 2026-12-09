@@ -1,0 +1,60 @@
+# Micro Lambda MLTO-50409 -- 4-9 GHz TO-8 permanent-magnet YIG.
+# SNAA361-class 9 GHz DRO-LO substitute that the search can actually pick
+# (library had no high-Q source in X-band).
+
+part_number: MLTO-50409
+manufacturer: Micro Lambda Wireless
+description: 4-9 GHz TO-8 permanent-magnet YIG oscillator (FM lock port)
+category: vco
+f_min_hz: 4.0e9
+f_max_hz: 9.0e9
+f_tune_min_hz: 4.0e9
+f_tune_max_hz: 9.0e9
+k_vco_hz_per_v_typ: 1.5e6
+output_power_dbm_typ: 9.0
+pushing_hz_per_v: 2.0e6
+pulling_hz_pp: 2.0e6
+harmonic_2f_dbc: -12.0
+phase_noise:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -80.0
+  f_carrier_hz: 6.5e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 6.5e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -128.0
+  f_carrier_hz: 6.5e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -148.0
+  f_carrier_hz: 6.5e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -155.0
+  f_carrier_hz: 6.5e9
+package: TO-8 PM-YIG (case 99-0091-021)
+size:
+  length_mm: 12.7
+  width_mm: 12.7
+  height_mm: 8.9
+  source: datasheet
+supplies:
+- rail: VPOS
+  voltage_v: 8.0
+  current_typ_ma: 60.0
+- rail: VNEG
+  voltage_v: 5.0
+  current_typ_ma: 20.0
+temperature:
+  t_min_c: 0.0
+  t_max_c: 65.0
+price_usd: 1800.0
+provenance:
+  datasheet_url: https://www.microlambdawireless.com/uploads/pdfs/mlto-series-to-8-5-datasheet.pdf
+  datasheet_rev: MLTO TO-8.5 public datasheet
+  captured_by: manual:high-q-offset-pack
+  captured_at: '2026-09-03T02:30:00Z'
+  notes: >-
+    Datasheet min -100 dBc/Hz @ 10 kHz, min -125 / typ -128 dBc/Hz @
+    100 kHz (same row for the whole MLTO family). 1 kHz / 1 MHz / 10 MHz
+    extrapolated 20 dB/dec. Kv is FM-coil 150 kHz/mA with a 10 mA/V
+    driver. No heater. Free-run 6.5 GHz.

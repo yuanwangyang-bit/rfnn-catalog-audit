@@ -1,0 +1,50 @@
+part_number: CCHD-950X-100
+manufacturer: Crystek
+description: 100 MHz ultra-low phase-noise HCMOS clock oscillator (3rd-overtone XO, -165 dBc/Hz floor)
+category: reference
+
+f_min_hz: 99.99e6
+f_max_hz: 100.01e6
+
+package: "9x14 mm SMD"
+size:
+  length_mm: 9.0
+  width_mm: 14.0
+  height_mm: 5.0
+  source: datasheet
+supplies:
+  - rail: VDD
+    voltage_v: 3.3
+    current_typ_ma: 15.0
+    current_max_ma: 25.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 45.0
+
+f_out_hz: 100.0e6
+osc_type: xo
+phase_noise:
+  - offset_hz: 10.0
+    pn_dbc_hz: -90.0
+  - offset_hz: 100.0
+    pn_dbc_hz: -121.0
+  - offset_hz: 1.0e3
+    pn_dbc_hz: -146.0
+  - offset_hz: 1.0e4
+    pn_dbc_hz: -161.0
+  - offset_hz: 1.0e5
+    pn_dbc_hz: -165.0
+  - offset_hz: 1.0e6
+    pn_dbc_hz: -166.0
+
+provenance:
+  datasheet_url: https://www.micro-semiconductor.sg/datasheet/9c-CCHD-950-25-100.000.pdf
+  datasheet_rev: "26-Apr-12"
+  datasheet_file: datasheets/reference/CCHD-950X-100.pdf
+  captured_by: "manual:cursor-agent"
+  captured_at: "2026-07-06T03:20:00Z"
+  notes: >
+    Typical PN read from datasheet 100 MHz plot; floor spec -165 dBc/Hz
+    typical / -160 max. HCMOS output (no dBm rating); phase jitter
+    40 fs typ (12 kHz - 20 MHz).

@@ -1,0 +1,45 @@
+# Qorvo QPL9057 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.qorvo.com/products/d/da006538
+
+part_number: QPL9057
+manufacturer: Qorvo
+description: 0.6-4.2 GHz ultra-low-noise flat-gain amplifier
+category: amplifier
+f_min_hz: 600000000.0
+f_max_hz: 4200000000.0
+package: DFN-8 2x2 mm
+supplies:
+- rail: VDD
+  voltage_v: 3.3
+  current_typ_ma: 60.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 3.0
+rohs: true
+provenance:
+  datasheet_url: https://www.qorvo.com/products/d/da006538
+  datasheet_rev: Rev. C
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/QPL9057.pdf
+role: lna
+gain:
+- f_hz: 900000000.0
+  gain_db: 21.0
+  nf_db: 0.6
+  iip3_dbm: 20.0
+  p1db_dbm: 13.0
+- f_hz: 2400000000.0
+  gain_db: 20.5
+  nf_db: 0.54
+  iip3_dbm: 19.0
+  p1db_dbm: 12.5
+- f_hz: 3500000000.0
+  gain_db: 20.0
+  nf_db: 0.54
+  iip3_dbm: 18.0
+  p1db_dbm: 12.0
+output_p1db_dbm_typ: 12.5
+stable: true

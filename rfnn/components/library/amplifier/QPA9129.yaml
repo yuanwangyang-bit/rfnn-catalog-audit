@@ -1,0 +1,40 @@
+# Qorvo QPA9129 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.qorvo.com/products/d/da008021
+
+part_number: QPA9129
+manufacturer: Qorvo
+description: 3.3-3.8 GHz high-linearity gain block
+category: amplifier
+f_min_hz: 3300000000.0
+f_max_hz: 3800000000.0
+package: DFN-8 2x2 mm
+supplies:
+- rail: VDD
+  voltage_v: 5.0
+  current_typ_ma: 72.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 3.0
+rohs: true
+provenance:
+  datasheet_url: https://www.qorvo.com/products/d/da008021
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/QPA9129.pdf
+role: driver
+gain:
+- f_hz: 3500000000.0
+  gain_db: 15.5
+  nf_db: 1.6
+  iip3_dbm: 34.0
+  p1db_dbm: 19.0
+- f_hz: 3700000000.0
+  gain_db: 15.0
+  nf_db: 1.7
+  iip3_dbm: 33.5
+  p1db_dbm: 18.5
+output_p1db_dbm_typ: 18.5
+stable: true

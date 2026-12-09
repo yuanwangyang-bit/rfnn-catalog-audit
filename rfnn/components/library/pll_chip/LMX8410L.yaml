@@ -1,0 +1,57 @@
+# Texas Instruments LMX8410L -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.ti.com/lit/ds/symlink/lmx8410l.pdf
+
+part_number: LMX8410L
+manufacturer: Texas Instruments
+description: 53 MHz - 15 GHz RF-sampling wideband PLL with integrated VCO
+category: pll_chip
+f_min_hz: 53000000.0
+f_max_hz: 15000000000.0
+package: VQFN-56 7x7 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 350.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 35.0
+rohs: true
+provenance:
+  datasheet_url: https://www.ti.com/lit/ds/symlink/lmx8410l.pdf
+  datasheet_rev: SNAS730A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: RF-sampling PLL; PN template at 10 GHz.
+  datasheet_file: datasheets/pll_chip/LMX8410L.pdf
+arch: frac_n_delta_sigma
+f_pfd_max_hz: 400000000.0
+f_ref_max_hz: 1400000000.0
+f_vco_min_hz: 7500000000.0
+f_vco_max_hz: 15000000000.0
+has_internal_vco: true
+channel_div_max: 128
+n_div_min: 8
+n_div_max: 524287
+cp_current_min_ua: 225.0
+cp_current_max_ua: 3600.0
+cp_current_step_ua: 225.0
+fom_dbc_hz: -235.0
+flicker_dbc_hz: -128.0
+integrated_vco_pn:
+- offset_hz: 1000.0
+  pn_dbc_hz: -78.0
+  f_carrier_hz: 10000000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 10000000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 10000000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 10000000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 10000000000.0
+spur_floor_dbc: -65.0

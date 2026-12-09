@@ -1,0 +1,42 @@
+# Analog Devices HMC511 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc511.pdf
+
+part_number: HMC511
+manufacturer: Analog Devices
+description: 2-8 GHz GaAs I/Q upconverting mixer with integrated LO buffer
+category: mixer
+f_min_hz: 2000000000.0
+f_max_hz: 8000000000.0
+package: LCC-24 4x4 mm
+supplies:
+- rail: VDD
+  voltage_v: 5.0
+  current_typ_ma: 85.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 44.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc511.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: I/Q upconverter for direct-conversion transmit chains.
+  datasheet_file: datasheets/mixer/HMC511.pdf
+rf_min_hz: 2000000000.0
+rf_max_hz: 8000000000.0
+lo_min_hz: 2000000000.0
+lo_max_hz: 8000000000.0
+if_min_hz: 10000000.0
+if_max_hz: 2000000000.0
+conversion_loss_db_typ: 7.0
+iip3_dbm_typ: 22.0
+p1db_input_dbm_typ: 8.0
+nf_ssb_db_typ: 8.0
+lo_drive_dbm_typ: 0.0
+isolation:
+- f_hz: 5000000000.0
+  lo_to_rf_db: 40.0
+  lo_to_if_db: 36.0
+  rf_to_if_db: 30.0

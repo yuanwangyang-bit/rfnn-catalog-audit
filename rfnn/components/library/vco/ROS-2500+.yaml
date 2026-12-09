@@ -1,0 +1,47 @@
+# Mini-Circuits ROS-2500+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/pdfs/ROS-2500+.pdf
+# Local PDF: datasheets/vco/ROS-2500+.pdf
+
+part_number: ROS-2500+
+manufacturer: Mini-Circuits
+description: 2500 MHz voltage-controlled oscillator
+category: vco
+f_min_hz: 1000000000.0
+f_max_hz: 2000000000.0
+package: SMA connectorized
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 80.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 65.0
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/pdfs/ROS-2500+.pdf
+  datasheet_rev: auto
+  datasheet_file: datasheets/vco/ROS-2500+.pdf
+  captured_by: scraper:m14.4-pdf-0.2
+  captured_at: '2026-06-11T10:13:05Z'
+  notes: ''
+f_tune_min_hz: 1000000000.0
+f_tune_max_hz: 2000000000.0
+k_vco_hz_per_v_typ: 100000000.0
+output_power_dbm_typ: 5.0
+phase_noise:
+- offset_hz: 1000.0
+  pn_dbc_hz: -78.0
+  f_carrier_hz: 1500000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 1500000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 1500000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 1500000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 1500000000.0

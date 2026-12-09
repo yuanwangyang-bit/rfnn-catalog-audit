@@ -1,0 +1,48 @@
+# HiGaAs HGC592-6-W2120U -- imported by scripts/import_higaas_library.py
+# Source list: http://www.higaas.com/product.aspx?t=75
+
+part_number: HGC592-6-W2120U
+manufacturer: HiGaAs
+description: HiGaAs VCO 11-16 GHz, PN -90.0 dBc/Hz @100 kHz
+category: vco
+f_min_hz: 11000000000.0
+f_max_hz: 16000000000.0
+package: unspecified
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: http://www.higaas.com/Uploadfiles/Files/2025-1-3/202513116144386.pdf
+  datasheet_rev: web-product-list
+  captured_by: scraper:higaas-web-list-0.1
+  captured_at: '2026-08-15T09:59:01Z'
+  notes: HiGaAs web list. PN curve extrapolated from @100 kHz (Leeson +40/+20/0/-20/-30 dB offsets). Kv
+    approx (band/5 V) = 1e+03 MHz/V (catalog tuning assumed 5 V).
+  datasheet_file: datasheets/vco/HGC592-6-W2120U.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 60.0
+f_tune_min_hz: 11000000000.0
+f_tune_max_hz: 16000000000.0
+k_vco_hz_per_v_typ: 1000000000.0
+output_power_dbm_typ: 10.0
+harmonic_2f_dbc: null
+phase_noise:
+- offset_hz: 1000.0
+  pn_dbc_hz: -50.0
+  f_carrier_hz: 13500000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -70.0
+  f_carrier_hz: 13500000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -90.0
+  f_carrier_hz: 13500000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 13500000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -120.0
+  f_carrier_hz: 13500000000.0

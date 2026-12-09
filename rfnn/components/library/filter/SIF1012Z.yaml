@@ -1,0 +1,29 @@
+# Sicore Semiconductor SIF1012Z -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=149
+
+part_number: SIF1012Z
+manufacturer: Sicore Semiconductor
+description: Sicore BPF 10-12 GHz
+category: filter
+f_min_hz: 10000000000.0
+f_max_hz: 12000000000.0
+package: 1.40*0.85*0.10
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20260604/1780554807143812.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table (fixed filter).
+  datasheet_file: datasheets/filter/SIF1012Z.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+filter_kind: bpf
+technology: microstrip
+f_passband_low_hz: 10000000000.0
+f_passband_high_hz: 12000000000.0
+insertion_loss_db_typ: 2.7
+ripple_db_typ: 0.5

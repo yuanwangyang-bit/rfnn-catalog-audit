@@ -1,0 +1,67 @@
+# Crystek CVCO55BE-2150-2250 -- 2.15 to 2.25 GHz S-band coaxial-resonator
+# VCO. Numbers transcribed from the Crystek CVCO55BE family datasheet
+# (typical-of-class for the 2.2 GHz tuning point).
+#
+# Why pick this part for the coverage pack:
+#   * gives the search a cheap, narrow-band S-band LO option (GPS L1
+#     1.575 GHz upconvert, WiFi 2.4 GHz local-oscillator territory);
+#   * coaxial resonator = very low close-in PN compared with MMIC VCOs,
+#     so the optimiser has a "cleaner but narrower" alternative to
+#     trade against the wider HMC1166 (Ku) and integrated PLL VCOs;
+#   * complements LMX2820's integrated VCO (5.65-11.3 GHz) which does
+#     not cover the 2 GHz region natively.
+
+part_number: CVCO55BE-2150-2250
+manufacturer: Crystek
+description: 2.15-2.25 GHz S-band coaxial-resonator VCO (10 V tune)
+category: vco
+f_min_hz: 2.15e9
+f_max_hz: 2.25e9
+f_tune_min_hz: 2.15e9
+f_tune_max_hz: 2.25e9
+k_vco_hz_per_v_typ: 22.0e6
+output_power_dbm_typ: 3.0
+pushing_hz_per_v: 0.6e6
+pulling_hz_pp: 1.5e6
+harmonic_2f_dbc: -20.0
+harmonic_3f_dbc: -25.0
+phase_noise:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -85.0
+  f_carrier_hz: 2.20e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -115.0
+  f_carrier_hz: 2.20e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -135.0
+  f_carrier_hz: 2.20e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -155.0
+  f_carrier_hz: 2.20e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -160.0
+  f_carrier_hz: 2.20e9
+package: SMD 0.5"x0.5"
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 25.0
+- rail: VTUNE
+  voltage_v: 10.0
+  current_typ_ma: 0.05
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 42.0
+provenance:
+  datasheet_url: https://www.crystek.com/Specification/CVCO55BE-2150-2250
+  datasheet_rev: Rev. typical-of-class
+  captured_by: manual:m14-coverage-pack
+  captured_at: '2026-04-28T00:00:00Z'
+  notes: 'Values are typical-of-class for the Crystek CVCO55BE coaxial- resonator family at the 2.2 GHz
+    tuning point; verify against the printed PDF before any production BOM. PN curve approximated from
+    the family''s published "PN vs. offset" master plot (close-in dominated by the resonator Q, far-out
+    floor approaches the active-device 1/f knee).
+
+    '
+  datasheet_file: datasheets/vco/CVCO55BE-2150-2250.pdf

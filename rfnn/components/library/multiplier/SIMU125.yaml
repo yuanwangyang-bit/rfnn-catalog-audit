@@ -1,0 +1,33 @@
+# Sicore Semiconductor SIMU125 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=103
+
+part_number: SIMU125
+manufacturer: Sicore Semiconductor
+description: Sicore x2 multiplier, in 8-13 GHz, out 16-26 GHz
+category: multiplier
+f_min_hz: 16000000000.0
+f_max_hz: 26000000000.0
+package: see catalog
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20250527/1748335193144328.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table (二倍频器). Additive PN floor defaulted.
+  datasheet_file: datasheets/multiplier/SIMU125.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 80.0
+multiplication_factor: 2
+topology: active
+additive_pn_floor_dbc_hz: -150.0
+harmonic_suppression_db: 28.0
+input_power_dbm_min: -5.0
+input_power_dbm_max: 10.0
+output_power_dbm_typ: 18.0

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RF-NN Flow Editor (M14)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <!-- Plotly via CDN keeps this single-page-app build-step-free. -->
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">
+      <span class="brand">RF-NN</span>
+      <span class="subtitle">Flow Editor &middot; M14</span>
+    </div>
+    <div class="toolbar">
+      <label class="btn">
+        Preset:
+        <select id="preset-select">
+          <option value="">(load preset...)</option>
+        </select>
+      </label>
+      <button id="btn-new-graph" class="btn">New empty</button>
+      <button id="btn-load-json" class="btn">Load JSON</button>
+      <input id="file-load" type="file" accept="application/json" hidden />
+      <button id="btn-save-json" class="btn">Save JSON</button>
+      <button id="btn-delete" class="btn" title="Delete selected node (Del)">Delete</button>
+      <button id="btn-evaluate" class="btn primary">Evaluate</button>
+      <button id="btn-bom" class="btn">Show BOM</button>
+      <button id="btn-datasheet" class="btn"
+        title="Audit every real part against its datasheet: frequency bands, harmonic order, drive levels, PFD rate, DDS Nyquist">Datasheet Check</button>
+      <button id="btn-auto-design" class="btn accent" title="Spec-driven architecture search">Auto-Design</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left sidebar: node palette -->
+    <aside class="panel left">
+      <h3>Node palette</h3>
+      <p class="hint">From <code>NodeSpec</code> metadata.<br/>
+        <strong>Drag</strong> a card onto the canvas to instantiate.<br/>
+        <strong>Double-click</strong> to inspect its schema JSON.<br/>
+        <strong>Click</strong> a node's <em>OUT</em> port (right) then an
+        <em>IN</em> port (left) on another node to wire them.<br/>
+        <strong>Esc</strong> cancels a wire; <strong>Del</strong> removes the
+        selected node or edge.</p>
+      <div id="palette"></div>
+    </aside>
+
+    <!-- Center: SVG flow graph canvas -->
+    <section class="canvas-wrap" id="canvas-wrap">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="canvas-empty" class="empty">
+        Drag a node from the palette, or load a preset / JSON to start.
+      </div>
+    </section>
+
+    <!-- Right sidebar: properties of selected node -->
+    <aside class="panel right">
+      <h3 id="props-title">Properties</h3>
+      <p id="props-empty" class="hint">Click a node on the canvas to edit its parameters.</p>
+      <div id="props"></div>
+    </aside>
+  </main>
+
+  <!-- Bottom panel: PN curve + metrics + BOM -->
+  <section class="bottom">
+    <div class="tabs">
+      <button class="tab active" data-tab="pn">Phase Noise</button>
+      <button class="tab" data-tab="metrics">Metrics</button>
+      <button class="tab" data-tab="bom">BOM</button>
+      <button class="tab" data-tab="datasheet">Datasheet</button>
+      <button class="tab" data-tab="json">JSON</button>
+    </div>
+    <div class="tab-body">
+      <div id="pane-pn" class="pane active">
+        <div id="pn-plot"></div>
+      </div>
+      <div id="pane-metrics" class="pane">
+        <table id="metrics-table">
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="pane-bom" class="pane">
+        <table id="bom-table">
+          <thead>
+            <tr>
+              <th>Designator</th><th>Type</th><th>Value</th>
+              <th>E96 raw</th><th>Vendor</th><th>Unit&nbsp;USD</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr><td colspan="5"><strong>Total</strong></td>
+                <td id="bom-total"></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div id="pane-datasheet" class="pane">
+        <div id="ds-summary" class="ds-summary"></div>
+        <table id="ds-table">
+          <thead>
+            <tr>
+              <th>Node</th><th>Part</th><th>Category</th><th>Check</th>
+              <th>Design</th><th>Datasheet</th><th>Status</th><th>Note</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="pane-json" class="pane">
+        <pre id="json-view"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- M11 Auto-Design modal: spec-driven architecture search -->
+  <div id="auto-design-overlay" class="overlay" hidden>
+    <div class="modal">
+      <header class="modal-head">
+        <h3>Auto-Design &mdash; Spec-driven architecture search</h3>
+        <button id="ad-close" class="btn small" aria-label="Close">&times;</button>
+      </header>
+      <div class="modal-body">
+        <div id="ad-spec" class="ad-spec">
+          <h4>1. Design intent</h4>
+          <label title="M14.14: choose 'point' for a single output frequency, or 'range' to require the architecture to cover a band (each candidate is re-evaluated at min/centre/max).">
+            Output frequency mode
+            <select id="ad-fc-mode">
+              <option value="point" selected>Point frequency</option>
+              <option value="range">Frequency range (covered by tuning)</option>
+            </select>
+          </label>
+          <label id="ad-fc-row"><span id="ad-fc-label">Carrier (Hz)</span>
+            <input id="ad-fc" type="number" step="any" value="2.4e9" />
+          </label>
+          <label id="ad-fmin-row" hidden>f_min (Hz)
+            <input id="ad-fmin" type="number" step="any" value="2.0e9" />
+          </label>
+          <label id="ad-fmax-row" hidden>f_max (Hz)
+            <input id="ad-fmax" type="number" step="any" value="2.8e9" />
+          </label>
+          <label title="M14.14: pin the reference oscillator frequency (e.g. 100 MHz TCXO on hand). Leave blank to let the search pick automatically (smallest standard XO whose ratio to the target is ≤ 24).">
+            XO / reference (Hz, optional)
+            <input id="ad-fxo" type="number" step="any" placeholder="auto" />
+          </label>
+          <label>Jitter target (s, RMS 12 kHz - 20 MHz)
+            <input id="ad-jit" type="number" step="any" value="1e-12" />
+          </label>
+          <label>Max spur (dBc)
+            <input id="ad-spur" type="number" step="any" value="-90" />
+          </label>
+          <label>Carrier tolerance (fractional)
+            <input id="ad-tol" type="number" step="0.01" min="0.005" max="0.5" value="0.05" />
+          </label>
+          <label title="Frequency-tuning settling / lock time. DDS ≈ 1 µs, integer-N PLL ≈ 50-200 µs. Tighten this for fast-hop applications.">
+            Max switching time (s)
+            <input id="ad-switch" type="number" step="any" value="1e-3" min="1e-9" />
+          </label>
+          <label>Top-K diversity
+            <select id="ad-diversity">
+              <option value="archetype" selected>Archetype: distinct macro-topology signatures</option>
+              <option value="family">Architecture family: ≥1 per strategy (composed / comb+DDS / mixer …)</option>
+              <option value="global">Global: pure score ranking (may repeat same family)</option>
+            </select>
+          </label>
+          <label>Top-K candidates
+            <input id="ad-topk" type="number" step="1" min="1" max="10" value="5" />
+          </label>
+          <label>Search mode
+            <select id="ad-mode">
+              <option value="stage_hybrid" selected>Stage-Hybrid (M13.3 + M14.7 emergent loops, ~30-90 s) &mdash; default</option>
+              <option value="open_dag">Open-DAG (M13.1+M13.2+M13.4+M13.5 + M14.7, ~60-120 s)</option>
+              <option value="auto">Auto / merge all (~2-3 min)</option>
+              <option value="templated">Templated (M11 fixed catalogue, &lt;5 s) &mdash; no novel topologies</option>
+              <option value="macro_gumbel">Macro-Gumbel (M12.1, ~10-30 s)</option>
+              <option value="cell_gumbel">Cell-Gumbel (M12.2, ~10-30 s)</option>
+            </select>
+          </label>
+          <p class="hint">
+            <b>Stage-Hybrid</b> / <b>Open-DAG</b> / <b>Auto</b> can discover
+            mixer-in-PLL, DDS-in-feedback and other emergent loop motifs
+            (LoopMotif, M14.7).  <b>Templated</b> only enumerates the M11
+            hand-coded macro families (Integer-PLL, Frac-N PLL, DDS-direct,
+            Multiplier chain) and will <em>never</em> return a LoopMotif
+            architecture &mdash; pick one of the upper modes if you want
+            novel topologies.
+          </p>
+          <label>Bilevel steps (M12/M13 only)
+            <input id="ad-steps" type="number" step="10" min="20" max="2000" value="200" />
+          </label>
+          <label>Search budget
+            <select id="ad-budget">
+              <option value="quick" selected>Quick test: fewer seeds/samples</option>
+              <option value="normal">Normal: default quality</option>
+              <option value="thorough">Thorough: more seeds/samples</option>
+            </select>
+          </label>
+          <label>Objective profile
+            <select id="ad-objective">
+              <option value="balanced" selected>Balanced: RF + cost/power/switching</option>
+              <option value="performance">RF performance only: jitter + spur + carrier</option>
+              <option value="jitter_only">Diagnostic: jitter only + carrier closure</option>
+            </select>
+          </label>
+          <label class="ad-check" title="M14: include real catalogue parts (LMX2820, LTC5552, ...) in the open_dag / auto search pool. Adds BOM cost + DC power into the score.">
+            <input id="ad-real-parts" type="checkbox" />
+            <span>Use real parts (M14, stage_hybrid / open_dag / auto)</span>
+          </label>
+          <label class="ad-check" title="M1 fast cache: reuse cached training exports + injection graphs when spec / seed / component library / code are all unchanged. Hard evaluation always runs live, so results are identical -- repeat runs of the same spec go from minutes to seconds.">
+            <input id="ad-fast-cache" type="checkbox" checked />
+            <span>Fast cache (skip retrain on repeat runs)</span>
+          </label>
+          <label class="ad-check" title="Ignore existing cache entries this run and rebuild them from scratch (they are re-stored afterwards).">
+            <input id="ad-force-refresh" type="checkbox" />
+            <span>Force refresh (rebuild cache this run)</span>
+          </label>
+          <p id="ad-lib-hint" class="hint"></p>
+          <button id="ad-run" class="btn primary">Run search</button>
+          <button id="ad-cancel" class="btn" style="margin-top:6px" hidden>Cancel</button>
+          <div id="ad-progress" hidden class="ad-progress">
+            <div class="ad-progress-bar">
+              <div id="ad-progress-fill" class="ad-progress-fill" style="width:0%"></div>
+            </div>
+            <div id="ad-progress-stage" class="ad-progress-stage">starting…</div>
+            <div id="ad-progress-log" class="ad-progress-log" aria-live="polite"></div>
+          </div>
+          <p id="ad-status" class="ad-status"></p>
+        </div>
+        <div id="ad-results" class="ad-results">
+          <h4>2. Pareto candidates</h4>
+          <p class="hint">Click a card to load that architecture into the editor canvas. Tick <b>Compare</b> to overlay phase-noise curves.</p>
+          <div id="ad-compare-panel" class="ad-compare-panel" hidden>
+            <div class="ad-compare-head">
+              <strong>Phase-noise comparison</strong>
+              <span id="ad-compare-count" class="ad-compare-count"></span>
+              <button id="ad-compare-all" type="button" class="btn small">All</button>
+              <button id="ad-compare-none" type="button" class="btn small">Clear</button>
+            </div>
+            <div id="ad-pn-compare-plot" class="ad-pn-compare-plot"></div>
+          </div>
+          <div id="ad-cards"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LoopMotif internals: schematic subgraph (display-only) -->
+  <div id="motif-internals-overlay" class="overlay" hidden>
+    <div class="modal motif-modal">
+      <header class="modal-head">
+        <h3 id="motif-internals-title">LoopMotif internals</h3>
+        <button id="motif-internals-close" class="btn small" aria-label="Close">&times;</button>
+      </header>
+      <div class="motif-modal-body">
+        <p id="motif-internals-hint" class="hint">
+          Schematic of the closed-loop macro (same visual language as the
+          main canvas). Drag nodes to rearrange. Not an evaluable DAG —
+          the loop stays inside the LoopMotif node at evaluate time.
+        </p>
+        <div class="motif-canvas-wrap">
+          <svg id="motif-internals-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="status" class="status"></div>
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>

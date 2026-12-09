@@ -1,0 +1,29 @@
+# HiGaAs HGC170-20LP3 -- imported by scripts/import_higaas_library.py
+# Source list: http://www.higaas.com/product.aspx?t=123
+
+part_number: HGC170-20LP3
+manufacturer: HiGaAs
+description: HiGaAs BPF 20-40 GHz
+category: filter
+f_min_hz: 20000000000.0
+f_max_hz: 40000000000.0
+package: 3X3 QFN12-Lead
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: http://www.higaas.com/Uploadfiles/Files/2025-1-22/2025122155115126.pdf
+  datasheet_rev: web-product-list
+  captured_by: scraper:higaas-web-list-0.1
+  captured_at: '2026-08-15T09:59:01Z'
+  notes: HiGaAs web list. Filter kind inferred from band span.
+  datasheet_file: datasheets/filter/HGC170-20LP3.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+filter_kind: bpf
+technology: microstrip
+f_passband_low_hz: 20000000000.0
+f_passband_high_hz: 40000000000.0
+insertion_loss_db_typ: 18.0
+ripple_db_typ: 0.5

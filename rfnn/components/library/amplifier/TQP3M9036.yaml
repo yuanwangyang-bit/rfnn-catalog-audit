@@ -1,0 +1,40 @@
+# Qorvo TQP3M9036 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.qorvo.com/products/d/da005543
+
+part_number: TQP3M9036
+manufacturer: Qorvo
+description: 0.05-2 GHz ultra-low-noise amplifier
+category: amplifier
+f_min_hz: 50000000.0
+f_max_hz: 2000000000.0
+package: SOT-89
+supplies:
+- rail: VDD
+  voltage_v: 3.0
+  current_typ_ma: 45.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 2.5
+rohs: true
+provenance:
+  datasheet_url: https://www.qorvo.com/products/d/da005543
+  datasheet_rev: Rev. B
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/TQP3M9036.pdf
+role: lna
+gain:
+- f_hz: 900000000.0
+  gain_db: 19.8
+  nf_db: 0.45
+  iip3_dbm: 16.0
+  p1db_dbm: 10.0
+- f_hz: 1900000000.0
+  gain_db: 18.5
+  nf_db: 0.55
+  iip3_dbm: 15.0
+  p1db_dbm: 9.5
+output_p1db_dbm_typ: 10.0
+stable: true

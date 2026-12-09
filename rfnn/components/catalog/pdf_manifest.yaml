@@ -1,0 +1,175 @@
+# M14.4 PDF scrape manifest
+#
+# Each entry is fetched, parsed from PDF text, validated, and written to
+# catalog/staging/<category>/<part>.yaml by:
+#
+#   python scripts/scrape_datasheets.py
+#
+# Then install into the library with:
+#
+#   python scripts/pull_components.py --staging-only
+#
+# Use ``overrides`` for fields the PDF text layer cannot reliably extract
+# (PLL FOM, charge-pump range, exact PN curves, ...).
+
+parts:
+  # ----- Mini-Circuits amplifiers (excellent PDF tables)
+  - part_number: GALI-39+
+    category: amplifier
+    manufacturer: Mini-Circuits
+    description: DC-7 GHz MMIC amplifier
+    role: general
+    datasheet_url: https://www.minicircuits.com/pdfs/GALI-39+.pdf
+    price_usd: 2.95
+
+  - part_number: GALI-3+
+    category: amplifier
+    manufacturer: Mini-Circuits
+    description: DC-3 GHz MMIC amplifier
+    role: general
+    datasheet_url: https://www.minicircuits.com/pdfs/GALI-3+.pdf
+    price_usd: 2.50
+
+  - part_number: TSS-53LNB+
+    category: amplifier
+    manufacturer: Mini-Circuits
+    description: 0.05-6 GHz low-noise amplifier
+    role: lna
+    datasheet_url: https://www.minicircuits.com/pdfs/TSS-53LNB+.pdf
+    price_usd: 5.50
+
+  - part_number: GALI-84+
+    category: amplifier
+    manufacturer: Mini-Circuits
+    description: DC-6 GHz MMIC amplifier
+    role: driver
+    datasheet_url: https://www.minicircuits.com/pdfs/GALI-84+.pdf
+    price_usd: 3.10
+
+  - part_number: PHA-1+
+    category: amplifier
+    manufacturer: Mini-Circuits
+    description: 50-1000 MHz MMIC amplifier
+    role: general
+    datasheet_url: https://www.minicircuits.com/pdfs/PHA-1+.pdf
+    price_usd: 3.50
+
+  # ----- Mini-Circuits filters
+  - part_number: LFCN-1200+
+    category: filter
+    manufacturer: Mini-Circuits
+    description: DC-1200 MHz low-pass filter
+    filter_kind: lpf
+    datasheet_url: https://www.minicircuits.com/pdfs/LFCN-1200+.pdf
+    price_usd: 1.25
+
+  - part_number: LFCN-1800+
+    category: filter
+    manufacturer: Mini-Circuits
+    description: DC-1800 MHz low-pass filter
+    filter_kind: lpf
+    datasheet_url: https://www.minicircuits.com/pdfs/LFCN-1800+.pdf
+    price_usd: 1.30
+
+  - part_number: LFCN-2400+
+    category: filter
+    manufacturer: Mini-Circuits
+    description: DC-2400 MHz low-pass filter
+    filter_kind: lpf
+    datasheet_url: https://www.minicircuits.com/pdfs/LFCN-2400+.pdf
+    price_usd: 1.35
+
+  - part_number: LFCN-7200+
+    category: filter
+    manufacturer: Mini-Circuits
+    description: DC-7200 MHz low-pass filter
+    filter_kind: lpf
+    datasheet_url: https://www.minicircuits.com/pdfs/LFCN-7200+.pdf
+    price_usd: 2.10
+
+  - part_number: BFCN-1575+
+    category: filter
+    manufacturer: Mini-Circuits
+    description: 1575 MHz centre band-pass filter (GPS L1)
+    filter_kind: bpf
+    datasheet_url: https://www.minicircuits.com/pdfs/BFCN-1575+.pdf
+    price_usd: 1.45
+
+  - part_number: BFCN-1900+
+    category: filter
+    manufacturer: Mini-Circuits
+    description: 1900 MHz centre band-pass filter
+    filter_kind: bpf
+    datasheet_url: https://www.minicircuits.com/pdfs/BFCN-1900+.pdf
+    price_usd: 1.50
+
+  - part_number: BFCN-5750+
+    category: filter
+    manufacturer: Mini-Circuits
+    description: 5750 MHz centre band-pass filter
+    filter_kind: bpf
+    datasheet_url: https://www.minicircuits.com/pdfs/BFCN-5750+.pdf
+    price_usd: 1.80
+
+  - part_number: VLF-6400+
+    category: filter
+    manufacturer: Mini-Circuits
+    description: 6400 MHz high-pass filter
+    filter_kind: hpf
+    datasheet_url: https://www.minicircuits.com/pdfs/VLF-6400+.pdf
+    price_usd: 2.20
+
+  # ----- Mini-Circuits mixers / VCO
+  - part_number: ZX05-153-S+
+    category: mixer
+    manufacturer: Mini-Circuits
+    description: 3.4-15 GHz LO double-balanced mixer
+    datasheet_url: https://www.minicircuits.com/pdfs/ZX05-153-S+.pdf
+    price_usd: 55.0
+
+  - part_number: ROS-2500+
+    category: vco
+    manufacturer: Mini-Circuits
+    description: 2500 MHz voltage-controlled oscillator
+    datasheet_url: https://www.minicircuits.com/pdfs/ROS-2500+.pdf
+    price_usd: 65.0
+
+  - part_number: ZX05-83-S+
+    category: mixer
+    manufacturer: Mini-Circuits
+    description: 8-14 GHz LO double-balanced mixer
+    datasheet_url: https://www.minicircuits.com/pdfs/ZX05-83-S+.pdf
+    price_usd: 48.0
+
+  # ----- TI PLL (PDF band + manifest overrides for FOM/PN)
+  - part_number: LMX2582
+    category: pll_chip
+    manufacturer: Texas Instruments
+    description: 20 MHz - 5.5 GHz wideband PLL with integrated VCO
+    datasheet_url: https://www.ti.com/lit/ds/symlink/lmx2582.pdf
+    price_usd: 18.0
+    overrides:
+      arch: frac_n_delta_sigma
+      f_pfd_max_hz: 125.0e6
+      f_ref_max_hz: 600.0e6
+      f_vco_min_hz: 3.55e9
+      f_vco_max_hz: 7.1e9
+      has_internal_vco: true
+      n_div_min: 8
+      n_div_max: 524287
+      cp_current_min_ua: 225.0
+      cp_current_max_ua: 3600.0
+      cp_current_step_ua: 225.0
+      fom_dbc_hz: -231.0
+      flicker_dbc_hz: -125.0
+      integrated_vco_pn:
+        - {offset_hz: 1.0e3, pn_dbc_hz: -80.0, f_carrier_hz: 5.0e9}
+        - {offset_hz: 10.0e3, pn_dbc_hz: -102.0, f_carrier_hz: 5.0e9}
+        - {offset_hz: 100.0e3, pn_dbc_hz: -112.0, f_carrier_hz: 5.0e9}
+        - {offset_hz: 1.0e6, pn_dbc_hz: -132.0, f_carrier_hz: 5.0e9}
+        - {offset_hz: 10.0e6, pn_dbc_hz: -152.0, f_carrier_hz: 5.0e9}
+      spur_floor_dbc: -60.0
+      package: VQFN-40 6x6 mm
+      supplies:
+        - {rail: VCC, voltage_v: 3.3, current_typ_ma: 200.0}
+      temperature: {t_min_c: -40.0, t_max_c: 105.0}

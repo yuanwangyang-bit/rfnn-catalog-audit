@@ -1,0 +1,33 @@
+# Bonray BR9382LDL -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9382LDL
+
+part_number: BR9382LDL
+manufacturer: Bonray
+description: Bonray lna 6-18 GHz
+category: amplifier
+f_min_hz: 6000000000.0
+f_max_hz: 18000000000.0
+package: 1.60*0.90
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9382LDL
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/bare-die-products/low-noise-amplifiers. 低功耗，正增益斜率
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 35.0
+role: lna
+gain:
+- f_hz: 12000000000.0
+  gain_db: 23.61
+  nf_db: 1.5
+  iip3_dbm: 0.39000000000000057
+  p1db_dbm: -9.61
+output_p1db_dbm_typ: 14.0

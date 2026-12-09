@@ -1,0 +1,33 @@
+# Bonray BR9709LDL -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9709LDL
+
+part_number: BR9709LDL
+manufacturer: Bonray
+description: Bonray pa 13.8-15.5 GHz
+category: amplifier
+f_min_hz: 13750000000.0
+f_max_hz: 15500000000.0
+package: 2.10*1.30
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9709LDL
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/bare-die-products/mmic-power-amplifiers. 小体积，高增益
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 28.0
+  current_typ_ma: 100.0
+role: pa
+gain:
+- f_hz: 14625000000.0
+  gain_db: 25.0
+  nf_db: 5.0
+  iip3_dbm: 21.989700043360187
+  p1db_dbm: 11.989700043360187
+output_p1db_dbm_typ: 36.98970004336019

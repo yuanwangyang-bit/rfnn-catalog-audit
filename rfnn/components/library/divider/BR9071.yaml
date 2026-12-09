@@ -1,0 +1,35 @@
+# Bonray BR9071 -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9071
+
+part_number: BR9071
+manufacturer: Bonray
+description: Bonray divider 超低功耗可编程分频器
+category: divider
+f_min_hz: 100000000.0
+f_max_hz: 1100000000.0
+package: CSOP08
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9071
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: 'Bonray table https://www.bonray.com.cn/product_list/frequency-divider. Ratios from listing:
+    10，20，40，80'
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 4.0
+divide_ratios:
+- 10
+- 20
+- 40
+- 80
+f_in_max_hz: 1100000000.0
+additive_pn_floor_dbc_hz: -150.0
+input_power_dbm_min: -10.0
+input_power_dbm_max: 10.0

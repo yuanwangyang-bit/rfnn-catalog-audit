@@ -1,0 +1,35 @@
+# Sicore Semiconductor SIA352SP2 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=114
+
+part_number: SIA352SP2
+manufacturer: Sicore Semiconductor
+description: Sicore buffer amp 0.01-2.5 GHz
+category: amplifier
+f_min_hz: 10000000.0
+f_max_hz: 2500000000.0
+package: 2*2 QFN-6L
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20260710/1783672127256082.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Single mid-band gain point from catalog.
+  datasheet_file: datasheets/amplifier/SIA352SP2.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 25.0
+role: buffer
+gain:
+- f_hz: 1255000000.0
+  gain_db: 19.0
+  nf_db: 4.0
+  iip3_dbm: 5.0
+  p1db_dbm: -8.0
+output_p1db_dbm_typ: 11.0
+output_psat_dbm_typ: 14.0

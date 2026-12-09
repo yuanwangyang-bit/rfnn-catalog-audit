@@ -1,0 +1,65 @@
+# Analog Devices HMC1056LP4B -- 3 to 10 GHz GaAs MMIC double-balanced
+# mixer with integrated LO buffer. Numbers transcribed from the rev. C
+# datasheet.
+#
+# Why pick this part for the coverage pack:
+#   * extends the mixer library upward into the 6-10 GHz RF window
+#     LTC5552 was already in (3-20 GHz) but at significantly lower
+#     cost (~half) and lower power -- gives the BOM-Pareto a real
+#     mid-tier C/X-band mixer to put against premium parts;
+#   * the integrated LO buffer means search can drop a separate LO
+#     amp -- structural simplification the optimiser should be able
+#     to exploit when comparing topologies;
+#   * complements the (newly added) ADL5350 low-band wideband mixer
+#     so the search has *role-appropriate* mixers across the whole
+#     0.4-20 GHz block instead of only LTC5552 above 3 GHz.
+
+part_number: HMC1056LP4B
+manufacturer: Analog Devices
+description: 3-10 GHz GaAs MMIC double-balanced mixer with integrated LO buffer
+category: mixer
+f_min_hz: 3.0e9
+f_max_hz: 10.0e9
+rf_min_hz: 3.0e9
+rf_max_hz: 10.0e9
+lo_min_hz: 4.0e9
+lo_max_hz: 10.5e9
+if_min_hz: 0.5e9
+if_max_hz: 3.5e9
+conversion_loss_db_typ: 9.5
+iip3_dbm_typ: 22.0
+p1db_input_dbm_typ: 14.0
+nf_ssb_db_typ: 9.5
+lo_drive_dbm_typ: 0.0
+isolation:
+- f_hz: 3.0e9
+  lo_to_rf_db: 42.0
+  lo_to_if_db: 38.0
+  rf_to_if_db: 35.0
+- f_hz: 6.0e9
+  lo_to_rf_db: 38.0
+  lo_to_if_db: 34.0
+  rf_to_if_db: 32.0
+- f_hz: 10.0e9
+  lo_to_rf_db: 32.0
+  lo_to_if_db: 28.0
+  rf_to_if_db: 26.0
+package: QFN-24 4x4 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 75.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 9.5
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc1056.pdf
+  datasheet_rev: Rev. C
+  captured_by: manual:m14-coverage-pack
+  captured_at: '2026-04-28T00:00:00Z'
+  notes: 'Conversion loss / IIP3 / P1dB read off the typical-performance plots at LO drive = 0 dBm. Isolation
+    numbers are typical mid-band; worst-case (over temperature / device tolerance) is ~6 dB worse.
+
+    '
+  datasheet_file: datasheets/mixer/HMC1056LP4B.pdf

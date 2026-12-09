@@ -1,0 +1,60 @@
+# Micro Lambda MLXB-0618 -- 6-18 GHz Extreme YIG.
+
+part_number: MLXB-0618
+manufacturer: Micro Lambda Wireless
+description: 6-18 GHz Extreme-series YIG-tuned oscillator (FM lock port)
+category: vco
+f_min_hz: 6.0e9
+f_max_hz: 18.0e9
+f_tune_min_hz: 6.0e9
+f_tune_max_hz: 18.0e9
+k_vco_hz_per_v_typ: 4.1e6
+output_power_dbm_typ: 14.0
+pushing_hz_per_v: 0.1e6
+pulling_hz_pp: 1.0e6
+harmonic_2f_dbc: -12.0
+phase_noise:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -80.0
+  f_carrier_hz: 12.0e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 12.0e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -128.0
+  f_carrier_hz: 12.0e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -148.0
+  f_carrier_hz: 12.0e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -155.0
+  f_carrier_hz: 12.0e9
+package: 1.25 in cube YIG (case 11-023-1)
+size:
+  length_mm: 31.75
+  width_mm: 31.75
+  height_mm: 31.75
+  source: datasheet
+supplies:
+- rail: VPOS
+  voltage_v: 8.0
+  current_typ_ma: 225.0
+- rail: VNEG
+  voltage_v: 5.0
+  current_typ_ma: 20.0
+- rail: HEATER
+  voltage_v: 15.0
+  current_typ_ma: 60.0
+temperature:
+  t_min_c: 0.0
+  t_max_c: 65.0
+price_usd: 3300.0
+provenance:
+  datasheet_url: https://www.microlambdawireless.com/uploads/pdfs/MLXB-Extreme%201.25%20inch%20Series%20Data%20Sheet.pdf
+  datasheet_rev: MLXB-Extreme public datasheet
+  captured_by: manual:high-q-offset-pack
+  captured_at: '2026-09-03T03:40:00Z'
+  notes: >-
+    Guaranteed -100 dBc/Hz @ 10 kHz and -123 dBc/Hz @ 100 kHz; typical
+    -128 dBc/Hz @ 100 kHz. Kv is FM-coil 410 kHz/mA with a 10 mA/V driver.
+    Cube body 1.25 in (31.75 mm).

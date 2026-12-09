@@ -1,0 +1,39 @@
+# Analog Devices HMC8191 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc8191.pdf
+
+part_number: HMC8191
+manufacturer: Analog Devices
+description: 6-26.5 GHz wideband I/Q mixer
+category: mixer
+f_min_hz: 6000000000.0
+f_max_hz: 26500000000.0
+package: LCC-24 4x4 mm
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 45.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc8191.pdf
+  datasheet_rev: Rev. C
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/mixer/HMC8191.pdf
+rf_min_hz: 6000000000.0
+rf_max_hz: 26500000000.0
+lo_min_hz: 6000000000.0
+lo_max_hz: 26500000000.0
+if_min_hz: 10000000.0
+if_max_hz: 5000000000.0
+conversion_loss_db_typ: 9.0
+iip3_dbm_typ: 24.0
+p1db_input_dbm_typ: 15.0
+nf_ssb_db_typ: 9.0
+lo_drive_dbm_typ: 10.0
+isolation:
+- f_hz: 15000000000.0
+  lo_to_rf_db: 30.0
+  lo_to_if_db: 28.0
+  rf_to_if_db: 25.0

@@ -1,0 +1,96 @@
+# Sicore Semiconductor SID455ZSP4 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=87
+
+part_number: SID455ZSP4
+manufacturer: Sicore Semiconductor
+description: Sicore divider N=1~63/可编程分频器, to 0.5 GHz
+category: divider
+f_min_hz: 5000000.0
+f_max_hz: 500000000.0
+package: 4*4 QFN-24L
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20260706/1783324384930863.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Additive PN floor taken from @100 kHz listing (-151.0 dBc/Hz); flicker corner
+    defaulted 1 MHz.
+  datasheet_file: datasheets/divider/SID455ZSP4.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 25.0
+divide_ratios:
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+- 50
+- 51
+- 52
+- 53
+- 54
+- 55
+- 56
+- 57
+- 58
+- 59
+- 60
+- 61
+- 62
+- 63
+f_in_max_hz: 500000000.0
+additive_pn_floor_dbc_hz: -151.0
+additive_pn_flicker_dbc_hz: -151.0
+additive_pn_corner_hz: 1000000.0
+input_power_dbm_min: -10.0
+input_power_dbm_max: 10.0

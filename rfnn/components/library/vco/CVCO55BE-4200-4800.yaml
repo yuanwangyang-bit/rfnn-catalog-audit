@@ -1,0 +1,50 @@
+# Crystek CVCO55BE-4200-4800 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.crystek.com/Specification/CVCO55BE-4200-4800
+
+part_number: CVCO55BE-4200-4800
+manufacturer: Crystek
+description: 4.2-4.8 GHz coaxial-resonator VCO (C-band wide)
+category: vco
+f_min_hz: 4200000000.0
+f_max_hz: 4800000000.0
+package: SMT 0.5x0.5 in
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 25.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 42.0
+rohs: true
+provenance:
+  datasheet_url: https://www.crystek.com/Specification/CVCO55BE-4200-4800
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/vco/CVCO55BE-4200-4800.pdf
+f_tune_min_hz: 4200000000.0
+f_tune_max_hz: 4800000000.0
+k_vco_hz_per_v_typ: 32000000.0
+output_power_dbm_typ: 3.0
+pushing_hz_per_v: 800000.0
+pulling_hz_pp: 2000000.0
+harmonic_2f_dbc: -20.0
+harmonic_3f_dbc: -28.0
+phase_noise:
+- offset_hz: 1000.0
+  pn_dbc_hz: -78.0
+  f_carrier_hz: 4500000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -100.0
+  f_carrier_hz: 4500000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 4500000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 4500000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 4500000000.0

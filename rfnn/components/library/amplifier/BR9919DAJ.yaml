@@ -1,0 +1,33 @@
+# Bonray BR9919DAJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9919DAJ
+
+part_number: BR9919DAJ
+manufacturer: Bonray
+description: Bonray lna 0.8-3 GHz
+category: amplifier
+f_min_hz: 800000000.0
+f_max_hz: 3000000000.0
+package: DFN8
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9919DAJ
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 超低噪声系数、高线性度等
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 78.0
+role: lna
+gain:
+- f_hz: 1900000000.0
+  gain_db: 25.8
+  nf_db: 0.35
+  iip3_dbm: 12.400000000000002
+  p1db_dbm: -5.900000000000002
+output_p1db_dbm_typ: 19.9

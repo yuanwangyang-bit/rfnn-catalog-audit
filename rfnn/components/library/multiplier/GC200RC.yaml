@@ -1,0 +1,38 @@
+# Herotek GC200RC -- step-recovery-diode (SRD) comb generator.
+# Audit values against: https://www.herotek.com/datasheets/pdf/Comb_Generators.pdf
+# 200 MHz drive, comb lines on a 200 MHz grid usable past Ku band.  Wider
+# line spacing than GC100RC makes the line-selection band-pass filter
+# twice as easy for the same fractional bandwidth.
+
+part_number: GC200RC
+manufacturer: Herotek
+description: 200 MHz input SRD comb generator, harmonics usable to 18 GHz
+category: multiplier
+f_min_hz: 180000000.0
+f_max_hz: 220000000.0
+package: SMA module
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 450.0
+rohs: true
+provenance:
+  datasheet_url: https://www.herotek.com/datasheets/pdf/Comb_Generators.pdf
+  datasheet_rev: '2019'
+  captured_by: manual:m14.18
+  captured_at: '2026-07-03T00:00:00Z'
+  notes: >
+    Residual PN floor set conservatively at -148 dBc/Hz (datasheet typ
+    < -150 dBc/Hz @ 10 kHz, X-band line).
+  datasheet_file: datasheets/multiplier/GC200RC.pdf
+multiplication_factor: 10
+topology: harmonic_generator
+harmonic_order_max: 90
+f_out_max_hz: 18000000000.0
+additive_pn_floor_dbc_hz: -148.0
+harmonic_suppression_db: 6.0
+conversion_gain_db_typ: -30.0
+input_power_dbm_min: 17.0
+input_power_dbm_max: 23.0
+output_power_dbm_typ: -10.0

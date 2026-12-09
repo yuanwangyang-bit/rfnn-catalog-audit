@@ -1,0 +1,66 @@
+# Analog Devices HMC365G8 -- DC to 13 GHz GaAs HBT static /2 divider.
+# Numbers transcribed from the rev. C datasheet.
+#
+# Why pick this part for the coverage pack:
+#   * the divider/ category was *empty* in the seed library, forcing
+#     the search to use the abstract `IntegerDivider` node with no
+#     real cost/PN/band envelope -- this part finally gives the
+#     optimiser a real /2 prescaler to bind to;
+#   * 13 GHz upper bound covers every output-stage prescaler need for
+#     all currently-stocked VCOs (HMC1144 to 15 GHz is the only part
+#     above the envelope, and search will correctly drop this divider
+#     from its op pool there);
+#   * very low PN floor (-153 dBc/Hz referred to output) means the
+#     /2 path adds essentially no measurable phase noise above 1 MHz
+#     offset -- realistic anchor for topology-noise calculations.
+
+part_number: HMC365G8
+manufacturer: Analog Devices
+description: DC-13 GHz GaAs HBT static /2 divider (low-PN prescaler)
+category: divider
+f_min_hz: 1.0e9
+f_max_hz: 13.0e9
+f_in_max_hz: 13.0e9
+divide_ratios:
+- 2
+additive_pn_floor_dbc_hz: -153.0
+additive_pn_flicker_dbc_hz: -153.0
+additive_pn_corner_hz: 1.0e6
+phase_noise:
+- offset_hz: 1.0e+03
+  pn_dbc_hz: -123.0
+- offset_hz: 1.0e+04
+  pn_dbc_hz: -133.0
+- offset_hz: 1.0e+05
+  pn_dbc_hz: -142.6
+- offset_hz: 1.0e+06
+  pn_dbc_hz: -150.0
+- offset_hz: 1.0e+07
+  pn_dbc_hz: -152.6
+input_power_dbm_min: -10.0
+input_power_dbm_max: 10.0
+package: SOT-26 3x3 mm
+size:
+  length_mm: 2.9
+  width_mm: 1.6
+  height_mm: 1.15
+  source: datasheet
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 90.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 14.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc365.pdf
+  datasheet_rev: Rev. C
+  captured_by: manual:m14-coverage-pack
+  captured_at: '2026-04-28T00:00:00Z'
+  notes: 'Static /2 prescaler -- divide ratio is fixed in the silicon, no mode pin. Additive PN floor
+    (-153 dBc/Hz) is the manufacturer''s typical at 1 MHz offset referred to the output; below 1 MHz the
+    1/f noise of the buffer dominates.
+
+    '
+  datasheet_file: datasheets/divider/HMC365G8.pdf

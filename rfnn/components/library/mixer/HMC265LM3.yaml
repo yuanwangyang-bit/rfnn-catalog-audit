@@ -1,0 +1,38 @@
+# Analog Devices HMC265LM3 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc265lm3.pdf
+
+part_number: HMC265LM3
+manufacturer: Analog Devices
+description: 20-31 GHz sub-harmonic mmWave downconverter with integrated LO/IF amps
+category: mixer
+f_min_hz: 20000000000.0
+f_max_hz: 31000000000.0
+package: LCC-8 3x3 mm
+supplies:
+- rail: VDD
+  voltage_v: 3.5
+  current_typ_ma: 58.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 50.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc265.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: Sub-harmonically pumped (x2 LO) with conversion gain.
+  datasheet_file: datasheets/mixer/HMC265LM3.pdf
+rf_min_hz: 20000000000.0
+rf_max_hz: 31000000000.0
+lo_min_hz: 10000000000.0
+lo_max_hz: 15500000000.0
+if_min_hz: 10000000.0
+if_max_hz: 8000000000.0
+conversion_loss_db_typ: -4.0
+iip3_dbm_typ: 16.0
+p1db_input_dbm_typ: 4.0
+nf_ssb_db_typ: 5.5
+lo_drive_dbm_typ: -4.0
+isolation: []

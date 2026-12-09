@@ -1,0 +1,40 @@
+# Analog Devices ADL5545 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/adl5545.pdf
+
+part_number: ADL5545
+manufacturer: Analog Devices
+description: 0.05-6 GHz RF driver amplifier
+category: amplifier
+f_min_hz: 50000000.0
+f_max_hz: 6000000000.0
+package: LFCSP-16 3x3 mm
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 120.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 15.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/adl5545.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/ADL5545.pdf
+role: driver
+gain:
+- f_hz: 1000000000.0
+  gain_db: 19.0
+  nf_db: 3.2
+  iip3_dbm: 35.0
+  p1db_dbm: 17.5
+- f_hz: 4000000000.0
+  gain_db: 17.0
+  nf_db: 4.0
+  iip3_dbm: 32.0
+  p1db_dbm: 16.5
+output_p1db_dbm_typ: 17.5
+stable: true

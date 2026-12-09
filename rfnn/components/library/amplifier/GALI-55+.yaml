@@ -1,0 +1,61 @@
+# Mini-Circuits GALI-55+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-55%2B
+# Local PDF: datasheets/amplifier/GALI-55+.pdf
+
+part_number: GALI-55+
+manufacturer: Mini-Circuits
+description: Mini-Circuits amplifier GALI-55+
+category: amplifier
+f_min_hz: 1000000.0
+f_max_hz: 4000000000.0
+package: SOT-89
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 60.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 3.0
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/WebStore/dashboardPdf?model=GALI-55%2B
+  datasheet_rev: auto
+  datasheet_file: datasheets/amplifier/GALI-55+.pdf
+  captured_by: scraper:m14.4-pdf-0.2
+  captured_at: '2026-06-11T10:13:07Z'
+  notes: ''
+role: general
+gain:
+- f_hz: 100000000.0
+  gain_db: 21.9
+  nf_db: 3.3
+  iip3_dbm: 28.5
+  p1db_dbm: 15.0
+- f_hz: 1000000000.0
+  gain_db: 20.6
+  nf_db: 3.3
+  iip3_dbm: 28.5
+  p1db_dbm: 15.0
+- f_hz: 3000000000.0
+  gain_db: 17.0
+  nf_db: 3.3
+  iip3_dbm: 28.5
+  p1db_dbm: 15.0
+- f_hz: 4000000000.0
+  gain_db: 15.5
+  nf_db: 3.3
+  iip3_dbm: 28.5
+  p1db_dbm: 15.0
+- f_hz: 6000000000.0
+  gain_db: 15.7
+  nf_db: 3.3
+  iip3_dbm: 28.5
+  p1db_dbm: 15.0
+- f_hz: 4000000000.0
+  gain_db: 2.0
+  nf_db: 3.3
+  iip3_dbm: 28.5
+  p1db_dbm: 15.0
+output_p1db_dbm_typ: 15.0
+stable: true

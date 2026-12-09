@@ -1,0 +1,31 @@
+# Analog Devices HMC-XTB110 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc-xtb110.pdf
+
+part_number: HMC-XTB110
+manufacturer: Analog Devices
+description: 23.3-30 GHz input passive x3 mmWave frequency tripler (70-90 GHz out)
+category: multiplier
+f_min_hz: 23300000000.0
+f_max_hz: 30000000000.0
+package: Die
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 48.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc-xtb110.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/multiplier/HMC-XTB110.pdf
+multiplication_factor: 3
+topology: passive
+additive_pn_floor_dbc_hz: -150.0
+harmonic_suppression_db: 25.0
+conversion_gain_db_typ: -19.0
+input_power_dbm_min: 10.0
+input_power_dbm_max: 16.0
+output_power_dbm_typ: -6.0

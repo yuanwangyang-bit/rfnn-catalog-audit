@@ -1,0 +1,58 @@
+# Analog Devices HMC494LP3 -- DC to 12 GHz GaAs static /8 divider.
+# Numbers transcribed from the rev. C datasheet.
+#
+# Why pick this part for the coverage pack:
+#   * second divider in the library, complementing HMC365G8 (/2) with
+#     a *deep* /8 prescaler -- the search now has both fine and coarse
+#     divide ratio options instead of being forced through chained /2;
+#   * 12 GHz upper bound covers the full Ku window populated by
+#     HMC1144 / HMC1166, so the search can build "VCO -> /8 -> PFD"
+#     reference paths from real parts;
+#   * different power / cost point from HMC365 -- gives the BOM-Pareto
+#     a real "fewer parts but more PN penalty" trade to evaluate.
+
+part_number: HMC494LP3
+manufacturer: Analog Devices
+description: DC-12 GHz GaAs static /8 divider (deep prescaler)
+category: divider
+f_min_hz: 500.0e6
+f_max_hz: 12.0e9
+f_in_max_hz: 12.0e9
+divide_ratios:
+- 8
+additive_pn_floor_dbc_hz: -148.0
+additive_pn_flicker_dbc_hz: -148.0
+additive_pn_corner_hz: 1.0e6
+phase_noise:
+- offset_hz: 1.0e+03
+  pn_dbc_hz: -118.0
+- offset_hz: 1.0e+04
+  pn_dbc_hz: -128.0
+- offset_hz: 1.0e+05
+  pn_dbc_hz: -137.6
+- offset_hz: 1.0e+06
+  pn_dbc_hz: -145.0
+- offset_hz: 1.0e+07
+  pn_dbc_hz: -147.6
+input_power_dbm_min: -10.0
+input_power_dbm_max: 10.0
+package: QFN-16 3x3 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 95.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 18.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc494.pdf
+  datasheet_rev: Rev. C
+  captured_by: manual:m14-coverage-pack
+  captured_at: '2026-04-28T00:00:00Z'
+  notes: 'Static /8 prescaler. Internal architecture is three cascaded /2 flip-flops, hence the slightly
+    higher additive PN floor (-148 vs. HMC365G8''s -153 dBc/Hz) -- this is the realistic noise penalty
+    of deep division compared with chaining external /2 stages.
+
+    '
+  datasheet_file: datasheets/divider/HMC494LP3.pdf

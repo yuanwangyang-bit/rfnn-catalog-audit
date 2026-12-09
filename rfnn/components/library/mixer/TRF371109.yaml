@@ -1,0 +1,38 @@
+# Texas Instruments TRF371109 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.ti.com/lit/ds/symlink/trf371109.pdf
+
+part_number: TRF371109
+manufacturer: Texas Instruments
+description: 0.4-4 GHz IQ modulator / upconverter
+category: mixer
+f_min_hz: 400000000.0
+f_max_hz: 4000000000.0
+package: VQFN-32 5x5 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 120.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 12.0
+rohs: true
+provenance:
+  datasheet_url: https://www.ti.com/lit/ds/symlink/trf371109.pdf
+  datasheet_rev: SLOS718D
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: Active IQ modulator; negative CL = small-signal gain.
+  datasheet_file: datasheets/mixer/TRF371109.pdf
+rf_min_hz: 400000000.0
+rf_max_hz: 4000000000.0
+lo_min_hz: 400000000.0
+lo_max_hz: 4500000000.0
+if_min_hz: 1000000.0
+if_max_hz: 500000000.0
+conversion_loss_db_typ: -3.0
+iip3_dbm_typ: 28.0
+p1db_input_dbm_typ: 5.0
+nf_ssb_db_typ: 12.0
+lo_drive_dbm_typ: 0.0
+isolation: []

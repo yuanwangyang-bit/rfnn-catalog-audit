@@ -1,0 +1,33 @@
+# HiGaAs HGC573LLC4 -- imported by scripts/import_higaas_library.py
+# Source list: http://www.higaas.com/product.aspx?t=57
+
+part_number: HGC573LLC4
+manufacturer: HiGaAs
+description: HiGaAs x2 multiplier, in 4-8 GHz, out 8-16 GHz
+category: multiplier
+f_min_hz: 8000000000.0
+f_max_hz: 16000000000.0
+package: '-'
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: http://www.higaas.com/Uploadfiles/Files/2025-1-22/2025122145667572.pdf
+  datasheet_rev: web-product-list
+  captured_by: scraper:higaas-web-list-0.1
+  captured_at: '2026-08-15T09:59:01Z'
+  notes: HiGaAs web list. Inferred multiplication factor x2 from fin/fout midpoints.
+  datasheet_file: datasheets/multiplier/HGC573LLC4.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 13.0
+  current_typ_ma: 80.0
+multiplication_factor: 2
+topology: active
+additive_pn_floor_dbc_hz: -150.0
+harmonic_suppression_db: 20.0
+input_power_dbm_min: -5.0
+input_power_dbm_max: 10.0
+output_power_dbm_typ: null

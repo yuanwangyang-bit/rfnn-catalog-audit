@@ -1,0 +1,35 @@
+# Sicore Semiconductor SID181A -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=139
+
+part_number: SID181A
+manufacturer: Sicore Semiconductor
+description: Sicore divider /5分频器, to 15 GHz
+category: divider
+f_min_hz: 1.0
+f_max_hz: 15000000000.0
+package: 1.217*0.664*0.2
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20251209/1765271000671252.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Additive PN floor taken from @100 kHz listing (-161.0 dBc/Hz); flicker corner
+    defaulted 1 MHz.
+  datasheet_file: datasheets/divider/SID181A.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 72.0
+divide_ratios:
+- 5
+f_in_max_hz: 15000000000.0
+additive_pn_floor_dbc_hz: -161.0
+additive_pn_flicker_dbc_hz: -161.0
+additive_pn_corner_hz: 1000000.0
+input_power_dbm_min: -10.0
+input_power_dbm_max: 10.0

@@ -1,0 +1,86 @@
+# Analog Devices ADF4351 -- 35 MHz to 4400 MHz fractional-N PLL with
+# integrated 2.2-4.4 GHz VCO and on-chip output divider chain (/1, /2,
+# /4, ..., /64). Numbers transcribed from the rev. A datasheet.
+#
+# Why pick this part for the coverage pack:
+#   * the canonical "low-end one-chip synthesizer" -- under $10, in
+#     production for ~10 years, used in countless prosumer designs;
+#   * gives the BOM-cost-aware Pareto a real "almost-free PLL" to put
+#     against premium parts like LMX2820;
+#   * 35 MHz lower bound finally lets the search target sub-GHz output
+#     frequencies (up to 4.4 GHz of native VCO range plus the on-chip
+#     /2.../64 dividers extend tuning down to 35 MHz);
+#   * MASH 3rd-order Σ-Δ fractional engine -- different architectural
+#     class from LMX2820's MASH 4 so the search has actual diversity in
+#     the fractional-N family.
+
+part_number: ADF4351
+manufacturer: Analog Devices
+description: 35-4400 MHz integer-/fractional-N PLL with integrated 2.2-4.4 GHz VCO and output divider
+  chain
+category: pll_chip
+f_min_hz: 35.0e6
+f_max_hz: 4.4e9
+arch: frac_n_mash
+f_pfd_max_hz: 32.0e6
+f_ref_max_hz: 250.0e6
+f_vco_min_hz: 2.2e9
+f_vco_max_hz: 4.4e9
+has_internal_vco: true
+# On-chip output divider chain /1…/64 extends RFout down to 35 MHz.
+output_mult_max: 1
+channel_div_max: 64
+n_div_min: 23
+n_div_max: 65535
+cp_current_min_ua: 312.0
+cp_current_max_ua: 5000.0
+cp_current_step_ua: 312.0
+fom_dbc_hz: -222.0
+flicker_dbc_hz: -114.0
+integrated_vco_pn:
+- offset_hz: 1.0e3
+  pn_dbc_hz: -76.0
+  f_carrier_hz: 3.5e9
+- offset_hz: 10.0e3
+  pn_dbc_hz: -97.0
+  f_carrier_hz: 3.5e9
+- offset_hz: 100.0e3
+  pn_dbc_hz: -107.0
+  f_carrier_hz: 3.5e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -130.0
+  f_carrier_hz: 3.5e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -150.0
+  f_carrier_hz: 3.5e9
+spur_floor_dbc: -55.0
+package: LFCSP-32 5x5 mm
+size:
+  length_mm: 5.0
+  width_mm: 5.0
+  height_mm: 0.75
+  source: datasheet
+supplies:
+- rail: AVDD
+  voltage_v: 3.3
+  current_typ_ma: 110.0
+- rail: DVDD
+  voltage_v: 3.3
+  current_typ_ma: 25.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 7.5
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/ADF4351.pdf
+  datasheet_rev: Rev. A
+  captured_by: manual:m14-coverage-pack
+  captured_at: '2026-04-28T00:00:00Z'
+  notes: 'Integrated-VCO PN read off the typical 3.5 GHz curve in the "Phase Noise" plots. FOM (-222 dBc/Hz)
+    is correctly worse than the modern LMX2820 (-236) -- this is the cost/performance trade the optimiser
+    should see. The on-chip /2.../64 output divider chain is *not* modelled by this YAML''s noise floor;
+    if the search chooses a sub-2.2 GHz target it should chain a separate `IntegerDivider` node and own
+    that PN floor explicitly.
+
+    '
+  datasheet_file: datasheets/pll_chip/ADF4351.pdf

@@ -1,0 +1,45 @@
+# Qorvo QPL9065 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.qorvo.com/products/d/da005963
+
+part_number: QPL9065
+manufacturer: Qorvo
+description: 0.45-3.8 GHz dual-stage ultra-low-noise amplifier
+category: amplifier
+f_min_hz: 450000000.0
+f_max_hz: 3800000000.0
+package: QFN-16 3x3 mm
+supplies:
+- rail: VDD
+  voltage_v: 3.3
+  current_typ_ma: 75.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 5.0
+rohs: true
+provenance:
+  datasheet_url: https://www.qorvo.com/products/d/da005963
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: High-gain mode; low-gain mode ~17.5 dB.
+  datasheet_file: datasheets/amplifier/QPL9065.pdf
+role: lna
+gain:
+- f_hz: 900000000.0
+  gain_db: 35.0
+  nf_db: 0.65
+  iip3_dbm: 22.0
+  p1db_dbm: 14.0
+- f_hz: 1950000000.0
+  gain_db: 37.5
+  nf_db: 0.55
+  iip3_dbm: 24.0
+  p1db_dbm: 15.0
+- f_hz: 3500000000.0
+  gain_db: 34.0
+  nf_db: 0.7
+  iip3_dbm: 20.0
+  p1db_dbm: 13.0
+output_p1db_dbm_typ: 15.0
+stable: true

@@ -1,0 +1,48 @@
+# HiGaAs HGC592-3-W2121LC4 -- imported by scripts/import_higaas_library.py
+# Source list: http://www.higaas.com/product.aspx?t=112
+
+part_number: HGC592-3-W2121LC4
+manufacturer: HiGaAs
+description: HiGaAs VCO 7.5-13 GHz, PN -92.0 dBc/Hz @100 kHz
+category: vco
+f_min_hz: 7500000000.0
+f_max_hz: 13000000000.0
+package: 4X4 QFN24-Lead
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: http://www.higaas.com/Uploadfiles/Files/2025-1-22/20251221514391439.pdf
+  datasheet_rev: web-product-list
+  captured_by: scraper:higaas-web-list-0.1
+  captured_at: '2026-08-15T09:59:01Z'
+  notes: HiGaAs web list. PN curve extrapolated from @100 kHz (Leeson +40/+20/0/-20/-30 dB offsets). Kv
+    approx (band/5 V) = 1.1e+03 MHz/V (catalog tuning assumed 5 V).
+  datasheet_file: datasheets/vco/HGC592-3-W2121LC4.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 60.0
+f_tune_min_hz: 7500000000.0
+f_tune_max_hz: 13000000000.0
+k_vco_hz_per_v_typ: 1100000000.0
+output_power_dbm_typ: 10.0
+harmonic_2f_dbc: null
+phase_noise:
+- offset_hz: 1000.0
+  pn_dbc_hz: -52.0
+  f_carrier_hz: 10250000000.0
+- offset_hz: 10000.0
+  pn_dbc_hz: -72.0
+  f_carrier_hz: 10250000000.0
+- offset_hz: 100000.0
+  pn_dbc_hz: -92.0
+  f_carrier_hz: 10250000000.0
+- offset_hz: 1000000.0
+  pn_dbc_hz: -112.0
+  f_carrier_hz: 10250000000.0
+- offset_hz: 10000000.0
+  pn_dbc_hz: -122.0
+  f_carrier_hz: 10250000000.0

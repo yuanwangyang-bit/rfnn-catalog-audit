@@ -1,0 +1,35 @@
+# Bonray BR9371DAJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/br9371DAJ
+
+part_number: BR9371DAJ
+manufacturer: Bonray
+description: Bonray lna 0.03-4 GHz
+category: amplifier
+f_min_hz: 30000000.0
+f_max_hz: 4000000000.0
+package: DFN8
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2025/12/BR9371DAJ-LNA_V2.0.0.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 低噪声、高增益平坦度、低功耗; PDF
+    archived from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR9371DAJ.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 43.0
+role: lna
+gain:
+- f_hz: 2015000000.0
+  gain_db: 22.3
+  nf_db: 0.7
+  iip3_dbm: 7.5
+  p1db_dbm: 0.8000000000000007
+output_p1db_dbm_typ: 23.1

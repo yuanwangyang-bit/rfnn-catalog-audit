@@ -1,0 +1,35 @@
+# Sicore Semiconductor SICG256SP3 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=126
+
+part_number: SICG256SP3
+manufacturer: Sicore Semiconductor
+description: Sicore comb / harmonic generator
+category: multiplier
+f_min_hz: 100000000.0
+f_max_hz: 20000000000.0
+package: see catalog
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20250529/1748502433626542.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore comb-generator web table. Odd-only comb; multiplication_factor is nominal minimum order=2;
+    select harmonic with BPF in graph.
+  datasheet_file: datasheets/multiplier/SICG256SP3.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 100.0
+multiplication_factor: 2
+topology: harmonic_generator
+harmonic_order_max: 31
+f_out_max_hz: 20000000000.0
+additive_pn_floor_dbc_hz: -180.0
+harmonic_suppression_db: null
+input_power_dbm_min: -5.0
+input_power_dbm_max: 15.0

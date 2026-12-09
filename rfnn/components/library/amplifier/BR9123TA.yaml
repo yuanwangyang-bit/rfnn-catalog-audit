@@ -1,0 +1,35 @@
+# Bonray BR9123TA -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9123TA
+
+part_number: BR9123TA
+manufacturer: Bonray
+description: Bonray lna 0.03-4 GHz
+category: amplifier
+f_min_hz: 30000000.0
+f_max_hz: 4000000000.0
+package: SOT89
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2026/07/BR9123TA-Low-Noise-Amplifier_V2.1.2.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/low-noise-amplifiers. 低功耗，超低噪声; PDF archived
+    from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR9123TA.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 46.0
+role: lna
+gain:
+- f_hz: 2015000000.0
+  gain_db: 18.9
+  nf_db: 0.7
+  iip3_dbm: 13.5
+  p1db_dbm: 3.200000000000003
+output_p1db_dbm_typ: 22.1

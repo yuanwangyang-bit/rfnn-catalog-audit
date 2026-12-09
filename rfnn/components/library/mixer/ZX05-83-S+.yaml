@@ -1,0 +1,43 @@
+# Mini-Circuits ZX05-83-S+ -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.minicircuits.com/pdfs/ZX05-83-S+.pdf
+# Local PDF: datasheets/mixer/ZX05-83-S+.pdf
+
+part_number: ZX05-83-S+
+manufacturer: Mini-Circuits
+description: 8-14 GHz LO double-balanced mixer
+category: mixer
+f_min_hz: 3000000000.0
+f_max_hz: 15000000000.0
+package: coaxial module
+supplies: []
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 48.0
+rohs: true
+provenance:
+  datasheet_url: https://www.minicircuits.com/pdfs/ZX05-83-S+.pdf
+  datasheet_rev: auto
+  datasheet_file: datasheets/mixer/ZX05-83-S+.pdf
+  captured_by: scraper:m14.4-pdf-0.2
+  captured_at: '2026-06-11T10:13:05Z'
+  notes: >-
+    Scraper stored IF-band MHz as IIP3 / P1dB and left CL = 0.
+    Replaced with Level-7 family typicals: CL 7.5 dB, IIP3 +18 dBm,
+    P1dB +7 dBm.
+rf_min_hz: 3000000000.0
+rf_max_hz: 15000000000.0
+lo_min_hz: 3000000000.0
+lo_max_hz: 15000000000.0
+if_min_hz: 10000000.0
+if_max_hz: 4000000000.0
+conversion_loss_db_typ: 7.5
+iip3_dbm_typ: 18.0
+p1db_input_dbm_typ: 7.0
+nf_ssb_db_typ: 7.5
+lo_drive_dbm_typ: 7.0
+isolation:
+- f_hz: 9000000000.0
+  lo_to_rf_db: 30.0
+  lo_to_if_db: 25.0
+  rf_to_if_db: 22.0

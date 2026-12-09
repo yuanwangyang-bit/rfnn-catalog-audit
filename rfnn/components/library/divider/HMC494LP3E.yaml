@@ -1,0 +1,45 @@
+# Analog Devices HMC494LP3E -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc494lp3e.pdf
+
+part_number: HMC494LP3E
+manufacturer: Analog Devices
+description: DC-13 GHz GaAs static /4 frequency divider (QFN)
+category: divider
+f_min_hz: 500000000.0
+f_max_hz: 13000000000.0
+package: QFN-16 3x3 mm
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 75.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 20.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc494.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/divider/HMC494LP3E.pdf
+divide_ratios:
+- 4
+f_in_max_hz: 13000000000.0
+additive_pn_floor_dbc_hz: -151.0
+additive_pn_flicker_dbc_hz: -151.0
+additive_pn_corner_hz: 1.0e6
+phase_noise:
+- offset_hz: 1.0e+03
+  pn_dbc_hz: -121.0
+- offset_hz: 1.0e+04
+  pn_dbc_hz: -131.0
+- offset_hz: 1.0e+05
+  pn_dbc_hz: -140.6
+- offset_hz: 1.0e+06
+  pn_dbc_hz: -148.0
+- offset_hz: 1.0e+07
+  pn_dbc_hz: -150.6
+input_power_dbm_min: -10.0
+input_power_dbm_max: 10.0

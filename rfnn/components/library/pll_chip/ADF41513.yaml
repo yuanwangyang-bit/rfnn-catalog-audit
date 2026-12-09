@@ -1,0 +1,45 @@
+# Analog Devices ADF41513 -- external-VCO PLL for YIG / HMC733.
+
+part_number: ADF41513
+manufacturer: Analog Devices
+description: 1-26.5 GHz integer-N / fractional-N PLL synthesizer (external VCO)
+category: pll_chip
+f_min_hz: 1.0e9
+f_max_hz: 26.5e9
+package: LFCSP-24 4x4 mm
+size:
+  length_mm: 4.0
+  width_mm: 4.0
+  height_mm: 0.75
+  source: datasheet
+supplies:
+- rail: AVDD
+  voltage_v: 3.3
+  current_typ_ma: 95.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 105.0
+price_usd: 83.0
+arch: frac_n_delta_sigma
+f_pfd_max_hz: 250.0e6
+f_ref_max_hz: 500.0e6
+f_vco_min_hz: 1.0e9
+f_vco_max_hz: 26.5e9
+has_internal_vco: false
+n_div_min: 20
+n_div_max: 1023
+cp_current_min_ua: 450.0
+cp_current_max_ua: 5400.0
+cp_current_step_ua: 450.0
+fom_dbc_hz: -235.0
+flicker_dbc_hz: -129.0
+integrated_vco_pn: []
+spur_floor_dbc: -70.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/adf41513.pdf
+  datasheet_rev: Rev. A
+  captured_by: manual:high-q-offset-pack
+  captured_at: '2026-09-03T03:40:00Z'
+  notes: >-
+    SiGe BiCMOS, FOM -235 dBc/Hz. PFD 250 MHz integer-N / 125 MHz frac-N.
+    External VCO + loop filter. Package CP-24-8 4x4x0.75 mm.

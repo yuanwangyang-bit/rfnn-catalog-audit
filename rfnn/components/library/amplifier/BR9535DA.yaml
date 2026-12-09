@@ -1,0 +1,35 @@
+# Bonray BR9535DA -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9535DA
+
+part_number: BR9535DA
+manufacturer: Bonray
+description: Bonray driver 0.03-2.7 GHz
+category: amplifier
+f_min_hz: 30000000.0
+f_max_hz: 2700000000.0
+package: DFN8L
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2025/03/BR9535DA-1W-Driver-Amplifier_V2.1.0.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/driver-amplifiers. 内匹配，超宽带，高线性; PDF archived
+    from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR9535DA.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 11.0
+  current_typ_ma: 339.0
+role: driver
+gain:
+- f_hz: 1365000000.0
+  gain_db: 17.4
+  nf_db: 3.1
+  iip3_dbm: 32.0
+  p1db_dbm: 12.8
+output_p1db_dbm_typ: 30.2

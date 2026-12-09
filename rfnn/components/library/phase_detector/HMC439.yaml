@@ -1,0 +1,32 @@
+# Analog Devices HMC439 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc439.pdf
+
+part_number: HMC439
+manufacturer: Analog Devices
+description: 10 MHz-1.4 GHz phase-frequency detector with charge pump
+category: phase_detector
+f_min_hz: 10000000.0
+f_max_hz: 1400000000.0
+package: LFCSP-16 4x4 mm
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 25.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 15.0
+rohs: true
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc439.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/phase_detector/HMC439.pdf
+f_pfd_max_hz: 1400000000.0
+cp_current_min_ua: 225.0
+cp_current_max_ua: 3600.0
+cp_current_step_ua: 225.0
+fom_dbc_hz: -220.0
+flicker_dbc_hz: -115.0

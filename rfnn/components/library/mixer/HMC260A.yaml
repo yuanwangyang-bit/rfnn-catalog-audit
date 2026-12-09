@@ -1,0 +1,51 @@
+# Analog Devices HMC260A -- 10-26 GHz GaAs double-balanced mixer.
+# DC-8 GHz IF is what SNAA361-class N=1 / low-IF offset loops need
+# (HMC1113 IF starts at 10 MHz and stops at 3.5 GHz).
+
+part_number: HMC260A
+manufacturer: Analog Devices
+description: 10-26 GHz GaAs MMIC double-balanced mixer, IF DC-8 GHz
+category: mixer
+f_min_hz: 10.0e9
+f_max_hz: 26.0e9
+package: LC3B 3x3 mm SMT
+size:
+  length_mm: 3.0
+  width_mm: 3.0
+  height_mm: 0.89
+  source: datasheet
+supplies: []
+temperature:
+  t_min_c: -55.0
+  t_max_c: 85.0
+price_usd: 38.0
+rohs: true
+rf_min_hz: 10.0e9
+rf_max_hz: 26.0e9
+lo_min_hz: 10.0e9
+lo_max_hz: 26.0e9
+if_min_hz: 1.0e5
+if_max_hz: 8.0e9
+conversion_loss_db_typ: 7.5
+iip3_dbm_typ: 18.0
+p1db_input_dbm_typ: 9.5
+nf_ssb_db_typ: 11.0
+lo_drive_dbm_typ: 13.0
+isolation:
+- f_hz: 14.0e9
+  lo_to_rf_db: 40.0
+  lo_to_if_db: 34.0
+  rf_to_if_db: 20.0
+- f_hz: 22.0e9
+  lo_to_rf_db: 40.0
+  lo_to_if_db: 37.0
+  rf_to_if_db: 31.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc260a.pdf
+  datasheet_rev: Rev. 0
+  captured_by: manual:high-q-offset-pack
+  captured_at: '2026-09-03T02:30:00Z'
+  notes: >-
+    10-18 GHz typical: CL 7.5 dB, IIP3 18 dBm, P1dB 9.5 dBm, LO-RF 40 dB.
+    18-26 GHz typical: CL 8.5 dB, IIP3 22 dBm. IF DC-8 GHz stored as
+    100 kHz-8 GHz (schema requires if_min > 0). LO drive +13 dBm.

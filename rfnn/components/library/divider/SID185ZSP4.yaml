@@ -1,0 +1,50 @@
+# Sicore Semiconductor SID185ZSP4 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=87
+
+part_number: SID185ZSP4
+manufacturer: Sicore Semiconductor
+description: Sicore divider N=1~17/可编程分频器, to 10 GHz
+category: divider
+f_min_hz: 1.0
+f_max_hz: 10000000000.0
+package: 4*4 QFN-24L
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20260312/1773302719797766.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Additive PN floor taken from @100 kHz listing (-153.0 dBc/Hz); flicker corner
+    defaulted 1 MHz.
+  datasheet_file: datasheets/divider/SID185ZSP4.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 3.3
+  current_typ_ma: 165.0
+divide_ratios:
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+f_in_max_hz: 10000000000.0
+additive_pn_floor_dbc_hz: -153.0
+additive_pn_flicker_dbc_hz: -153.0
+additive_pn_corner_hz: 1000000.0
+input_power_dbm_min: -10.0
+input_power_dbm_max: 10.0

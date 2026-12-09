@@ -1,0 +1,35 @@
+# Bonray BR9542TAJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9542TAJ
+
+part_number: BR9542TAJ
+manufacturer: Bonray
+description: Bonray driver 0.4-5 GHz
+category: amplifier
+f_min_hz: 400000000.0
+f_max_hz: 5000000000.0
+package: SOT89
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2025/03/BR9542TAJ-Driver-Amplifier_V2.0.1.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/driver-amplifiers. 多应用，高线性，+5V供电; PDF archived
+    from bonray.net public uploads
+  datasheet_file: datasheets/amplifier/BR9542TAJ.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 89.0
+role: driver
+gain:
+- f_hz: 2700000000.0
+  gain_db: 11.5
+  nf_db: 3.0
+  iip3_dbm: 28.5
+  p1db_dbm: 16.8
+output_p1db_dbm_typ: 28.3

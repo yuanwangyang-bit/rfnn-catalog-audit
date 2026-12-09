@@ -1,0 +1,33 @@
+# Bonray BR9216FAJ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9216FAJ
+
+part_number: BR9216FAJ
+manufacturer: Bonray
+description: Bonray driver 2.5-4.2 GHz
+category: amplifier
+f_min_hz: 2500000000.0
+f_max_hz: 4200000000.0
+package: QFN20
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9216FAJ
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/driver-amplifiers. 宽带，高增益
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 8.0
+  current_typ_ma: 740.0
+role: driver
+gain:
+- f_hz: 3350000000.0
+  gain_db: 22.8
+  nf_db: 3.0
+  iip3_dbm: 19.900000000000002
+  p1db_dbm: 11.499999999999996
+output_p1db_dbm_typ: 34.3

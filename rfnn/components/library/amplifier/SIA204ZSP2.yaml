@@ -1,0 +1,35 @@
+# Sicore Semiconductor SIA204ZSP2 -- imported by scripts/import_sicore_library.py
+# Source table: https://www.sicoresemi.com/News_List.php?tag=Product&theId=105
+
+part_number: SIA204ZSP2
+manufacturer: Sicore Semiconductor
+description: Sicore general amp 1e-09-3 GHz
+category: amplifier
+f_min_hz: 1.0
+f_max_hz: 3000000000.0
+package: 2*2 DFN-6L
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.sicoresemi.com/ueditor/php/upload/file/20260812/1786496021587900.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:sicore-web-table-0.1
+  captured_at: '2026-08-15T09:21:09Z'
+  notes: Sicore web table. Single mid-band gain point from catalog.
+  datasheet_file: datasheets/amplifier/SIA204ZSP2.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 33.0
+role: general
+gain:
+- f_hz: 1500000000.5
+  gain_db: 22.0
+  nf_db: 2.4
+  iip3_dbm: 3.5
+  p1db_dbm: -9.5
+output_p1db_dbm_typ: 12.5
+output_psat_dbm_typ: 14.0

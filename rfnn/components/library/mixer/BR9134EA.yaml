@@ -1,0 +1,35 @@
+# Bonray BR9134EA -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9134EA
+
+part_number: BR9134EA
+manufacturer: Bonray
+description: Bonray mixer 1.5-4.5 GHz
+category: mixer
+f_min_hz: 1500000000.0
+f_max_hz: 4500000000.0
+package: eMSOP8
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.net/wp-content/uploads/2022/05/BR9134EA-%E5%8F%8C%E5%B9%B3%E8%A1%A1%E6%B7%B7%E9%A2%91%E5%99%A8_V2.0.0.pdf
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/mixer. 双平衡无源混频器; PDF archived from bonray.net
+    WP media
+  datasheet_file: datasheets/mixer/BR9134EA.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+rf_min_hz: 1500000000.0
+rf_max_hz: 4500000000.0
+lo_min_hz: 1500000000.0
+lo_max_hz: 4500000000.0
+if_min_hz: 1.0
+if_max_hz: 1500000000.0
+conversion_loss_db_typ: 8.0
+iip3_dbm_typ: 19.0
+p1db_input_dbm_typ: 12.0
+lo_drive_dbm_typ: 13.0
+isolation: []

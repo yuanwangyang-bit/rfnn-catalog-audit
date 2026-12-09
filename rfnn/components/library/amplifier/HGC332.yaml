@@ -1,0 +1,35 @@
+# HiGaAs HGC332 -- imported by scripts/import_higaas_library.py
+# Source list: http://www.higaas.com/product.aspx?t=52
+
+part_number: HGC332
+manufacturer: HiGaAs
+description: HiGaAs lna amplifier 0.7-2.5 GHz (0.7-2.5)
+category: amplifier
+f_min_hz: 700000000.0
+f_max_hz: 2500000000.0
+package: unspecified
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: http://www.higaas.com/Uploadfiles/Files/2025-1-3/202513103531532.pdf
+  datasheet_rev: web-product-list
+  captured_by: scraper:higaas-web-list-0.1
+  captured_at: '2026-08-15T09:59:01Z'
+  notes: HiGaAs web product list. Single catalog gain/NF/P1dB row.
+  datasheet_file: datasheets/amplifier/HGC332.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 62.0
+role: lna
+gain:
+- f_hz: 1600000000.0
+  gain_db: 28.5
+  nf_db: 16.0
+  iip3_dbm: -2.5
+  p1db_dbm: -12.5
+output_p1db_dbm_typ: 16.0
+output_psat_dbm_typ: null

@@ -1,0 +1,73 @@
+# Analog Devices ADF4377 -- 800 MHz to 12.8 GHz integer-N clocking PLL
+# with integrated VCO. Transcribed from Rev. 0 (adf4377.pdf).
+#
+# Do not confuse with ADF4371 (VCO + RF doubler to 32 GHz, FOM -234).
+# ADF4377 is the later -239 / -147 clocking part; no RF output doubler.
+
+part_number: ADF4377
+manufacturer: Analog Devices
+description: 800 MHz - 12.8 GHz integer-N microwave synthesizer with integrated VCO
+category: pll_chip
+f_min_hz: 800.0e6
+f_max_hz: 12.8e9
+package: LGA-48 7x7 mm
+size:
+  length_mm: 7.0
+  width_mm: 7.0
+  height_mm: 0.9
+  source: datasheet
+supplies:
+- rail: V3.3V
+  voltage_v: 3.3
+  current_typ_ma: 370.0
+- rail: V5_VCO
+  voltage_v: 5.0
+  current_typ_ma: 135.0
+- rail: V5_CP
+  voltage_v: 5.0
+  current_typ_ma: 60.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 105.0
+price_usd: 52.0
+rohs: true
+arch: integer_n
+f_pfd_max_hz: 500.0e6
+f_ref_max_hz: 1.0e9
+f_vco_min_hz: 6.4e9
+f_vco_max_hz: 12.8e9
+has_internal_vco: true
+output_mult_max: 1
+channel_div_max: 16
+n_div_min: 10
+n_div_max: 4095
+cp_current_min_ua: 790.0
+cp_current_max_ua: 11100.0
+cp_current_step_ua: 687.0
+# Integer-mode LNORM / L1/f_1G_10k (same convention as LMX2820 -129).
+fom_dbc_hz: -239.0
+flicker_dbc_hz: -147.0
+# Far-out / floor from CLOCK OUTPUT NOISE at 12 GHz (device setup 6).
+# Close-in VCO-only points are not tabulated; 1 kHz is PLL 1/f limited.
+integrated_vco_pn:
+- offset_hz: 100.0e3
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 12.0e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -140.0
+  f_carrier_hz: 12.0e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -160.0
+  f_carrier_hz: 12.0e9
+spur_floor_dbc: -95.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/adf4377.pdf
+  datasheet_rev: Rev. 0
+  captured_by: manual:adf43xx-2026-09
+  captured_at: '2026-09-21T00:00:00Z'
+  notes: >-
+    VCO 6.4-12.8 GHz fundamental; CLKOUT_DIV 1/2/4/8/16 down to 800 MHz.
+    No on-chip RF doubler. LNORM -239 dBc/Hz, L1/f -287 dBc/Hz (1 Hz)
+    = -147 dBc/Hz at 1 GHz / 10 kHz. PFD to 500 MHz. Typical 18 fs
+    (100 Hz-100 MHz) at 12 GHz with a 1 GHz NEL reference, f_pfd=500 MHz.
+    Reference doubler is on OSCin only.

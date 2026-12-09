@@ -1,0 +1,46 @@
+# Crystek CCHD-957-100 -- quieter 100 MHz sibling of CCHD-950X.
+
+part_number: CCHD-957-100
+manufacturer: Crystek
+description: 100 MHz ultra-low phase-noise HCMOS XO (CCHD-957, -170 dBc/Hz floor)
+category: reference
+f_min_hz: 99.99e6
+f_max_hz: 100.01e6
+package: 9x14 mm SMD
+size:
+  length_mm: 9.0
+  width_mm: 14.0
+  height_mm: 5.1
+  source: datasheet
+supplies:
+- rail: VDD
+  voltage_v: 3.3
+  current_typ_ma: 15.0
+  current_max_ma: 25.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 55.0
+f_out_hz: 100.0e6
+osc_type: xo
+phase_noise:
+- offset_hz: 10.0
+  pn_dbc_hz: -95.0
+- offset_hz: 100.0
+  pn_dbc_hz: -122.0
+- offset_hz: 1.0e3
+  pn_dbc_hz: -148.0
+- offset_hz: 10.0e3
+  pn_dbc_hz: -164.0
+- offset_hz: 100.0e3
+  pn_dbc_hz: -170.0
+- offset_hz: 1.0e6
+  pn_dbc_hz: -171.0
+provenance:
+  datasheet_url: https://www.crystek.com/crystal/spec-sheets/clock/CCHD-957.pdf
+  datasheet_rev: CCHD-957 family
+  captured_by: manual:high-q-offset-pack
+  captured_at: '2026-09-03T03:40:00Z'
+  notes: >-
+    Typical 100 MHz CCHD-957 family PN; floor about -170 dBc/Hz.
+    Same 9x14 mm SMD outline as CCHD-950X.

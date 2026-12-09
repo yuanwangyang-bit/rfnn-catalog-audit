@@ -1,0 +1,65 @@
+# Analog Devices ADF4368 -- 800 MHz to 12.8 GHz frac-N sibling of ADF4377.
+# Same PLL FOM / 1/f; adds 25-bit + 17-bit fractional modulus.
+
+part_number: ADF4368
+manufacturer: Analog Devices
+description: 800 MHz - 12.8 GHz integer-N / fractional-N synthesizer with integrated VCO
+category: pll_chip
+f_min_hz: 800.0e6
+f_max_hz: 12.8e9
+package: LGA-48 7x7 mm
+size:
+  length_mm: 7.0
+  width_mm: 7.0
+  height_mm: 0.9
+  source: datasheet
+supplies:
+- rail: V3.3V
+  voltage_v: 3.3
+  current_typ_ma: 370.0
+- rail: V5_VCO
+  voltage_v: 5.0
+  current_typ_ma: 135.0
+- rail: V5_CP
+  voltage_v: 5.0
+  current_typ_ma: 60.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 125.0
+rohs: true
+arch: frac_n_delta_sigma
+mash_order: 3
+f_pfd_max_hz: 625.0e6
+f_ref_max_hz: 4.0e9
+f_vco_min_hz: 6.4e9
+f_vco_max_hz: 12.8e9
+has_internal_vco: true
+output_mult_max: 1
+channel_div_max: 16
+n_div_min: 10
+n_div_max: 4095
+cp_current_min_ua: 790.0
+cp_current_max_ua: 11100.0
+cp_current_step_ua: 687.0
+fom_dbc_hz: -239.0
+flicker_dbc_hz: -147.0
+integrated_vco_pn:
+- offset_hz: 100.0e3
+  pn_dbc_hz: -110.0
+  f_carrier_hz: 12.8e9
+- offset_hz: 1.0e6
+  pn_dbc_hz: -140.0
+  f_carrier_hz: 12.8e9
+- offset_hz: 10.0e6
+  pn_dbc_hz: -160.0
+  f_carrier_hz: 12.8e9
+spur_floor_dbc: -95.0
+provenance:
+  datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/adf4368.pdf
+  datasheet_rev: Rev. 0
+  captured_by: manual:adf43xx-2026-09
+  captured_at: '2026-09-21T00:00:00Z'
+  notes: >-
+    Same -239 / -147 PLL as ADF4377. Integer PFD 625 MHz, fractional
+    250 MHz. No RF doubler; 800 MHz-12.8 GHz via output divider in the
+    loop. Typical <30 fs at 9.001 GHz. Floor -160 dBc/Hz at 12.8 GHz.

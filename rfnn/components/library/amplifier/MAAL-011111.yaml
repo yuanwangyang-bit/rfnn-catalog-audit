@@ -1,0 +1,40 @@
+# MACOM MAAL-011111 -- auto-installed by scripts/pull_components.py (m14.4-pull-0.1).
+# Audit values against: https://cdn.macom.com/datasheets/MAAL-011111.pdf
+
+part_number: MAAL-011111
+manufacturer: MACOM
+description: 0.5-3 GHz low-noise amplifier
+category: amplifier
+f_min_hz: 500000000.0
+f_max_hz: 3000000000.0
+package: QFN-16 3x3 mm
+supplies:
+- rail: VDD
+  voltage_v: 3.3
+  current_typ_ma: 45.0
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+price_usd: 4.0
+rohs: true
+provenance:
+  datasheet_url: https://cdn.macom.com/datasheets/MAAL-011111.pdf
+  datasheet_rev: Rev. A
+  captured_by: scraper:m14.4-pull-0.1
+  captured_at: '2026-06-07T00:00:00Z'
+  notes: ''
+  datasheet_file: datasheets/amplifier/MAAL-011111.pdf
+role: lna
+gain:
+- f_hz: 900000000.0
+  gain_db: 18.0
+  nf_db: 1.0
+  iip3_dbm: 20.0
+  p1db_dbm: 12.0
+- f_hz: 2000000000.0
+  gain_db: 17.0
+  nf_db: 1.2
+  iip3_dbm: 19.0
+  p1db_dbm: 11.5
+output_p1db_dbm_typ: 11.5
+stable: true

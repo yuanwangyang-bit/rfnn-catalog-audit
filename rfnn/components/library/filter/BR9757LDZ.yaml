@@ -1,0 +1,28 @@
+# Bonray BR9757LDZ -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BR9757LDZ
+
+part_number: BR9757LDZ
+manufacturer: Bonray
+description: Bonray HPF 1-18 GHz
+category: filter
+f_min_hz: 1000000000.0
+f_max_hz: 18000000000.0
+package: Die
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BR9757LDZ
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/filters. 高通滤波
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies: []
+filter_kind: hpf
+technology: microstrip
+f_passband_low_hz: 1000000000.0
+f_passband_high_hz: 18000000000.0
+insertion_loss_db_typ: 0.7
+ripple_db_typ: 0.5

@@ -1,0 +1,35 @@
+# HiGaAs HGC419 -- imported by scripts/import_higaas_library.py
+# Source list: http://www.higaas.com/product.aspx?t=60
+
+part_number: HGC419
+manufacturer: HiGaAs
+description: HiGaAs driver amplifier 6-18 GHz (6-18)
+category: amplifier
+f_min_hz: 6000000000.0
+f_max_hz: 18000000000.0
+package: unspecified
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: http://www.higaas.com/Uploadfiles/Files/2025-1-3/2025131036207409.pdf
+  datasheet_rev: web-product-list
+  captured_by: scraper:higaas-web-list-0.1
+  captured_at: '2026-08-15T09:59:01Z'
+  notes: HiGaAs web product list. Single catalog gain/NF/P1dB row.
+  datasheet_file: datasheets/amplifier/HGC419.pdf
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 5.0
+  current_typ_ma: 700.0
+role: driver
+gain:
+- f_hz: 12000000000.0
+  gain_db: 26.0
+  nf_db: 31.0
+  iip3_dbm: 14.0
+  p1db_dbm: 4.0
+output_p1db_dbm_typ: 30.0
+output_psat_dbm_typ: null

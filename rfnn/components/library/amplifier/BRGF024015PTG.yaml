@@ -1,0 +1,33 @@
+# Bonray BRGF024015PTG -- imported by scripts/import_bonray_library.py
+# Source: https://www.bonray.com.cn/products/BRGF024015PTG
+
+part_number: BRGF024015PTG
+manufacturer: Bonray
+description: Bonray pa 1.9-2.6 GHz
+category: amplifier
+f_min_hz: 1900000000.0
+f_max_hz: 2600000000.0
+package: PT
+price_usd: null
+rohs: true
+provenance:
+  datasheet_url: https://www.bonray.com.cn/products/BRGF024015PTG
+  datasheet_rev: web-product-table
+  captured_by: scraper:bonray-wdt-0.1
+  captured_at: '2026-08-15T16:13:08Z'
+  notes: Bonray table https://www.bonray.com.cn/product_list/internal-matched-power-amplifier. 高效率
+temperature:
+  t_min_c: -40.0
+  t_max_c: 85.0
+supplies:
+- rail: VCC
+  voltage_v: 28.0
+  current_typ_ma: 100.0
+role: pa
+gain:
+- f_hz: 2250000000.0
+  gain_db: 15.6
+  nf_db: 5.0
+  iip3_dbm: 36.16091259055681
+  p1db_dbm: 26.160912590556812
+output_p1db_dbm_typ: 41.76091259055681

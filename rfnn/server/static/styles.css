@@ -1,0 +1,749 @@
+/* RF-NN Flow Editor styles. Single-file, no preprocessor. */
+
+:root {
+  --bg:        #0d1117;
+  --panel:     #161b22;
+  --panel-2:   #1c2128;
+  --border:    #30363d;
+  --text:      #c9d1d9;
+  --text-dim:  #8b949e;
+  --accent:    #58a6ff;
+  --accent-2:  #d29922;
+  --good:      #3fb950;
+  --bad:       #f85149;
+  --node-src:  #1f6feb;
+  --node-lf:   #6f42c1;
+  --node-vco:  #db61a2;
+  --node-div:  #2da44e;
+  --node-mod:  #d29922;
+  --node-spurs:#bf3989;
+  --node-mix:  #6e7681;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--text);
+}
+body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  height: 46px;
+  flex: 0 0 auto;
+}
+.title .brand { font-weight: 700; color: var(--accent); margin-right: 6px; }
+.title .subtitle { color: var(--text-dim); font-size: 12px; }
+.toolbar { display: flex; gap: 8px; align-items: center; }
+.btn {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:hover { background: #21262d; }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.1); }
+.btn select { background: transparent; color: var(--text); border: 0; font: inherit; }
+
+/* ---------- main 3-column layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr 280px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.panel {
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 10px 12px;
+}
+.panel.right { border-right: 0; border-left: 1px solid var(--border); }
+.panel h3 { font-size: 12px; text-transform: uppercase; color: var(--text-dim);
+  letter-spacing: .05em; margin-bottom: 8px; }
+.hint { color: var(--text-dim); font-size: 11px; line-height: 1.5; margin-bottom: 12px; }
+.hint code { background: var(--panel-2); padding: 1px 4px; border-radius: 3px; }
+
+/* ---------- node palette ---------- */
+.cat { font-size: 11px; color: var(--text-dim); text-transform: uppercase;
+  margin: 10px 0 4px; letter-spacing: .05em; }
+.palette-item {
+  display: block;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: grab;
+  border-left: 3px solid var(--node-src);
+  user-select: none;
+}
+.palette-item:hover { background: #21262d; }
+.palette-item:active { cursor: grabbing; }
+.palette-item.dragging { opacity: 0.5; }
+.palette-item .pname { font-weight: 600; }
+.palette-item .pdesc { color: var(--text-dim); font-size: 11px; margin-top: 2px; }
+
+/* ---------- canvas ---------- */
+.canvas-wrap {
+  position: relative;
+  background:
+    linear-gradient(var(--panel) 1px, transparent 1px) 0 0/24px 24px,
+    linear-gradient(90deg, var(--panel) 1px, transparent 1px) 0 0/24px 24px,
+    var(--bg);
+  overflow: auto;             /* let wide / tall graphs pan instead of squashing */
+}
+.canvas-wrap.drop-target {
+  outline: 2px dashed var(--accent);
+  outline-offset: -6px;
+}
+/* The SVG is sized in pixels by renderCanvas() (width/height attributes
+   match the viewBox 1:1) so each node always renders at its natural size
+   no matter how many slots stage_hybrid emits. */
+#canvas { display: block; min-width: 100%; min-height: 100%; }
+.empty {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  color: var(--text-dim); font-size: 14px;
+  pointer-events: none;
+}
+
+/* SVG node body */
+.gnode { cursor: move; }
+.gnode rect.body {
+  fill: var(--panel);
+  stroke: var(--border);
+  stroke-width: 1.5;
+  rx: 6;
+}
+.gnode.dragging rect.body { stroke: var(--accent-2); }
+.gnode rect.header { rx: 6; }
+.gnode text.title  { fill: #fff; font-weight: 700; font-size: 12px; }
+.gnode text.id     { fill: rgba(255,255,255,0.7); font-size: 10px; }
+.gnode text.kv     { fill: var(--text-dim); font-size: 10.5px; }
+.gnode text.kv .v  { fill: var(--text); }
+.gnode.selected rect.body { stroke: var(--accent); stroke-width: 2.5; }
+.gnode .port {
+  fill: var(--panel);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  cursor: crosshair;
+}
+.gnode .port.port-out { stroke: var(--accent-2); }
+.gnode .port:hover    { fill: var(--accent); r: 6; }
+.gnode .port.wire-src { fill: var(--accent-2); stroke: var(--accent-2); }
+.gnode text.port-label {
+  fill: var(--text-dim);
+  font-size: 9.5px;
+  pointer-events: none;
+}
+
+/* edges */
+.edge {
+  stroke: #5b6470;
+  stroke-width: 1.8;
+  fill: none;
+  marker-end: url(#arrow);
+  cursor: pointer;
+}
+.edge:hover { stroke: var(--text); }
+.edge.selected {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+.edge.wire-temp {
+  stroke: var(--accent-2);
+  stroke-dasharray: 4 4;
+  pointer-events: none;
+  marker-end: none;
+}
+
+/* M14.13-redux4: per-edge carrier-frequency labels.  The label sits
+   on the midpoint of each edge so the user can read the signal
+   frequency at every junction without opening the JSON.  A small
+   filled rect behind the text gives it a pill-shaped background so
+   it stays legible when overlapping the edge stroke. */
+.edge-freq-bg {
+  fill: var(--panel);
+  stroke: var(--border);
+  stroke-width: 0.8;
+  rx: 3;
+  ry: 3;
+  pointer-events: none;
+}
+.edge-freq-text {
+  fill: var(--accent);
+  font-size: 9.5px;
+  font-weight: 600;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+/* ---------- properties form ---------- */
+#props .field { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; }
+#props label  { font-size: 11px; color: var(--text-dim); }
+#props label .unit { color: var(--text); margin-left: 4px; opacity: 0.7; }
+#props input {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font: inherit;
+}
+#props input:focus { outline: none; border-color: var(--accent); }
+#props .desc  { color: var(--text-dim); font-size: 10.5px; line-height: 1.4; }
+#props .range { color: var(--text-dim); font-size: 10px; margin-top: 1px; font-style: italic; }
+
+/* ---------- bottom panel ---------- */
+.bottom {
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  height: 280px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.tabs { display: flex; border-bottom: 1px solid var(--border); }
+.tab {
+  background: transparent; color: var(--text-dim); border: 0;
+  padding: 8px 16px; cursor: pointer; font: inherit;
+  border-bottom: 2px solid transparent;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-body { flex: 1; overflow: auto; position: relative; }
+.pane { display: none; padding: 10px 16px; height: 100%; }
+.pane.active { display: block; }
+#pn-plot { width: 100%; height: 100%; min-height: 220px; }
+
+#metrics-table, #bom-table { width: 100%; border-collapse: collapse; }
+#metrics-table td, #bom-table td, #bom-table th {
+  padding: 4px 8px; border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+#metrics-table td:first-child { color: var(--text-dim); width: 40%; }
+#bom-table th { color: var(--text-dim); font-weight: 500; }
+
+#json-view { white-space: pre-wrap; word-wrap: break-word; font-size: 11.5px; color: var(--text-dim); }
+
+/* ---------- M14.19: datasheet compliance audit ---------- */
+#ds-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+#ds-table td, #ds-table th {
+  padding: 4px 8px; border-bottom: 1px solid var(--border);
+  text-align: left; vertical-align: top;
+}
+#ds-table th { color: var(--text-dim); font-weight: 500; }
+#ds-table a { color: var(--accent); text-decoration: none; }
+#ds-table a:hover { text-decoration: underline; }
+.ds-mfr { display: block; color: var(--text-dim); font-size: 10px; }
+.ds-note { color: var(--text-dim); }
+.ds-summary { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
+.ds-summary .bom-chip {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 3px; padding: 2px 8px; font-size: 11px;
+}
+.ds-summary .bom-chip.ds-pass { color: #3fb950; border-color: rgba(63,185,80,0.5); }
+.ds-summary .bom-chip.ds-warn { color: #d29922; border-color: rgba(210,153,34,0.5); }
+.ds-summary .bom-chip.ds-fail { color: #f85149; border-color: rgba(248,81,73,0.5); }
+.ds-badge {
+  display: inline-block; border-radius: 3px; padding: 0 6px;
+  font-size: 10.5px; font-weight: 600; text-transform: uppercase;
+}
+.ds-badge.ds-pass { background: rgba(63,185,80,0.15); color: #3fb950; }
+.ds-badge.ds-warn { background: rgba(210,153,34,0.15); color: #d29922; }
+.ds-badge.ds-fail { background: rgba(248,81,73,0.18); color: #f85149; }
+.ds-badge.ds-info { background: var(--panel); color: var(--text-dim); }
+tr.ds-row.ds-fail td { background: rgba(248,81,73,0.05); }
+
+/* ---------- floating status ---------- */
+.status {
+  position: fixed; bottom: 12px; right: 18px;
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 11px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  z-index: 99;
+}
+.status.show { opacity: 1; }
+.status.bad { border-color: var(--bad); color: var(--bad); }
+.status.good { border-color: var(--good); color: var(--good); }
+
+/* ---------- LoopMotif internals schematic ---------- */
+.motif-modal {
+  width: min(1200px, 98vw);
+  max-height: 92vh;
+}
+.motif-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+.motif-modal-body > .hint { margin: 0; font-size: 11px; line-height: 1.45; }
+.motif-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  max-height: min(72vh, 720px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--panel) 1px, transparent 1px) 0 0/24px 24px,
+    linear-gradient(90deg, var(--panel) 1px, transparent 1px) 0 0/24px 24px,
+    var(--bg);
+}
+#motif-internals-svg { display: block; min-width: 100%; min-height: 100%; }
+#motif-internals-svg .gnode { cursor: grab; }
+#motif-internals-svg .gnode.dragging { cursor: grabbing; }
+#motif-internals-svg .gnode.dragging rect.body {
+  stroke: var(--accent-2);
+  stroke-width: 2.2;
+}
+.edge.edge-feedback {
+  stroke: var(--accent);
+  stroke-dasharray: 5 4;
+  stroke-width: 1.6;
+  opacity: 0.85;
+}
+.edge.edge-ext {
+  stroke: #8b949e;
+  stroke-dasharray: 3 3;
+}
+.gnode.ext-port rect.header { opacity: 0.85; }
+.gnode.ext-port rect.body { stroke-dasharray: 4 3; }
+.btn.motif-expand {
+  width: 100%;
+  margin: 0 0 10px;
+  background: rgba(255, 166, 87, 0.12);
+  border-color: #ffa657;
+  color: #ffa657;
+}
+.btn.motif-expand:hover { filter: brightness(1.12); }
+
+/* ---------- M11 Auto-Design modal ---------- */
+.btn.accent { background: var(--accent-2); color: #1c1500; border-color: var(--accent-2); }
+.btn.accent:hover { filter: brightness(1.1); }
+.btn.small { padding: 2px 8px; font-size: 14px; }
+
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.overlay[hidden] { display: none; }
+.modal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: min(1100px, 96vw);
+  max-height: 90vh;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.modal-head {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.modal-head h3 { font-size: 13px; color: var(--accent); letter-spacing: .03em; }
+.modal-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+.ad-spec {
+  padding: 14px 16px;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+.ad-spec h4 {
+  font-size: 11px; text-transform: uppercase; color: var(--text-dim);
+  letter-spacing: .05em; margin-bottom: 10px;
+}
+.ad-spec label {
+  display: flex; flex-direction: column; gap: 3px;
+  font-size: 11px; color: var(--text-dim);
+  margin-bottom: 10px;
+}
+.ad-spec input {
+  background: var(--panel-2); color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 7px;
+  font: inherit;
+}
+.ad-spec input:focus { outline: none; border-color: var(--accent); }
+.ad-spec .btn.primary { width: 100%; justify-content: center; margin-top: 4px; }
+.ad-status { font-size: 11px; color: var(--text-dim); margin-top: 8px; min-height: 14px; }
+.ad-status.bad { color: var(--bad); }
+.ad-status.good { color: var(--good); }
+.ad-status.warn { color: var(--accent-2); }
+
+.ad-results { padding: 14px 16px; overflow-y: auto; }
+.ad-results h4 {
+  font-size: 11px; text-transform: uppercase; color: var(--text-dim);
+  letter-spacing: .05em; margin-bottom: 6px;
+}
+.ad-results .hint { margin-bottom: 10px; }
+
+.ad-compare-panel {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0d1117;
+}
+.ad-compare-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.ad-compare-count { color: var(--text-dim); flex: 1; }
+.ad-pn-compare-plot { min-height: 220px; }
+
+#ad-cards { display: grid; gap: 10px; }
+.ad-card {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 32px 1fr 64px 96px auto;
+  gap: 12px;
+  align-items: center;
+}
+.ad-card:hover { background: #21262d; border-left-color: var(--accent-2); }
+.ad-card.fam-pll                    { border-left-color: #1f77b4; }
+.ad-card.fam-dds_chain              { border-left-color: #2ca02c; }
+.ad-card.fam-heterodyne             { border-left-color: #d62728; }
+.ad-card.fam-phased_array           { border-left-color: #9467bd; }
+.ad-card.fam-reference_distribution { border-left-color: #8c564b; }
+.ad-card .rank {
+  font-size: 18px; font-weight: 700; color: var(--text-dim);
+  text-align: center;
+}
+.ad-card .name { font-weight: 600; }
+.ad-card .fam { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+.ad-card .metrics {
+  display: flex; gap: 14px; font-size: 11px;
+  white-space: nowrap;
+}
+.ad-card .metrics .m { display: flex; flex-direction: column; align-items: flex-end; }
+.ad-card .metrics .m .lbl { color: var(--text-dim); font-size: 10px; }
+.ad-card .metrics .m .val { color: var(--text); font-weight: 600; }
+.ad-card .metrics .m .val.warn { color: var(--accent-2); }
+.ad-card .metrics .m .val.bad  { color: var(--bad); }
+.ad-card .metrics .m .val.good { color: var(--good); }
+
+/* ---------- M14 GUI integration: real-component badges + info ---------- */
+
+/* "Use real parts" checkbox in the Auto-Design modal */
+.ad-spec label.ad-check {
+  flex-direction: row; align-items: center; gap: 8px;
+  font-size: 11px; color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+.ad-spec label.ad-check input { width: auto; margin: 0; }
+.ad-spec label.ad-check:hover { border-color: var(--accent-2); }
+#ad-lib-hint { margin: 4px 0 8px; font-size: 10.5px; }
+#ad-lib-hint.warn { color: var(--accent-2); }
+
+/* On-canvas part-number chip on the node header */
+.gnode .part-chip {
+  fill: rgba(255,255,255,0.18);
+  stroke: rgba(255,255,255,0.45);
+  stroke-width: 0.8;
+  rx: 3;
+}
+.gnode text.part-chip-text {
+  fill: #fff;
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+/* M14.7-display: dedicated recipe chip below the LoopMotif header so
+   the user can read the feedback recipe without opening the props
+   panel. */
+.gnode .loop-recipe-chip {
+  fill: rgba(193, 100, 220, 0.20);
+  stroke: rgba(193, 100, 220, 0.65);
+  stroke-width: 0.8;
+}
+.gnode text.loop-recipe-text {
+  fill: #f0d8ff;
+  font-weight: 700;
+  font-size: 10px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+/* Right-hand "Real component" info block (above the parameter form) */
+.real-info {
+  background: linear-gradient(180deg, rgba(210,153,34,0.10), transparent);
+  border: 1px solid rgba(210,153,34,0.45);
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  font-size: 11px;
+}
+.real-info .ri-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 6px;
+}
+.real-info .ri-pn {
+  color: var(--accent-2);
+  font-weight: 700; letter-spacing: 0.03em;
+}
+.real-info .ri-mfr { color: var(--text-dim); font-size: 10px; }
+.real-info .ri-row {
+  display: flex; justify-content: space-between;
+  padding: 2px 0;
+}
+.real-info .ri-row .k { color: var(--text-dim); }
+.real-info .ri-row .v { color: var(--text); }
+.real-info .ri-ds .v { display: flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; }
+.ds-pdf-chip {
+  background: rgba(90, 160, 255, 0.12);
+  border: 1px solid rgba(90, 160, 255, 0.4);
+  color: var(--accent-2);
+  border-radius: 3px; padding: 1px 5px;
+  font: inherit; font-size: 10px; cursor: pointer;
+}
+.ds-pdf-chip:hover { background: rgba(90, 160, 255, 0.28); }
+
+/* Auto-Design candidate cards: BOM/power chips */
+.ad-card .bom-row {
+  grid-column: 2 / -1;
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 10.5px;
+}
+.ad-card .bom-row .bom-chip {
+  background: rgba(210,153,34,0.18);
+  color: var(--accent-2);
+  border: 1px solid rgba(210,153,34,0.45);
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+.ad-card .bom-row .bom-chip.muted {
+  background: var(--panel);
+  color: var(--text-dim);
+  border-color: var(--border);
+}
+
+/* ---------- M14.7-fix: emergent-topology badges on candidate cards ---------- */
+
+.ad-card .topo-row {
+  grid-column: 2 / -1;
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 10.5px;
+}
+.ad-card .topo-row .topo-chip {
+  background: rgba(88,166,255,0.12);
+  color: #58a6ff;
+  border: 1px solid rgba(88,166,255,0.35);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-family: ui-monospace, Consolas, monospace;
+}
+/* Emergent / hero motifs: bright accent so the user spots them at a glance. */
+.ad-card .topo-row .topo-chip.mix-in-loop {
+  background: rgba(255,166,87,0.22);
+  color: #ffa657;
+  border-color: rgba(255,166,87,0.6);
+  font-weight: 700;
+}
+.ad-card .topo-row .topo-chip.dds-in-loop {
+  background: rgba(210,168,255,0.22);
+  color: #d2a8ff;
+  border-color: rgba(210,168,255,0.6);
+  font-weight: 700;
+}
+.ad-card .topo-row .topo-chip.pll {
+  background: rgba(255,166,87,0.10);
+  color: #ffa657;
+  border-color: rgba(255,166,87,0.30);
+}
+.ad-card .topo-row .topo-chip.mixer {
+  background: rgba(255,123,114,0.14);
+  color: #ff7b72;
+  border-color: rgba(255,123,114,0.4);
+}
+.ad-card .topo-row .topo-chip.dds {
+  background: rgba(126,231,135,0.12);
+  color: #7ee787;
+  border-color: rgba(126,231,135,0.35);
+}
+.ad-card .topo-row .topo-chip.mult {
+  background: rgba(255,212,59,0.12);
+  color: #ffd43b;
+  border-color: rgba(255,212,59,0.35);
+}
+.ad-card .topo-row .topo-chip.recipe {
+  background: var(--panel);
+  color: var(--text-dim);
+  border-color: var(--border);
+}
+
+/* ---------- M14.9: per-candidate score-radar ---------- */
+
+.ad-card .compare-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ad-card .compare-cell label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-dim);
+  cursor: pointer;
+  user-select: none;
+}
+.ad-card .arch-family {
+  font-size: 10px;
+  color: var(--accent-2);
+  margin-top: 2px;
+}
+
+.ad-card .radar-cell {
+  width: 96px; height: 96px;
+  display: flex; align-items: center; justify-content: center;
+}
+.score-radar {
+  display: block;
+  overflow: visible;
+}
+.score-radar .radar-ring {
+  fill: none;
+  stroke: rgba(255,255,255,0.06);
+  stroke-width: 1;
+}
+.score-radar .radar-spoke {
+  stroke: rgba(255,255,255,0.10);
+  stroke-width: 1;
+}
+.score-radar .radar-label {
+  fill: var(--text-dim);
+  font-size: 8.5px;
+  font-family: ui-monospace, Consolas, monospace;
+  pointer-events: none;
+}
+.score-radar .radar-poly {
+  transition: fill-opacity 0.15s ease;
+}
+.ad-card:hover .score-radar .radar-poly {
+  fill-opacity: 0.55;
+}
+.score-radar .radar-dot {
+  fill: var(--text);
+  stroke: var(--panel);
+  stroke-width: 0.5;
+  cursor: help;
+}
+
+/* ---------- M14.10: live Auto-Design progress ---------- */
+
+.ad-progress {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text);
+}
+.ad-progress-bar {
+  height: 6px;
+  background: var(--panel-2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+  border: 1px solid var(--border);
+}
+.ad-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  width: 0%;
+  transition: width 0.25s ease;
+}
+.ad-progress-stage {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.ad-progress-log {
+  max-height: 140px;
+  overflow-y: auto;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--text-dim);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 4px 6px;
+  line-height: 1.4;
+}
+.ad-progress-log .log-line {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ad-progress-log .log-line.phase-trained_seed,
+.ad-progress-log .log-line.phase-training_seed,
+.ad-progress-log .log-line.phase-submode_started,
+.ad-progress-log .log-line.phase-submode_done {
+  color: var(--text);
+}
+.ad-progress-log .log-line.phase-scored {
+  color: #7ee787;
+}
+.ad-progress-log .log-line.phase-error {
+  color: var(--bad);
+  font-weight: 600;
+}
+.ad-progress-log .log-line .ts {
+  color: var(--text-dim);
+  margin-right: 6px;
+}
