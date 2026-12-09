@@ -637,6 +637,24 @@ class RealMixerOp(CellOp):
 _MACRO_DIVIDER_PARTS = frozenset({"HMC983LP5E"})
 # A mixer with an integrated LO is not a one-node synthesizer output.
 _NOT_A_SYNTH_SOURCE = frozenset({"LMX8410L"})
+
+# The YAML says "multiplier", but the datasheet (or the part's own
+# description) does not support that factor and input band. Offering
+# them as a 20 GHz doubler would put a mixer, a PA, a VCO, or an
+# output-band number into the BOM. None of these bands contain the
+# 2.4 / 10 / 14 GHz input f/N, so those pools are unchanged.
+_MULTIPLIER_YAML_MISMATCH = frozenset({
+    "HMC1093",      # subharmonic mixer
+    "HMC1110",      # x6, output 71-86 GHz; YAML says x2
+    "HMC1114",      # 2.7-3.8 GHz GaN PA
+    "HMC466",       # VCO
+    "HMC583",       # VCO
+    "HMC584",       # VCO
+    "HMC916",       # x3, output 8-16 GHz; numeric band is the output
+    "SIMU125",      # description: input 8-13 GHz, output 16-26 GHz
+    "SIMU125SP3B",  # description: input 8-12 GHz, output 16-24 GHz
+    "SIMU126SP3B",  # description: input 10-15.5 GHz, output 20-31 GHz
+})
 _MAX_STANDALONE_DIVIDE_RATIOS = 16
 
 # Highest comb line a single selection BPF can realistically isolate
@@ -722,6 +740,95 @@ def _spec_might_cover(
                 return True
         return False
     return False
+
+
+def _pll_output_hz(op: CellOp) -> float | None:
+    """RF output of a constructed PLL op, or None for anything else."""
+    if getattr(op, "kind", "") != "real_pll":
+        return None
+    return (
+        float(op.N) * float(op.f_ref_hz)
+        * float(op.output_mult) / float(op.channel_div)
+    )
+
+
+def _append_intermediate_pll_ops(
+    pool: list[CellOp],
+    target_hz: float,
+    library: ComponentLibrary,
+    batch: int,
+    *,
+    pll_ref_hz: float,
+    carrier_rel_tol: float = 0.05,
+) -> None:
+    """Admit a PLL at ``f/k`` when no integrated PLL can land on ``f``.
+
+    A one-node PLL enters the pool only when its RF output is inside the
+    carrier window. Above every catalog chip that window is empty, and a
+    doubler then has no oscillator that can drive it. For each catalog
+    active or passive multiplier of factor ``k`` whose input band contains
+    ``f/k``, add PLLs programmed to that intermediate. Skip the whole
+    step when a direct PLL is already present, so the 2.4 / 10 / 14 GHz
+    pools stay single-carrier.
+    """
+    target = float(target_hz)
+    if any(
+        (f_out := _pll_output_hz(op)) is not None
+        and abs(f_out - target) / max(target, 1.0) <= carrier_rel_tol
+        for op in pool
+    ):
+        return
+    intermediates: set[float] = set()
+    for spec in library.of_category("multiplier"):
+        if not isinstance(spec, MultiplierSpec):
+            continue
+        if str(spec.topology) not in ("active", "passive"):
+            continue
+        if spec.part_number in _MULTIPLIER_YAML_MISMATCH:
+            continue
+        factor = int(spec.multiplication_factor)
+        if factor < 2:
+            continue
+        f_mid = target / float(factor)
+        if spec.f_min_hz <= f_mid <= spec.f_max_hz:
+            intermediates.add(f_mid)
+    if not intermediates:
+        return
+    seen = {
+        (
+            str(getattr(op.constrained.spec, "part_number", "")),
+            int(op.N), int(op.output_mult), int(op.channel_div),
+        )
+        for op in pool
+        if getattr(op, "kind", "") == "real_pll"
+    }
+    for spec in library.of_category("pll_chip"):
+        if not isinstance(spec, PllChipSpec):
+            continue
+        if not spec.has_internal_vco:
+            continue
+        if spec.part_number in _NOT_A_SYNTH_SOURCE:
+            continue
+        for f_mid in intermediates:
+            if not (spec.f_min_hz <= f_mid <= spec.f_max_hz):
+                continue
+            try:
+                op = RealPllChipOp(
+                    spec, target_hz=float(f_mid),
+                    batch=batch, f_ref_hz=pll_ref_hz,
+                )
+            except ComponentOutOfBandError:
+                continue
+            f_out = _pll_output_hz(op)
+            if f_out is None:
+                continue
+            if abs(f_out - f_mid) / max(f_mid, 1.0) > carrier_rel_tol:
+                continue
+            key = (spec.part_number, int(op.N), int(op.output_mult), int(op.channel_div))
+            if key in seen:
+                continue
+            seen.add(key)
+            pool.append(op)
 
 
 def _append_wideband_synth_ops(
@@ -848,6 +955,8 @@ def build_real_op_pool(
                     seen_n.add(key)
                     pool.append(op)
             elif isinstance(spec, MultiplierSpec):
+                if spec.part_number in _MULTIPLIER_YAML_MISMATCH:
+                    continue
                 if str(spec.topology) == "harmonic_generator":
                     # A one-slot comb cannot meet the spur ceiling.
                     # GC100RC's adjacent lines are about 6 dB down, and
@@ -914,5 +1023,8 @@ def build_real_op_pool(
     _append_wideband_synth_ops(
         pool, target_hz, library, batch,
         pll_n_divs=pll_n_divs, pll_ref_hz=pll_ref_hz,
+    )
+    _append_intermediate_pll_ops(
+        pool, target_hz, library, batch, pll_ref_hz=pll_ref_hz,
     )
     return pool

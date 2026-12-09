@@ -117,6 +117,24 @@ def _pin_bypass_probability(slot: Slot, probability: float, tau: float) -> None:
         slot.alpha_op[idx] = zb
 
 
+def _multiplier_drive_miss_db(op: object) -> float:
+    """How far 0 dBm sits from the multiplier's rated input window.
+
+    A catalog PLL's RF output is a few dBm at most. A doubler specified
+    at +15 dBm cannot be the initial choice over one rated at 0 dBm.
+    """
+    spec = getattr(getattr(op, "constrained", None), "spec", None)
+    lo = getattr(spec, "input_power_dbm_min", None)
+    hi = getattr(spec, "input_power_dbm_max", None)
+    if lo is None or hi is None:
+        return 30.0
+    if float(lo) <= 0.0 <= float(hi):
+        return 0.0
+    if 0.0 < float(lo):
+        return float(lo) - 0.0
+    return 0.0 - float(hi)
+
+
 def class_balanced_logits(ops: list) -> torch.Tensor:
     """Initial logits ``-ln|C|`` so each functional family shares ``1/M``.
 
@@ -776,12 +794,104 @@ class OpenDAGCellSuperNet(nn.Module):
                     with torch.no_grad():
                         slot.alpha_op[i] += 0.5
 
+        # Two-step plan, only when no one-slot op lands in band. Slot 0
+        # then starts on the PLL a later catalog multiplier can finish.
+        # The 2.4 / 10 / 14 GHz pools already contain that one-slot PLL,
+        # so this branch does not move their initial argmax.
+        relax_slot = self._warm_start_two_step(target)
+
         # Slots after the first default to bypass at the initial temperature.
         # One PLL at the reference, then a straight-through chain.
-        for slot in list(self.slots)[1:]:
-            _pin_bypass_probability(
-                slot, DOWNSTREAM_BYPASS_PRIOR, OPEN_DAG_TAU_START,
+        # When the target needs a second stage, that stage's bypass prior
+        # is 0.30 so the warmed doubler stays the argmax.
+        for idx, slot in enumerate(list(self.slots)[1:], start=1):
+            prior = 0.30 if idx == relax_slot else DOWNSTREAM_BYPASS_PRIOR
+            _pin_bypass_probability(slot, prior, OPEN_DAG_TAU_START)
+
+    def _warm_start_two_step(self, target_hz: float) -> int | None:
+        """Start slot 0 on an intermediate PLL when nothing hits the target.
+
+        The one-step carrier bonus scores ``transform(f_xo)``. A 20 GHz
+        PLL is a full octave off a 40 GHz target, so that bonus stays
+        below the bypass logit and the chain never leaves the reference.
+        Pick the PLL whose output some one-input op in the next slot
+        brings inside the carrier window, and place that PLL just above
+        bypass. The finisher a 0 dBm PLL can drive is raised so it,
+        rather than the bypass, is the initial argmax. The caller
+        relaxes that slot's bypass prior.
+        Returns the slot index to relax, or None.
+        """
+        if len(self.slots) < 2:
+            return None
+        target = float(target_hz)
+        f_xo = torch.tensor([float(self.f_xo_hz)])
+        slot0 = self.slots[0]
+        carriers: list[float | None] = []
+        for op in slot0.ops:
+            n_in = max(int(getattr(op, "n_inputs", 1)), 1)
+            try:
+                with torch.no_grad():
+                    f_out = float(op.transform_carrier([f_xo] * n_in).mean())
+            except Exception:  # noqa: BLE001
+                carriers.append(None)
+                continue
+            carriers.append(f_out)
+            if f_out > 0.0 and abs(f_out - target) / target <= 0.05:
+                return None
+        slot1 = self.slots[1]
+        best: tuple[float, int, list[int]] | None = None
+        for i, f_mid in enumerate(carriers):
+            if f_mid is None or f_mid <= 0.0:
+                continue
+            if getattr(slot0.ops[i], "kind", "") != "real_pll":
+                continue
+            f_mid_t = torch.tensor([float(f_mid)])
+            finishers: list[int] = []
+            for j, op in enumerate(slot1.ops):
+                if int(getattr(op, "n_inputs", 1)) != 1:
+                    continue
+                if getattr(op, "kind", "") != "real_mult":
+                    continue
+                try:
+                    with torch.no_grad():
+                        f_out = float(op.transform_carrier([f_mid_t]).mean())
+                except Exception:  # noqa: BLE001
+                    continue
+                if f_out > 0.0 and abs(f_out - target) / target <= 0.05:
+                    finishers.append(j)
+            if not finishers:
+                continue
+            miss = abs(math.log10(max(f_mid, 1.0) / max(target, 1.0)))
+            if best is None or miss < best[0]:
+                best = (miss, i, finishers)
+        if best is None:
+            return None
+        identity = next(
+            (k for k, op in enumerate(slot0.ops)
+             if op.__class__.__name__ == "IdentityOp"),
+            None,
+        )
+        identity_logit = (
+            float(slot0.alpha_op[identity]) if identity is not None else 0.0
+        )
+        # One finisher has to own the non-bypass mass. Raising every
+        # legal doubler by the same amount leaves bypass as the argmax,
+        # because the 0.45 pin sits above each of them. Prefer the part
+        # a ~0 dBm PLL output can actually drive.
+        winner = min(
+            best[2],
+            key=lambda j: (_multiplier_drive_miss_db(slot1.ops[j]), j),
+        )
+        with torch.no_grad():
+            slot0.alpha_op[best[1]] = max(
+                float(slot0.alpha_op[best[1]]), identity_logit + 0.3,
             )
+            # +8 still left the bypass logit above the doubler: hundreds of
+            # other ops share the non-bypass mass at tau=2. +14 puts this
+            # one part over the 0.30 bypass pin, so the initial argmax is
+            # the two-stage chain.
+            slot1.alpha_op[winner] = float(slot1.alpha_op[winner]) + 14.0
+        return 1
 
     # --------------------------------------------------------- forward
 

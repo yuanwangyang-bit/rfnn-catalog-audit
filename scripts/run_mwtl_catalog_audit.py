@@ -105,6 +105,7 @@ def _run(case_id, mode, spec, *, seed, n_steps, catalog_only):
         print(
             f"  rank {row['rank']}: {row['topology_signature'][:90]}  "
             f"J={row['jitter_ps']:.3f} ps  "
+            f"S={row['max_spur_dbc']:.1f}  "
             f"BOM=${row['bom_cost_usd']:.0f}"
             f"{' incomplete' if row.get('bom_price_incomplete') else ''}  "
             f"in_band={not row['r4_carrier_oob']}  r123={row['r123']}",
@@ -150,7 +151,7 @@ def main() -> None:
         rows.extend(_run(
             "C2", "templated", c2, seed=42, n_steps=1, catalog_only=False,
         ))
-    for f_hz, name in ((10.0e9, "Ku10"), (14.0e9, "Ku14")):
+    for f_hz, name in ((10.0e9, "Ku10"), (14.0e9, "Ku14"), (40.0e9, "Mm40")):
         if name not in cases:
             continue
         for seed in seeds:

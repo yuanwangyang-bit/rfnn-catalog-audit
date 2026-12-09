@@ -3,15 +3,12 @@
 
 part_number: HMC1105
 manufacturer: Analog Devices
-description: 3-10 GHz GaAs active x4 frequency quadrupler
+description: GaAs MMIC x2 passive doubler, input 20-40 GHz, output 40-80 GHz
 category: multiplier
-f_min_hz: 3000000000.0
-f_max_hz: 10000000000.0
+f_min_hz: 20000000000.0
+f_max_hz: 40000000000.0
 package: Die
-supplies:
-- rail: VCC
-  voltage_v: 5.0
-  current_typ_ma: 110.0
+supplies: []
 temperature:
   t_min_c: -40.0
   t_max_c: 85.0
@@ -19,16 +16,16 @@ price_usd: 35.0
 rohs: true
 provenance:
   datasheet_url: https://www.analog.com/media/en/technical-documentation/data-sheets/hmc1105.pdf
-  datasheet_rev: Rev. A
+  datasheet_rev: v00.1013
   captured_by: scraper:m14.4-pull-0.1
   captured_at: '2026-06-07T00:00:00Z'
-  notes: ''
+  notes: 'Passive x2, no DC bias. Input 20-40 GHz, output 40-80 GHz. Conversion loss 11 dB typical on the 20-30 GHz input band at +15 dBm drive. Fundamental isolation 41 dB typical with respect to the input. price_usd is the preexisting catalog figure; the datasheet does not print a price.'
   datasheet_file: datasheets/multiplier/HMC1105.pdf
-multiplication_factor: 4
-topology: active
-additive_pn_floor_dbc_hz: -152.0
-harmonic_suppression_db: 22.0
-conversion_gain_db_typ: 5.0
-input_power_dbm_min: -5.0
-input_power_dbm_max: 5.0
-output_power_dbm_typ: 5.0
+multiplication_factor: 2
+topology: passive
+additive_pn_floor_dbc_hz: -160.0
+harmonic_suppression_db: 41.0
+conversion_gain_db_typ: -11.0
+input_power_dbm_min: 10.0
+input_power_dbm_max: 18.0
+output_power_dbm_typ: 4.0

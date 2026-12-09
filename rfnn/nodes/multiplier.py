@@ -13,7 +13,7 @@ output at ``N * f_in``. From the noise-graph perspective three things happen:
 
 2. **Multiplier additive noise floor**
    The active multiplier itself adds a thermal-driven floor referred to
-   the input - typical numbers from ADI HMC561 (x2) or HMC1105 (x4):
+   the input - typical numbers from ADI HMC561 (x2) or HMC579 (x2):
    ``L_floor ≈ -150 ... -160`` dBc/Hz. We expose ``additive_floor_dbc_hz``
    as a learnable parameter (the optimiser can trade IC choice).
 

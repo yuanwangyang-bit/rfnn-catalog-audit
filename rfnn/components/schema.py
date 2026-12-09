@@ -608,7 +608,7 @@ class DividerSpec(ComponentSpec):
 
 
 class MultiplierSpec(ComponentSpec):
-    """Frequency multiplier / harmonic generator (e.g. HMC561 x2, HMC1105 x4)."""
+    """Frequency multiplier / harmonic generator (e.g. HMC561 x2, HMC579 x2)."""
     category:                Literal["multiplier"]
 
     multiplication_factor:   PositiveInt = Field(
